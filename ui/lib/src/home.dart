@@ -801,6 +801,9 @@ class PowerButton extends StatefulWidget {
 class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStateMixin {
   late final AnimationController _glow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
 
+  /// Focused from a keyboard or a TV remote (not after a touch): a ring shows where the focus is.
+  bool _keyFocus = false;
+
   @override
   void initState() {
     super.initState();
@@ -848,7 +851,7 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
           // a breath: the halo swells and settles; while on, a soft steady halo
           final breath = _glow.isAnimating ? math.sin(_glow.value * math.pi) : 0.0;
           final halo = (t >= 1 ? 0.22 : 0.0) + 0.28 * breath;
-          return DecoratedBox(
+          return Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
@@ -860,9 +863,14 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
                   ),
               ],
             ),
+            // a ring on the button's edge, in every state (off, starting, on), only for key focus
+            foregroundDecoration: _keyFocus
+                ? BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c.textPrimary, width: 4))
+                : null,
             child: Pressable(
               scale: 0.94,
               child: SizedBox.square(
+                key: _keyFocus ? const Key('power_focus_ring') : null,
                 dimension: 168,
                 child: Material(
                   key: const Key('power'),
@@ -874,6 +882,8 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: widget.onTap,
+                    onFocusChange: (f) => setState(() =>
+                        _keyFocus = f && FocusManager.instance.highlightMode == FocusHighlightMode.traditional),
                     child: Icon(Icons.power_settings_new_rounded,
                         size: 72, color: Color.lerp(c.textPrimary, c.onPrimary, t)),
                   ),

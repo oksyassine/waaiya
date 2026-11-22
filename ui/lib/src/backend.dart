@@ -611,6 +611,7 @@ class Capabilities {
     this.linkPage = false,
     this.linkSave = false,
     this.tray = false,
+    this.tv = false,
   });
 
   factory Capabilities.fromMap(Map<Object?, Object?> m) => Capabilities(
@@ -625,6 +626,7 @@ class Capabilities {
         linkPage: _bool(m['linkPage'], false),
         linkSave: _bool(m['linkSave'], false),
         tray: _bool(m['tray'], false),
+        tv: _bool(m['tv'], false),
       );
 
   static const android = Capabilities(
@@ -655,6 +657,8 @@ class Capabilities {
   /// An icon next to the clock (Windows' notification area) with Open, Start / Stop filtering and Quit: closing the
   /// window hides it there (desktop/windows/runner/tray.cpp, ui/lib/src/tray.dart).
   final bool tray;
+  /// A TV (Android TV / Google TV): used with a remote's arrows and watched from a distance.
+  final bool tv;
 
   Map<String, bool> toMap() => {
         'shizukuSetup': shizukuSetup,
@@ -668,6 +672,7 @@ class Capabilities {
         'linkPage': linkPage,
         'linkSave': linkSave,
         'tray': tray,
+        'tv': tv,
       };
 }
 

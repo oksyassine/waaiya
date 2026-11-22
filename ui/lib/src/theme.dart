@@ -126,6 +126,8 @@ ThemeData waaiyaTheme(Brightness brightness) {
   const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24)));
   return base.copyWith(
     scaffoldBackgroundColor: c.bg,
+    // keyboard and TV-remote focus must be seen from a distance (the default 12 % overlay is not)
+    focusColor: c.primary.withValues(alpha: brightness == Brightness.dark ? 0.32 : 0.22),
     textTheme: text,
     extensions: [c],
     cardTheme: CardThemeData(

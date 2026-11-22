@@ -436,6 +436,9 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
         "capabilities" to mapOf(
             "shizukuSetup" to true, "adbSetup" to true, "captureConsent" to true,
             "screenBlur" to true, "links" to BuildConfig.LINKS, "womenSinging" to true,
+            // Android TV / Google TV: driven by a remote (no touch), watched from a distance
+            "tv" to ((activity.getSystemService(android.content.Context.UI_MODE_SERVICE) as? android.app.UiModeManager)
+                ?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION),
         ),
     )
 
