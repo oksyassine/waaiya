@@ -45,6 +45,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(await downTo(tester, 'choose_man'), isTrue, reason: 'arrows reach "a man"');
+    // every button style draws a thick ring when focused from keys
+    final theme = Theme.of(tester.element(find.byKey(const Key('choose_man'))));
+    for (final style in [theme.filledButtonTheme.style, theme.outlinedButtonTheme.style, theme.textButtonTheme.style]) {
+      expect(style!.side!.resolve({WidgetState.focused})?.width, 3, reason: 'focus ring on buttons');
+    }
     await press(tester, LogicalKeyboardKey.select);
     expect(backend.state.settings.gender, 'man');
 
@@ -74,5 +79,7 @@ void main() {
     await tester.tap(find.byKey(const Key('power')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('power_focus_ring')), findsNothing);
+    final theme = Theme.of(tester.element(find.byKey(const Key('power'))));
+    expect(theme.filledButtonTheme.style!.side!.resolve({WidgetState.focused}), isNull, reason: 'no ring after a touch');
   });
 }
