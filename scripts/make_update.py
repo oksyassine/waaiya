@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the in-app update files for a release: the release files and small patches from the last published versions.
 
-    python3 site/make_update.py 0.2.15 [--from 4] [--out DIR]
+    python3 scripts/make_update.py 0.2.15 [--from 4] [--out DIR]
 
 Two apps read them since Waaiya moved to org.waaiya.app (0.2.15, docs/MOVE.md):
 - waaiya-update.json: org.waaiya.app, from waaiya-v<version>-<variant>-release.apk.

@@ -103,9 +103,9 @@ Known limits:
 - Android 11 needs the hidden Conscrypt exporter (reflection); a vendor that changed Conscrypt would break pairing
   there (the error is shown as the detail of "Pairing did not work").
 
-## Route 3 from a browser: waaiya.mssid.org/usb (site/usb/)
+## Route 3 from a browser: waaiya.mssid.org/usb
 
-A static page (Arabic at `/usb/`, English at `/en/usb/`, built by `site/build.py`) with its own small ADB client in
+A static page (Arabic at `/usb/`, English at `/en/usb/`, built in the website's own repo) with its own small ADB client in
 plain JavaScript, no library and no server: `usb.js` (WebUSB: the interface with class 0xff, subclass 0x42,
 protocol 1, one bulk endpoint each way), `adb.js` (CNXN, AUTH, OPEN/WRTE/OKAY/CLSE), `flow.js` (what runs on the
 phone), `setup.js` (the page).
@@ -126,13 +126,13 @@ phone), `setup.js` (the page).
   "Use a computer instead" (`computer_web`, 18 languages).
 
 Checked (2026-11-22):
-- `node site/usb/test/adb_unit.mjs`: signatures recovered by OpenSSL as DigestInfo(SHA-1) || token; the public key
+- `node usb/test/adb_unit.mjs`: signatures recovered by OpenSSL as DigestInfo(SHA-1) || token; the public key
   byte for byte the same as `adb pubkey` on the same private key; header fields, sum and magic; with a fake phone
   that knows no key, the key is sent once and the prompt reported, and the next connection gets in by signature.
-- `node site/usb/test/adb_e2e.mjs 127.0.0.1:5581 --setup` against the Android 11 emulator's adbd (its adb port
+- `node usb/test/adb_e2e.mjs 127.0.0.1:5581 --setup` against the Android 11 emulator's adbd (its adb port
   carries the same messages as USB; `adb kill-server` first): grants revoked, then given and checked (`done`);
   `--helper` started `waaiya_covers` as the shell user and it kept running after the connection closed.
-- `node site/usb/test/page_test.mjs` after `build.py`: the built page in headless Chromium with a simulated USB phone
+- `node usb/test/page_test.mjs` after `build.py`: the built page in headless Chromium with a simulated USB phone
   (WebUSB calls answered by a small adbd), nine cases: done, the "Allow" prompt, vivo (no PROJECT_MEDIA), a Xiaomi on
   Android 14 (helper started with uid and version from `dumpsys`), a Xiaomi on Android 10 (refused, no helper),
   not installed, no phone chosen, no WebUSB, and the Arabic page.

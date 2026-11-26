@@ -53,7 +53,7 @@ an `org.waaiya.app` signed with another key (a rebuild from source) while the ol
   Settings tiles must be added again (the services' class names changed).
 - The release files: `waaiya-update.json` (new app, read by 0.2.15 and later, and by the move build to find the new
   app) and `update.json` (old app, read by 0.2.14; stays at 0.2.15's move build). Both are written by
-  `site/make_update.py` and uploaded by `site/upload_downloads.sh`, the new app's first; `htaccess` keeps both out of
+  `scripts/make_update.py` and uploaded by `scripts/upload_downloads.sh`, the new app's first; `htaccess` keeps both out of
   caches. `.github/workflows/release.yml` builds the move APKs for the tag v0.2.15 only.
 - waaiya.mssid.org/usb grants to `org.waaiya.app` when installed, else to `org.islamicmute.app`; the helper's class
   follows the version (18 and later: `org.waaiya.app.CoverHelper`).
