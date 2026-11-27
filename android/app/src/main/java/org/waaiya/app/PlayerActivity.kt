@@ -85,6 +85,11 @@ open class PlayerActivity : Activity() {
         // A link that cannot be played (expired, blocked, unsupported audio): say so instead of a black screen.
         p.addListener(object : androidx.media3.common.Player.Listener {
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                // Leaving the player releases it; a release that runs past its timeout is reported here as an
+                // error. Nothing is playing any more, so say nothing (the toast would claim a failed video).
+                if (closing || isFinishing || isDestroyed) {
+                    android.util.Log.w("IslamicMute", "player error while closing, ignored", error); return
+                }
                 android.util.Log.w("IslamicMute", "playback failed", error)
                 android.widget.Toast.makeText(this@PlayerActivity, R.string.link_play_failed, android.widget.Toast.LENGTH_LONG).show()
                 finish()
@@ -108,7 +113,10 @@ open class PlayerActivity : Activity() {
     /** Leaving the player (home, another app, screen off) pauses it: there is no background playback control. */
     override fun onStop() { player?.pause(); super.onStop() }
 
-    override fun onDestroy() { player?.release(); player = null; super.onDestroy() }
+    /** Set before the player is released: errors after this are about closing, not about the video. */
+    private var closing = false
+
+    override fun onDestroy() { closing = true; player?.release(); player = null; super.onDestroy() }
 
     /** Separate video + audio streams are merged; each request carries the headers the site expects. */
     private fun webSource(st: Links.Streams): MediaSource {
