@@ -111,6 +111,17 @@ or used for anything else. To limit abuse the form counts sends per address for 
 day). To have your address deleted, use "Leave the test" on the same page; to leave the test itself, leave the group
 and the program in Google Play.
 
+## The website's problem-report form
+
+If you send a report from the form at the end of waaiya.mssid.org, what you write, the platform you chose, the device
+and version if you give them, your email address if you give it, and the page's language are sent to our website
+(hosted by o2switch in France) and kept there in a file outside the public site, with the time. The developer is told
+of each report by a Telegram bot (so the report passes through Telegram). It is used only to understand and fix the
+problem and, if you gave an address, to answer you; it is never published, given to anyone else or used for anything
+else. Reports are deleted after one year at the latest; to have yours deleted sooner, write to
+support@waaiya.mssid.org. To limit abuse the form counts sends per address for an hour (as a hash that changes every
+day). Please do not write passwords or other private details in it.
+
 ## The website's visit count
 
 The apps count nothing. The website, waaiya.mssid.org, counts its own visits so the developer can see how people find
@@ -244,6 +255,15 @@ support@waaiya.mssid.org، بخادم المطوّر نفسه الذي يقرأ 
 في Telegram (فتمرّ الرسالة بـ Telegram). لا يُنشر العنوان، ولا يُعطى لأحد، ولا يُستعمل لغير ذلك. وللحدّ من إساءة الاستخدام
 يعدّ النموذج الإرسالات لكل عنوان مدة ساعة (بصيغة مشفّرة تتغير كل يوم). ولحذف عنوانك، استعمل «الخروج من الاختبار» في الصفحة
 نفسها؛ ولترك الاختبار نفسه، غادر المجموعة والبرنامج في Google Play.
+
+### نموذج الإبلاغ عن مشكلة في الموقع
+
+إن أرسلت بلاغًا من النموذج في آخر waaiya.mssid.org، يُرسَل ما تكتبه، والمنصة التي اخترتها، والجهاز والإصدار إن ذكرتهما،
+وبريدك إن ذكرته، ولغة الصفحة، إلى موقعنا (لدى o2switch في فرنسا) ويُحفظ فيه في ملف خارج الموقع العام، مع الوقت. ويُخبَر
+المطوّر بكل بلاغ عبر بوت في تيليغرام (فيمرّ البلاغ عبر تيليغرام). ولا يُستعمل إلا لفهم المشكلة وإصلاحها، وللرد عليك إن
+ذكرت بريدك؛ ولا يُنشر ولا يُعطى لأحد ولا يُستعمل لغير ذلك. وتُحذف البلاغات بعد سنة على الأكثر؛ ولحذف بلاغك قبل ذلك، راسل
+support@waaiya.mssid.org. وللحدّ من الإساءة يعدّ النموذج الإرسالات لكل عنوان مدة ساعة (بصيغة مشفّرة تتغير كل يوم). لا تكتب
+فيه كلمات مرور ولا بيانات خاصة.
 
 ### عدّ زيارات الموقع
 
