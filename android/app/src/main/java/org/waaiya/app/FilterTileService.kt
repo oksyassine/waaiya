@@ -133,6 +133,7 @@ class TileStartActivity : Activity() {
             return
         }
         // as the main screen: the entire screen, or on Android 16+ also "Share one app" (CaptureChoice)
+        ScreenShareProtection.liftEarly(this)  // SystemUI needs a moment to see it (ScreenShareProtection.SETTLE_MS)
         @Suppress("DEPRECATION") startActivityForResult(CaptureChoice.intent(this), REQ_CAPTURE)
     }
 
