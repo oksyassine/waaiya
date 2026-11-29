@@ -70,7 +70,8 @@ void main() {
   setUp(() => dir = Directory.systemTemp.createTempSync('waaiya_links_backend'));
   tearDown(() => dir.deleteSync(recursive: true));
 
-  Future<(DesktopBackend, List<String>)> open(FakeFilter f, {LinkTools? tools, ProcessStarter? processes}) async {
+  Future<(DesktopBackend, List<String>)> open(FakeFilter f,
+      {LinkTools? tools, ProcessStarter? processes, bool browserOpens = true}) async {
     final opened = <String>[];
     final b = await DesktopBackend.open(
       file: File('${dir.path}/s.json'),
@@ -86,7 +87,7 @@ void main() {
       linkProcesses: processes,
       openUrl: (u) async {
         opened.add(u);
-        return true;
+        return browserOpens;
       },
     );
     return (b, opened);
@@ -131,6 +132,23 @@ void main() {
     await expectLater(b.watchLink('https://youtu.be/y'),
         throwsA(isA<BackendException>().having((e) => e.code, 'code', 'filter_failed')));
     expect(opened, isEmpty);
+  });
+
+  test('"Report a problem": the website\'s form in the browser, without the filter; no other page', () async {
+    final f = FakeFilter();
+    final (b, opened) = await open(f);
+    await b.openUrl('https://waaiya.mssid.org/en/#report');
+    await b.openUrl(reportProblemUrl('ar'));
+    expect(opened, ['https://waaiya.mssid.org/en/#report', 'https://waaiya.mssid.org/#report']);
+    expect(f.startCalls, 0);
+    for (final u in ['https://example.org/', 'http://waaiya.mssid.org/', 'https://waaiya.mssid.org.evil.com/',
+        'https://waaiya.mssid.org@evil.com/', 'file:///etc/passwd']) {
+      await expectLater(b.openUrl(u), throwsA(isA<BackendException>().having((e) => e.code, 'code', 'bad_args')));
+    }
+    expect(opened, hasLength(2));
+    final (b2, _) = await open(FakeFilter(), browserOpens: false);
+    await expectLater(b2.openUrl(reportProblemUrl('en')),
+        throwsA(isA<BackendException>().having((e) => e.code, 'code', 'failed')));
   });
 
   test('not a web link: nothing starts, nothing opens', () async {

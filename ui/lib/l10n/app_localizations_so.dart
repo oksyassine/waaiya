@@ -2061,4 +2061,7 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.';
+
+  @override
+  String get reportProblem => 'Soo sheeg dhibaato';
 }

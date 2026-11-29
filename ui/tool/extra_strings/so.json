@@ -252,5 +252,6 @@
   "start_no_setup_body_no_links": "Habaynta hal mar ah weli lama samayn. La'aanteed Waaiya ma aamusiin karto codka asalka ah: waxaad wada maqli doontaa muusigga iyo codka la shaandheeyay.",
   "protect_delay_long_ask": "Ma doorataa sugitaan {value} ah? Hadda kadib, damidda shaandhada ama ilaalin kasta waxay sugaysaa {value}, sidoo kale gaabinta sugitaankan.",
   "blur_strict1": "Dhexdhexaad: qiyaastii laba jeer rag ka badan ayaa la muujiyaa",
-  "keep_running_killed": "Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn."
+  "keep_running_killed": "Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.",
+  "report_problem": "Soo sheeg dhibaato"
 }

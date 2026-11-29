@@ -942,6 +942,12 @@ const guidePictureNames = {
   'guide_7_notif', 'guide_8_reply', 'guide_9_done',
 };
 
+/// The website's pages the app may open in the browser ([WaaiyaBackend.openUrl] refuses any other).
+const websitePrefix = 'https://waaiya.mssid.org/';
+
+/// The problem-report form at the end of the website's landing page: the Arabic page for Arabic, else the English one.
+String reportProblemUrl(String language) => language == 'ar' ? '$websitePrefix#report' : '${websitePrefix}en/#report';
+
 /// The app's languages: tag -> the language's own name (shown as is in every language). Arabic and English are
 /// written by the project; the others are machine translations not reviewed yet (docs/STATUS.md). Keep in step with
 /// Android's Lang.ALL and res/xml/locales_config.xml.
@@ -1204,6 +1210,10 @@ abstract interface class WaaiyaBackend {
 
   /// Android: the person's email app, addressed to Waaiya's support with [subject] and [text] filled in; they send it.
   Future<void> sendToSupport(String subject, String text);
+
+  /// The person's own web browser on [url], a page of Waaiya's website (the problem-report form, [reportProblemUrl]);
+  /// Waaiya itself sends nothing. The platform side opens only https://waaiya.mssid.org/ pages.
+  Future<void> openUrl(String url);
 
   /// A 0.2.13 feature method, named `<feature>.<name>` (docs/FEATURES_CONTRACT.md), e.g. `worship.times`. Android:
   /// the same MethodChannel method name, routed by UiBridge to the feature's Kotlin object. Throws

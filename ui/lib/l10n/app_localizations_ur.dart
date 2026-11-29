@@ -2040,4 +2040,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android نے فلٹرنگ کے دوران واعية کو بند کر دیا، اس لیے آواز فلٹر ہونا بند ہو گئی۔';
+
+  @override
+  String get reportProblem => 'مسئلہ رپورٹ کریں';
 }

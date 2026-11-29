@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Simu hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.",
   "startNoSetupBodyNoLinks": "Usanidi wa mara moja bado haujafanywa. Bila huo Waaiya haiwezi kunyamazisha sauti asili: utasikia muziki na sauti iliyochujwa kwa pamoja.",
   "protectDelayLongAsk": "Uchague kusubiri {value}? Kuanzia sasa, kuzima kichujio au ulinzi wowote kutasubiri {value}, na pia kufupisha muda huu wa kusubiri.",
-  "keepRunningKilled": "Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena."
+  "keepRunningKilled": "Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena.",
+  "reportProblem": "Ripoti tatizo"
 }

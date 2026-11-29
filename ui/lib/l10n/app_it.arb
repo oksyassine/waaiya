@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Questo telefono è troppo lento per filtrare l'audio in tempo reale, quindi l'audio si interrompe.",
   "startNoSetupBodyNoLinks": "La configurazione iniziale non è ancora stata fatta. Senza di essa Waaiya non può silenziare l'audio originale: sentirai la musica e l'audio filtrato insieme.",
   "protectDelayLongAsk": "Scegliere un'attesa di {value}? Da ora, disattivare il filtro o qualsiasi protezione attenderà {value}, e così pure accorciare questa attesa.",
-  "keepRunningKilled": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato."
+  "keepRunningKilled": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato.",
+  "reportProblem": "Segnala un problema"
 }

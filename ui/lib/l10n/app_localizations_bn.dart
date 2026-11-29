@@ -2040,4 +2040,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'ফিল্টারিং চলার সময় Android Waaiya বন্ধ করে দিয়েছে, তাই শব্দ আর ফিল্টার হচ্ছিল না।';
+
+  @override
+  String get reportProblem => 'সমস্যা জানান';
 }

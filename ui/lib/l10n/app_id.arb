@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Ponsel ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.",
   "startNoSetupBodyNoLinks": "Penyiapan satu kali belum dilakukan. Tanpanya Waaiya tidak bisa membisukan suara aslinya: Anda akan mendengar musik dan suara yang difilter secara bersamaan.",
   "protectDelayLongAsk": "Pilih waktu tunggu {value}? Mulai sekarang, mematikan filter atau perlindungan apa pun menunggu {value}, begitu juga memperpendek waktu tunggu ini.",
-  "keepRunningKilled": "Android menutup Waaiya saat sedang memfilter, sehingga suara tidak lagi difilter."
+  "keepRunningKilled": "Android menutup Waaiya saat sedang memfilter, sehingga suara tidak lagi difilter.",
+  "reportProblem": "Laporkan masalah"
 }

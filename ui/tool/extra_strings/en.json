@@ -252,5 +252,6 @@
   "start_no_setup_body_no_links": "The one-time setup is not done yet. Without it Waaiya cannot silence the original sound: you will hear the music and the filtered sound together.",
   "protect_delay_long_ask": "Choose a wait of {value}? From now on, turning off the filter or any protection waits {value}, and so does making this wait shorter.",
   "blur_strict1": "Balanced: about twice as many men shown",
-  "keep_running_killed": "Android closed Waaiya while it was filtering, so the sound was no longer filtered."
+  "keep_running_killed": "Android closed Waaiya while it was filtering, so the sound was no longer filtered.",
+  "report_problem": "Report a problem"
 }

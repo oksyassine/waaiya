@@ -23,6 +23,7 @@ you share go to whoever you share them with.
 | Windows: the Microsoft Store updates Waaiya | Microsoft, as for every Store app | As in Microsoft's own privacy statement |
 | Android (the app from the website or GitHub; store builds have no updater): the check for a new version, once a day and when you open Waaiya, never while filtering. Turn it off in Settings, "App updates" | waaiya.mssid.org (our website, hosted by o2switch in France) reads the file `downloads/waaiya-update.json` (`downloads/update.json` for the old app, 0.2.14 and before), with the client name `Waaiya-Update/1` only: no device, version or identifier. Your phone compares the versions itself | What any website learns from a visitor: your IP address and the time |
 | Android: you tap "Update now" | waaiya.mssid.org again, for the update file (only the changes when possible). Your phone checks it is the published file, signed like the app you have, before Android's installer asks you to confirm | The same, and which update file was downloaded |
+| You tap "Report a problem" (Settings, or in the diagnostics report) | Nothing from Waaiya: it hands the address of the report form on waaiya.mssid.org to your own web browser, which opens the page as usual. Waaiya itself sends nothing, not even the diagnostics report | What the website learns from any visit (see "The website's visit count"), and your report only if you fill in the form and send it (see "The website's problem-report form") |
 
 Nothing else opens a network connection. The filter, the women's-singing detector and the screen blur are checked
 for this on every change of the code: a test runs them with every internet connection refused and fails if any of
@@ -174,6 +175,9 @@ Changes to this policy are made in this file in that public repository, where th
   فيعرف الموقع ما يعرفه أي موقع عن زائره: عنوان IP والوقت.
 - في أندرويد، حين تضغط «حدِّث الآن»: يُنزَّل ملف التحديث من الموقع نفسه (التغييرات فقط إن أمكن)، ويتحقق هاتفك أنه الملف
   المنشور وأنه موقَّع كالتطبيق الذي لديك، ثم يطلب منك مثبّت أندرويد التأكيد.
+- حين تضغط «أبلغ عن مشكلة» (في الإعدادات أو في تقرير التشخيص): لا تتصل واعية بشيء، بل تعطي عنوان نموذج الإبلاغ في
+  waaiya.mssid.org لمتصفحك فيفتح الصفحة كعادته، ولا ترسل واعية نفسها شيئًا، ولا تقرير التشخيص. فيعرف الموقع ما يعرفه من أي
+  زيارة (انظر «عدّ زيارات الموقع»)، ولا يصله بلاغك إلا إن ملأت النموذج وأرسلته (انظر «نموذج الإبلاغ عن مشكلة في الموقع»).
 
 لا شيء غير ذلك يتصل بالشبكة. يُختبر هذا مع كل تعديل في الشيفرة: تُشغَّل المرشحات والتغطية مع منع كل اتصال بالإنترنت،
 ويفشل الاختبار إن حاول أحدها الاتصال.

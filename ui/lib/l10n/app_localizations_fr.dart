@@ -2060,4 +2060,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android a fermé Waaiya pendant le filtrage : le son n\'était donc plus filtré.';
+
+  @override
+  String get reportProblem => 'Signaler un problème';
 }

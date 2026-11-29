@@ -257,5 +257,6 @@
   "protect_delay30m": "30 دقيقة",
   "protect_delay4h": "4 ساعات",
   "protect_delay24h": "24 ساعة",
-  "keep_running_killed": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى."
+  "keep_running_killed": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.",
+  "report_problem": "أبلغ عن مشكلة"
 }

@@ -252,5 +252,6 @@
   "start_no_setup_body_no_links": "De eenmalige installatie is nog niet gedaan. Zonder die installatie kan Waaiya het originele geluid niet dempen: je hoort de muziek en het gefilterde geluid tegelijk.",
   "protect_delay_long_ask": "Een wachttijd van {value} kiezen? Vanaf nu wacht het uitzetten van het filter of een bescherming {value}, en ook het korter maken van deze wachttijd.",
   "blur_strict1": "Evenwichtig: ongeveer twee keer zoveel mannen getoond",
-  "keep_running_killed": "Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd."
+  "keep_running_killed": "Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd.",
+  "report_problem": "Een probleem melden"
 }
