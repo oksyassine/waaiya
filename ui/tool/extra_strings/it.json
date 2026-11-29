@@ -252,5 +252,6 @@
   "start_no_setup_body_no_links": "La configurazione iniziale non è ancora stata fatta. Senza di essa Waaiya non può silenziare l'audio originale: sentirai la musica e l'audio filtrato insieme.",
   "protect_delay_long_ask": "Scegliere un'attesa di {value}? Da ora, disattivare il filtro o qualsiasi protezione attenderà {value}, e così pure accorciare questa attesa.",
   "blur_strict1": "Equilibrato: circa il doppio degli uomini mostrati",
-  "keep_running_killed": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato."
+  "keep_running_killed": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato.",
+  "report_problem": "Segnala un problema"
 }

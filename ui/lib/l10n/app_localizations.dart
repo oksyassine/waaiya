@@ -3537,6 +3537,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.'**
   String get keepRunningKilled;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبلغ عن مشكلة'**
+  String get reportProblem;
 }
 
 class _AppLocalizationsDelegate

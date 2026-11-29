@@ -252,5 +252,6 @@
   "start_no_setup_body_no_links": "Die einmalige Einrichtung ist noch nicht erledigt. Ohne sie kann Waaiya den Originalton nicht stummschalten: Sie hören die Musik und den gefilterten Ton zusammen.",
   "protect_delay_long_ask": "Eine Wartezeit von {value} wählen? Ab jetzt wartet das Ausschalten des Filters oder eines Schutzes {value}, ebenso das Verkürzen dieser Wartezeit.",
   "blur_strict1": "Ausgewogen: etwa doppelt so viele Männer werden gezeigt",
-  "keep_running_killed": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert."
+  "keep_running_killed": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.",
+  "report_problem": "Ein Problem melden"
 }

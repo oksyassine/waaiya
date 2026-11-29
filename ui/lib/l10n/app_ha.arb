@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Wannan waya tana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.",
   "startNoSetupBodyNoLinks": "Ba a yi saitin sau ɗaya ba tukuna. Ba tare da shi ba Waaiya ba zai iya yi wa ainihin sauti shiru ba: za ku ji kiɗan da sautin da aka tace tare.",
   "protectDelayLongAsk": "Za ka zaɓi jira na {value}? Daga yanzu, kashe tacewa ko kowace kariya zai jira {value}, haka ma rage wannan jiran.",
-  "keepRunningKilled": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba."
+  "keepRunningKilled": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba.",
+  "reportProblem": "Ba da rahoton matsala"
 }

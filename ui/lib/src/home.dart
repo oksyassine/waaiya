@@ -199,6 +199,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(l.diagButton),
               ),
             ),
+            // the website's problem-report form, in the person's own browser
+            TestId(
+              'report_problem',
+              child: TextButton(
+                key: const Key('report_problem'),
+                onPressed: () => openReportForm(context),
+                child: Text(l.reportProblem),
+              ),
+            ),
             TextButton(
               onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const LicencesScreen())),
               child: Text(l.licences),
@@ -455,6 +464,11 @@ class GeneralSettingsCard extends StatelessWidget {
   }
 }
 
+/// "Report a problem": the website's form in the person's own browser, the Arabic page in Arabic, else the English
+/// one. Waaiya itself sends nothing.
+Future<void> openReportForm(BuildContext context) =>
+    runAction(context, (b) => b.openUrl(reportProblemUrl(AppLocalizations.of(context).localeName)));
+
 /// The diagnostics report (MainActivity.showDiagnostics): what the app sees, to copy and give to whoever helps.
 Future<void> showDiagnostics(BuildContext context) async {
   final l = AppLocalizations.of(context);
@@ -472,7 +486,17 @@ Future<void> showDiagnostics(BuildContext context) async {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(s.platform == 'android' ? l.diagNote : l.diagNoteDesktop),
-            const SizedBox(height: 12),
+            // where to give it: the website's form (copy the report, then paste it there); above the report, which
+            // can be long
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const Key('diag_report_problem'),
+                onPressed: () => openReportForm(context),
+                child: Text(l.reportProblem),
+              ),
+            ),
+            const SizedBox(height: 4),
             // the report is technical English: read left to right whatever the language
             Directionality(
               textDirection: TextDirection.ltr,

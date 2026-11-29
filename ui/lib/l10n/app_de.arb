@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Dieses Telefon ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.",
   "startNoSetupBodyNoLinks": "Die einmalige Einrichtung ist noch nicht erledigt. Ohne sie kann Waaiya den Originalton nicht stummschalten: Sie hören die Musik und den gefilterten Ton zusammen.",
   "protectDelayLongAsk": "Eine Wartezeit von {value} wählen? Ab jetzt wartet das Ausschalten des Filters oder eines Schutzes {value}, ebenso das Verkürzen dieser Wartezeit.",
-  "keepRunningKilled": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert."
+  "keepRunningKilled": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.",
+  "reportProblem": "Ein Problem melden"
 }

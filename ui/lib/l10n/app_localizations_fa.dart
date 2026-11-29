@@ -2042,4 +2042,7 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'اندروید واعية را هنگام پالایش بست، پس صدا دیگر پالایش نمی‌شد.';
+
+  @override
+  String get reportProblem => 'گزارش مشکل';
 }

@@ -2060,4 +2060,7 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena.';
+
+  @override
+  String get reportProblem => 'Ripoti tatizo';
 }

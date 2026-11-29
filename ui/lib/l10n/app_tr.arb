@@ -567,5 +567,6 @@
   "stateTooSlowNoLinks": "Bu telefon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.",
   "startNoSetupBodyNoLinks": "Tek seferlik kurulum henüz yapılmadı. Kurulum olmadan Waaiya orijinal sesi susturamaz: müziği ve filtrelenmiş sesi birlikte duyarsınız.",
   "protectDelayLongAsk": "{value} bekleme seçilsin mi? Bundan sonra filtreyi veya herhangi bir korumayı kapatmak {value} bekler; bu beklemeyi kısaltmak da öyle.",
-  "keepRunningKilled": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi."
+  "keepRunningKilled": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.",
+  "reportProblem": "Sorun bildir"
 }

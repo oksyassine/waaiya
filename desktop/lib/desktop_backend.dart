@@ -726,6 +726,16 @@ class DesktopBackend extends MemoryBackend {
     if (p != null) await showInFolder(p, windows: windows);
   }
 
+  /// A page of Waaiya's website (the problem-report form) in the default browser; nothing else is opened.
+  @override
+  Future<void> openUrl(String url) async {
+    final u = Uri.tryParse(url);
+    if (!url.startsWith(websitePrefix) || u == null || u.scheme != 'https' || u.host != 'waaiya.mssid.org') {
+      throw BackendException('bad_args', 'not a page of the website: $url');
+    }
+    if (!await _openUrl(url)) throw const BackendException('failed', 'the browser did not open');
+  }
+
   // --- diagnostics ---
 
   @override

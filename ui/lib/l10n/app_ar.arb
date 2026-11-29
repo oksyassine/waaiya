@@ -2395,5 +2395,9 @@
   "keepRunningKilled": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.",
   "@keepRunningKilled": {
     "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "reportProblem": "أبلغ عن مشكلة",
+  "@reportProblem": {
+    "description": "Flutter only. Not reviewed yet except in English."
   }
 }
