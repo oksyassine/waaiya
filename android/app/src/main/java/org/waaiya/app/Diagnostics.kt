@@ -67,6 +67,7 @@ object Diagnostics {
         appendLine("Shizuku: ${ShizukuSetup.state(ctx)}")
         appendLine("Notification text (Android 15+): permission ${yes(ScreenShareProtection.canWrite(ctx))}, " +
             "on ${yes(Settings(ctx).showNotificationText)}, Android's protection off now ${yes(ScreenShareProtection.protectionOff(ctx))}")
+        ScreenShareProtection.startNote?.let { appendLine("Notification text in this capture: $it") }
         appendLine("Last setup: " + SetupLog.report(ctx))
         appendLine("Microphone permission: ${yes(granted(android.Manifest.permission.RECORD_AUDIO))}")
         appendLine("Notifications: ${yes(ctx.getSystemService(NotificationManager::class.java).areNotificationsEnabled())}")

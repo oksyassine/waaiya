@@ -516,6 +516,7 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
         if (Build.VERSION.SDK_INT >= 33 && android.Manifest.permission.POST_NOTIFICATIONS in wanted) askedNotifications = true
         if (wanted.isNotEmpty()) { activity.requestPermissions(wanted.toTypedArray(), REQ_PERMISSIONS); return }
         // the entire screen, or on Android 16+ also "Share one app" (CaptureChoice)
+        ScreenShareProtection.liftEarly(activity)  // SystemUI needs a moment to see it (ScreenShareProtection.SETTLE_MS)
         @Suppress("DEPRECATION") activity.startActivityForResult(CaptureChoice.intent(activity), REQ_CAPTURE)
     }
 
