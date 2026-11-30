@@ -48,19 +48,26 @@ choose the value.
 Cost: about 5 points more of the screen covered. With the gender model, a man standing between covered people is
 now covered as well; that number has not been measured again (needs `gender.onnx`).
 
-### Groups no taller than 1.5x (2026-11-30)
+### Groups that do not chain across a page (2026-11-30)
 
-On a phone, a Google Images grid of people (Men target, rectangles because frames were slow) was drawn as one
-cover over 88% of the screen, captions included: covers chained down the page, each group reaching the next row.
-A group may now be at most 1.5x as tall as the taller cover it joins (`MERGE_MAX_GROW`); people side by side keep
-their height and still group. That phone frame, run again through the C code: 10 covers, the biggest 13% of the
-screen (before: 1 cover, 88%).
+On a phone, a Google Images grid of people (Men target; rectangles, frames being slow) was drawn as one cover over
+60-88% of the screen, captions included: close covers chained from photo to photo. A group bigger than 15% of the
+frame (`MERGE_FREE_AREA`) is now at most 2x as tall as the tallest person cover in it (`MERGE_MAX_TALL`), and a join
+that makes it taller may add at most 1.25x the two covers' area (`MERGE_MAX_FILL`). Smaller groups are unchanged.
 
-gender_v3, male_clear 0.999, report half, before -> after:
+Two phone frames run again through the C code (biggest cover): 88% -> 14%, 60% -> 15%.
 
-| target | women covered | group boxes | men left clear | screen covered |
-|---|---|---|---|---|
-| women | 95.8% -> 95.7% | 92.4% -> 91.6% | 7.3% -> 7.3% | 70.2% -> 70.1% |
-| men (`--men`: men covered / women left clear) | 95.1% -> 95.1% | 86.9% -> 86.9% | 7.3% -> 7.3% | 72.2% -> 72.1% |
+Report half, gender_v3, male_clear 0.999; in the men rows "covered" is men (`--men`):
 
-Cost: 2 of 2478 women and 1 of 131 group boxes no longer fully covered on photos.
+| limits | phone frames | women: covered | women: groups | men: covered | men: small | men: groups |
+|---|---|---|---|---|---|---|
+| none (before) | 88%, 60% | 95.8% | 92.4% | 95.1% | 82.8% | 86.9% |
+| height 1.5x the two joined covers | 13%, 60% | 95.7% | 91.6% | 95.1% | 82.8% | 86.9% |
+| height 1.5x tallest person, every group | 13%, 39% | 95.6% | 90.1% | 94.2% | 75.3% | 82.8% |
+| fill 1.25x, every group | 13%, 60% | 95.7% | 91.6% | 94.0% | 74.2% | 84.1% |
+| height 2x + fill 1.25x, every group | 13%, 15% | 95.7% | 91.6% | 94.0% | 74.2% | 84.1% |
+| **height 2x + fill 1.25x, groups over 15%** | **14%, 15%** | **95.7%** | **91.6%** | **94.6%** | **79.8%** | **85.5%** |
+| same, groups over 25% | 32%, 23% | 95.7% | 91.6% | 94.7% | 79.8% | 85.5% |
+
+Cost of the chosen row on photos: women 95.8% -> 95.7%; men covered 95.1% -> 94.6%, small men 82.8% -> 79.8% (small
+men in crowds that used to be covered by a group). Screen covered 70.2% -> 69.9% (women), 72.2% -> 71.9% (men).

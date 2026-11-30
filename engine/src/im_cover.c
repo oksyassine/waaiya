@@ -151,16 +151,26 @@ static int stricter(int a, int b) {
 
 static void drop(im_cover *c, int i) { c->t[i] = c->t[--c->nt]; }
 
-/* A group may be at most this many times as tall as the taller of the two covers it joins. People side by side keep
- * their height when grouped; covers that chain down a page of photos (a grid of thumbnails, rows of people) do not,
- * and without this limit they became one cover over most of the screen, text included (a phone, 2026-11-30). */
-#define MERGE_MAX_GROW 1.5f
+/* Limits on a group, so covers do not chain across a page of photos (a grid of thumbnails, rows of people). Without
+ * them a Google Images grid on a phone became one cover over 60-90% of the screen, captions included (2026-11-30).
+ * They apply only to a group bigger than MERGE_FREE_AREA of the frame (small people in a crowd keep grouping): such a
+ * group is at most MERGE_MAX_TALL times as tall as the tallest person cover in it (chains down the page), and a join
+ * that makes it taller may add at most MERGE_MAX_FILL times the two covers' area (photos offset from row to row,
+ * across the gap between two columns). eval/results/blur.md, "Groups that do not chain across a page". */
+#define MERGE_FREE_AREA 0.15f
+#define MERGE_MAX_TALL 2.0f
+#define MERGE_MAX_FILL 1.25f
 
-/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, unless
- * that box is more than MERGE_MAX_GROW times as tall as the taller of them, until no pair is left. Only the drawn
- * rects are merged; tracks stay one per person. A FULL rect is left alone. */
+static float area(const im_vrect *r) { return (r->x1 - r->x0) * (r->y1 - r->y0); }
+
+/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, within
+ * the limits above, until no pair is left. Only the drawn rects are merged; tracks stay one per person. A FULL rect
+ * is left alone. */
 static int merge_close(im_vrect *r, int n, float gap) {
     if (gap <= 0) return n;
+    if (n > MAX_OUT) return n; /* cannot happen (one rect per track, plus FULL): no grouping rather than lost covers */
+    float tall[MAX_OUT]; /* the tallest person cover in each group */
+    for (int i = 0; i < n; i++) tall[i] = r[i].y1 - r[i].y0;
     for (int again = 1; again;) {
         again = 0;
         for (int i = 0; i < n && !again; i++) {
@@ -171,14 +181,23 @@ static int merge_close(im_vrect *r, int n, float gap) {
                 float gx = fmaxf(r[i].x0, r[j].x0) - fminf(r[i].x1, r[j].x1); /* < 0: they overlap on this axis */
                 float gy = fmaxf(r[i].y0, r[j].y0) - fminf(r[i].y1, r[j].y1);
                 if (gx > g || gy > g) continue;
-                float uh = fmaxf(r[i].y1, r[j].y1) - fminf(r[i].y0, r[j].y0);
-                if (uh > MERGE_MAX_GROW * fmaxf(r[i].y1 - r[i].y0, r[j].y1 - r[j].y0)) continue;
-                r[i].x0 = fminf(r[i].x0, r[j].x0); r[i].y0 = fminf(r[i].y0, r[j].y0);
-                r[i].x1 = fmaxf(r[i].x1, r[j].x1); r[i].y1 = fmaxf(r[i].y1, r[j].y1);
-                r[i].kind = stricter(r[i].kind, r[j].kind);
-                r[i].score = fmaxf(r[i].score, r[j].score);
-                r[i].p_clear = -1;
+                im_vrect u = r[i];
+                u.x0 = fminf(r[i].x0, r[j].x0); u.y0 = fminf(r[i].y0, r[j].y0);
+                u.x1 = fmaxf(r[i].x1, r[j].x1); u.y1 = fmaxf(r[i].y1, r[j].y1);
+                float t = fmaxf(tall[i], tall[j]);
+                if (area(&u) > MERGE_FREE_AREA) {
+                    if (u.y1 - u.y0 > MERGE_MAX_TALL * t) continue;
+                    /* side by side (one within the other's height): any fill; otherwise the join must not add much */
+                    float h = fmaxf(r[i].y1 - r[i].y0, r[j].y1 - r[j].y0);
+                    if (u.y1 - u.y0 > h * 1.001f && area(&u) > MERGE_MAX_FILL * (area(&r[i]) + area(&r[j]))) continue;
+                }
+                u.kind = stricter(r[i].kind, r[j].kind);
+                u.score = fmaxf(r[i].score, r[j].score);
+                u.p_clear = -1;
+                r[i] = u;
+                tall[i] = t;
                 r[j] = r[--n];
+                tall[j] = tall[n];
                 again = 1; /* the grown cover may now reach others: start over */
                 break;
             }

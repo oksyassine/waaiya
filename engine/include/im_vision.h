@@ -143,7 +143,7 @@ typedef struct {
     float merge_gap;     /* covers closer than this fraction of the smaller one's height are drawn as one, so the
                           * gaps in a group (where a missed person often is) are covered too (default 0.30: eval/results/blur.md; 0 = off).
                           * Only rectangle covers are joined this way; outlined people are joined by bridges (bridge_gap).
-                          * A group is never more than 1.5x as tall as the taller cover it joins (no chain down a page) */
+                          * Groups are limited so they do not chain across a page of photos (MERGE_MAX_TALL, MERGE_MAX_FILL in im_cover.c) */
     float strip_margin;  /* outlined people: border added around each strip, fraction of the person's size (default 0.10;
                           * each strip also spans its neighbours' width, so the cover does not trace the body's shape);
                           * strips never reach past the rectangle the person would get without an outline */
