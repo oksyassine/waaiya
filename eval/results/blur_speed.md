@@ -38,6 +38,18 @@ per crop, about 90% Conv.
   The int8 detector misses women; the int8 classifier loses the extreme confidence male_clear 0.999 needs.
   Quantization-aware training could fix the classifier, but the speed gain does not justify it now.
 
+- **Smaller detector input** (2026-11-30): the official `yolox_nano.onnx` resized to 352 and 320 (no fixed sizes
+  inside; re-exported with `export_vision.py yolox`, the 416 re-export is identical to the shipped model). Report
+  half, gender_v3, male_clear 0.999, this PC (4 threads):
+
+| detector input | women covered | men covered (`--men`) | small men | ms per photo |
+|---|---|---|---|---|
+| 416 (shipped) | 95.7% | 94.6% | 79.8% | 147 |
+| 352 | 95.2% | 93.6% | 73.4% | 132 |
+| 320 | 94.4% | 93.5% | 74.2% | 123 |
+
+  10-16% faster for a coverage loss below the 95.7% bar: not kept.
+
 ## Kept: covered people keep their verdict for a few frames (2026-11-27)
 
 `im_vision_params.reuse_frames` (engine default 0; the Android app sets 3 in `vision_jni.c`): a person covered on
