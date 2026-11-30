@@ -833,6 +833,89 @@ class AppLocalizationsFa extends AppLocalizations {
       'فردی فقط وقتی نشان داده می‌شود که برنامه مطمئن باشد مرد است؛ بقیه تار می‌شوند. حالت سخت‌گیرانه حدود ۷ مرد از هر ۱۰۰ را نشان می‌دهد؛ متعادل حدود ۱۴ و آسان‌گیرانه حدود ۱۶. برخی زنان همچنان تشخیص داده نمی‌شوند؛ هر مرحله که سخت‌گیری کمتر شود، حدود ۱ نفر بیشتر از هر ۱۰۰ تشخیص داده نمی‌شود.';
 
   @override
+  String get blurMenTitle => 'تار کردن تصاویر مردان';
+
+  @override
+  String get blurMenBody =>
+      'کل بدن را می‌پوشاند. اگر برنامه مطمئن نباشد که کسی زن است، او را هم می‌پوشاند.';
+
+  @override
+  String get blurTargetTitle => 'چه کسانی تار شوند';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'چه کسانی تار شوند: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'زنان';
+
+  @override
+  String get blurTargetMen => 'مردان';
+
+  @override
+  String get blurTargetHelp =>
+      'انتخاب خود شما، هر پاسخی که در آغاز دربارهٔ خودتان دادید.';
+
+  @override
+  String get blurStrictTitleMen => 'میزان اطمینان پیش از نشان دادن یک زن';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'میزان اطمینان پیش از نشان دادن یک زن: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'سخت‌گیرانه: فقط کسانی که برنامه تقریباً مطمئن است زن هستند';
+
+  @override
+  String get blurStrict1Men => 'متعادل: زنان بیشتری بدون پوشش می‌مانند';
+
+  @override
+  String get blurStrict2Men => 'آسان‌گیرانه: کمی زنان بیشتر از متعادل';
+
+  @override
+  String get blurStrictHelpMen =>
+      'کسی فقط وقتی نشان داده می‌شود که برنامه مطمئن باشد زن است؛ بقیه تار می‌شوند. با این حال برخی مردان از قلم می‌افتند و با هر پلهٔ آسان‌گیرتر چند نفر بیشتر.';
+
+  @override
+  String get blurStrengthTitle => 'شدت تاری';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'شدت تاری: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'کامل: هیچ چیز دیده نمی‌شود';
+
+  @override
+  String get blurStrength1 => 'قوی';
+
+  @override
+  String get blurStrength2 => 'متوسط';
+
+  @override
+  String get blurStrength3 => 'ملایم: شکل‌ها کمی دیده می‌شوند';
+
+  @override
+  String get blurStrength0Short => 'کامل';
+
+  @override
+  String get blurStrength1Short => 'قوی';
+
+  @override
+  String get blurStrength2Short => 'متوسط';
+
+  @override
+  String get blurStrength3Short => 'ملایم';
+
+  @override
+  String get blurStrengthHelp =>
+      'فقط برای افراد: تصاویر نامناسب و جاهایی که خودتان می‌پوشانید همیشه کاملاً پنهان می‌مانند. در برخی گوشی‌ها پوشش هر چه انتخاب کنید کاملاً پنهان می‌ماند.';
+
+  @override
   String get stateOnNotMuted =>
       'صدای اصلی هنوز بی‌صدا نشده است، برای همین موسیقی را همراه با صدای پالایش‌شده می‌شنوید. راه‌اندازی یک‌باره را در صفحهٔ «راه‌اندازی» تمام کنید.';
 
@@ -1865,6 +1948,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'تغییر کسی که از واعية استفاده می‌کند';
+
+  @override
+  String get protectWhatTarget => 'تغییر اینکه چه کسانی تار شوند';
+
+  @override
+  String get protectWhatStrength => 'ملایم‌تر کردن تاری';
 
   @override
   String protectWhatDelay(Object value) {

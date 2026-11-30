@@ -17,6 +17,14 @@ abstract final class SettingKeys {
   /// Screen blur: who is left uncovered. 0 strict (default), 1 balanced, 2 relaxed (Settings.blurStrictness).
   static const blurStrictness = 'blur_strictness';
 
+  /// Screen blur, the people switch ([blurWomen]): "women" (default) or "men", whatever [gender] says
+  /// (Settings.blurTarget).
+  static const blurTarget = 'blur_target';
+
+  /// Screen blur: how much of what is under a person's cover shows. 0 fully hidden (default), 1 strong, 2 medium,
+  /// 3 light (Settings.blurStrength).
+  static const blurStrength = 'blur_strength';
+
   /// Live filter in stereo; off = mono (owner's decision 0.2.10: about half the battery, keeps up on more
   /// devices). Settings.audioStereo.
   static const audioStereo = 'audio_stereo';
@@ -72,6 +80,7 @@ abstract final class SettingKeys {
   /// Integer settings and their allowed range (inclusive).
   static const Map<String, (int, int)> ranges = {
     blurStrictness: (0, 2),
+    blurStrength: (0, 3),
     prayerSilentMinutes: (5, 90),
     prayerAdhanMinutes: (1, 30),
     prayerMethod: (0, 15),
@@ -90,6 +99,8 @@ abstract final class SettingKeys {
     blurNudity: false,
     blurFailCover: true,
     blurStrictness: 0,
+    blurTarget: 'women',
+    blurStrength: 0,
     audioStereo: false,
     holdSilence: true,
     simpleMode: false,
@@ -123,6 +134,7 @@ abstract final class SettingKeys {
     if (def is String) {
       if (value is! String) return '"$key" takes a string';
       if (key == gender && !const {'', 'man', 'woman'}.contains(value)) return 'gender is "", "man" or "woman"';
+      if (key == blurTarget && !const {'women', 'men'}.contains(value)) return 'blur_target is "women" or "men"';
       if (key == simpleChannel && !const {'alarm', 'notification'}.contains(value)) {
         return 'simple_channel is "alarm" or "notification"';
       }
@@ -143,6 +155,8 @@ class WaaiyaSettings {
     this.blurNudity = false,
     this.blurFailCover = true,
     this.blurStrictness = 0,
+    this.blurTarget = 'women',
+    this.blurStrength = 0,
     this.audioStereo = false,
     this.holdSilence = true,
     this.simpleMode = false,
@@ -172,6 +186,8 @@ class WaaiyaSettings {
         blurNudity: _bool(m[SettingKeys.blurNudity], false),
         blurFailCover: _bool(m[SettingKeys.blurFailCover], true),
         blurStrictness: _int(m[SettingKeys.blurStrictness]).clamp(0, 2),
+        blurTarget: _str(m[SettingKeys.blurTarget]) == 'men' ? 'men' : 'women',
+        blurStrength: _int(m[SettingKeys.blurStrength]).clamp(0, 3),
         audioStereo: _bool(m[SettingKeys.audioStereo], false),
         holdSilence: _bool(m[SettingKeys.holdSilence], true),
         simpleMode: _bool(m[SettingKeys.simpleMode], false),
@@ -205,6 +221,12 @@ class WaaiyaSettings {
 
   /// 0 strict (default), 1 balanced, 2 relaxed.
   final int blurStrictness;
+
+  /// "women" or "men" (Settings.blurTarget).
+  final String blurTarget;
+
+  /// 0 fully hidden .. 3 light (Settings.blurStrength).
+  final int blurStrength;
   final bool audioStereo;
   final bool holdSilence;
   final bool simpleMode;
@@ -239,6 +261,8 @@ class WaaiyaSettings {
         SettingKeys.blurNudity: blurNudity,
         SettingKeys.blurFailCover: blurFailCover,
         SettingKeys.blurStrictness: blurStrictness,
+        SettingKeys.blurTarget: blurTarget,
+        SettingKeys.blurStrength: blurStrength,
         SettingKeys.audioStereo: audioStereo,
         SettingKeys.holdSilence: holdSilence,
         SettingKeys.simpleMode: simpleMode,

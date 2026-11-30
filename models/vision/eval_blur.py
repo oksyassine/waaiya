@@ -26,7 +26,7 @@ from collections import defaultdict
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from imvision import WOMEN, Cover, Vision, load_rgba  # noqa: E402
+from imvision import MEN, WOMEN, Cover, Vision, load_rgba  # noqa: E402
 
 FEMALE = {"/m/03bt1vf", "/m/05r655"}
 MALE = {"/m/04yx4", "/m/01bl7v"}
@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--half", choices=["tune", "report"], help="only the images of this half (see blur_diag.py)")
     ap.add_argument("--seg", help="person segmenter: outlined covers (strips) instead of rectangles")
     ap.add_argument("--bridge-gap", type=float)
+    ap.add_argument("--men", action="store_true",
+                    help="cover men instead (IM_VISION_MEN): the rows then read men covered / women left clear")
     ap.add_argument("--out")
     a = ap.parse_args()
 
@@ -68,7 +70,8 @@ def main():
     with open(os.path.join(a.data, "validation-annotations-bbox.csv"), newline="") as f:
         for r in csv.DictReader(f):
             if r["LabelName"] in FEMALE | MALE:
-                gt[r["ImageID"]].append(("f" if r["LabelName"] in FEMALE else "m", r["IsGroupOf"] == "1",
+                # "f" = the covered side, "m" = the side left clear
+                gt[r["ImageID"]].append(("f" if r["LabelName"] in (MALE if a.men else FEMALE) else "m", r["IsGroupOf"] == "1",
                                          (float(r["XMin"]), float(r["YMin"]), float(r["XMax"]), float(r["YMax"]))))
     full = os.path.join(a.data, "crops/validation/full")
     ids = sorted(i for i in gt if os.path.exists(os.path.join(full, i + ".jpg")))
@@ -77,7 +80,7 @@ def main():
         ids = [i for i in ids if half(i) == a.half]
     ids = ids[a.start: a.start + a.limit] if a.limit else ids[a.start:]
 
-    v = Vision(person=a.person, gender=a.gender, policy=WOMEN, threads=a.threads, seg=a.seg)
+    v = Vision(person=a.person, gender=a.gender, policy=MEN if a.men else WOMEN, threads=a.threads, seg=a.seg)
     if v.status:
         sys.exit("vision: " + v.error)
     kw = {}
@@ -126,7 +129,7 @@ def main():
             print(f"{k + 1}/{len(ids)} women covered {w[0] / max(1, w[1]):.3f}", flush=True)
 
     lines = [f"# Screen blur, end to end ({len(ids)} Open Images validation images"
-             f"{', ' + a.half + ' half' if a.half else ''}{f' from #{a.start}' if a.start else ''}, long side {a.long_side})", "",
+             f"{', ' + a.half + ' half' if a.half else ''}{', MEN policy: rows read men covered / women left clear' if a.men else ''}{f' from #{a.start}' if a.start else ''}, long side {a.long_side})", "",
              f"- person model: `{os.path.basename(a.person)}`; gender model: "
              f"`{os.path.basename(a.gender) if a.gender else 'none (every person covered)'}`",
              f"- params: person_score {prm['person_score']:.2f}, male_clear {prm['male_clear']:g}, "

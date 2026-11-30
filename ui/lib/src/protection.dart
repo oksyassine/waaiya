@@ -98,6 +98,8 @@ String protectWhat(AppLocalizations l, String what, Object? value) {
     'pin_change' => l.protectWhatPinChange,
     'pin_clear' => l.protectWhatPinClear,
     SettingKeys.blurStrictness => l.protectWhatStrictness,
+    SettingKeys.blurTarget => l.protectWhatTarget,
+    SettingKeys.blurStrength => l.protectWhatStrength,
     SettingKeys.gender => l.protectWhatGender,
     SettingKeys.protectDelayMinutes => l.protectWhatDelay(protectDelayLabel(l, value is int ? value : 0)),
     SettingKeys.keepSinging => l.protectWhatOn(l.singingKeepTitle),

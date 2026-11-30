@@ -176,7 +176,8 @@ static void test_paint(void) {
 static void test_protocol(void) {
     ib_settings s = {3, 0, 1};
     CHECK_INT(ib_command("policy 2", &s), 1); CHECK_INT(s.policy, 2);
-    CHECK_INT(ib_command("policy 4", &s), 0); CHECK_INT(s.policy, 2);
+    CHECK_INT(ib_command("policy 6", &s), 1); CHECK_INT(s.policy, 6); /* men + nudity */
+    CHECK_INT(ib_command("policy 8", &s), 0); CHECK_INT(s.policy, 6);
     CHECK_INT(ib_command("policy x", &s), 0);
     CHECK_INT(ib_command("policy", &s), 0);
     CHECK_INT(ib_command("strictness 1\n", &s), 1); CHECK_INT(s.strictness, 1);

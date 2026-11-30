@@ -169,7 +169,7 @@ static int merge_close(im_vrect *r, int n, float gap) {
                 r[i].x1 = fmaxf(r[i].x1, r[j].x1); r[i].y1 = fmaxf(r[i].y1, r[j].y1);
                 r[i].kind = stricter(r[i].kind, r[j].kind);
                 r[i].score = fmaxf(r[i].score, r[j].score);
-                r[i].p_male = -1;
+                r[i].p_clear = -1;
                 r[j] = r[--n];
                 again = 1; /* the grown cover may now reach others: start over */
                 break;
@@ -238,7 +238,7 @@ static im_vrect bridge(const im_vrect *a, const im_vrect *b) {
     im_vrect r = *a;
     r.kind = stricter(a->kind & ~IM_VK_PART, b->kind & ~IM_VK_PART) | IM_VK_PART;
     r.score = fmaxf(a->score, b->score);
-    r.p_male = -1;
+    r.p_clear = -1;
     float ox0 = fmaxf(a->x0, b->x0), ox1 = fminf(a->x1, b->x1), oy0 = fmaxf(a->y0, b->y0), oy1 = fminf(a->y1, b->y1);
     if (fabsf(ax - bx) / sw >= fabsf(ay - by) / sh) { /* side by side */
         r.x0 = fminf(ax, bx); r.x1 = fmaxf(ax, bx);

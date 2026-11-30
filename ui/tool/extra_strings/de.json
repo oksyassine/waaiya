@@ -204,6 +204,8 @@
   "protect_what_apps": "App hinzufügen zu: {name}",
   "protect_what_strictness": "Unschärfe weniger streng machen",
   "protect_what_gender": "Ändern, wer Waaiya nutzt",
+  "protect_what_target": "Ändern, wer unscharf gemacht wird",
+  "protect_what_strength": "Die Unschärfe abschwächen",
   "protect_what_delay": "Warten vor dem Ausschalten ändern auf: {value}",
   "protect_what_pin_change": "PIN ändern",
   "protect_what_pin_clear": "PIN entfernen",

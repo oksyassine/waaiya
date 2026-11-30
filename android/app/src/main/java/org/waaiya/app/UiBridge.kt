@@ -317,6 +317,8 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
             "blur_nudity" to settings.blurNudity,
             "blur_fail_cover" to settings.blurFailCover,
             "blur_strictness" to settings.blurStrictness,
+            "blur_target" to settings.blurTarget,
+            "blur_strength" to settings.blurStrength,
             "audio_stereo" to settings.audioStereo,
             "hold_silence" to settings.holdSilence,
             "simple_mode" to settings.simpleMode,
@@ -454,6 +456,10 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
             "blur_fail_cover" -> settings.blurFailCover = bool()
             "blur_strictness" -> settings.blurStrictness = (value as? Int)?.takeIf { it in 0..2 }
                 ?: throw BadArgs("blur_strictness takes 0, 1 or 2")
+            "blur_target" -> settings.blurTarget = (value as? String)?.takeIf { it == "women" || it == "men" }
+                ?: throw BadArgs("blur_target is \"women\" or \"men\"")
+            "blur_strength" -> settings.blurStrength = (value as? Int)?.takeIf { it in 0..3 }
+                ?: throw BadArgs("blur_strength takes 0 to 3")
             // read by the running filter (stereo) and when Android ends filtering (hold): apply at once
             "audio_stereo" -> settings.audioStereo = bool()
             "hold_silence" -> settings.holdSilence = bool()

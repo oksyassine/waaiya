@@ -303,6 +303,20 @@ def main():
         for _ in range(4):
             e.sh("input swipe 540 600 540 2000 150")
 
+    # --- screen blur chosen before the start: from Android 16, a start without the blur offers "a single app", whose
+    # capture has no screen to blur (CaptureChoice.offerOneApp)
+    if a.blur:
+        e.sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow")
+        e.page("screen")
+        for rid in ("switch_blur_women", "switch_blur_nudity"):
+            for _ in range(6):
+                if e.find(rid=rid):
+                    break
+                e.sh("input swipe 540 1500 540 900 200")
+            e.tap(rid=rid)
+        for _ in range(6):
+            e.sh("input swipe 540 600 540 2000 150")
+
     # --- start
     e.page("filter")
     e.tap(rid="power")
@@ -453,14 +467,6 @@ def main():
 
     # --- screen blur: on, over a still screen, and the last frame gets its extra passes
     if a.blur:
-        e.sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow")
-        e.page("screen")
-        for rid in ("switch_blur_women", "switch_blur_nudity"):
-            for _ in range(6):
-                if e.find(rid=rid):
-                    break
-                e.sh("input swipe 540 1500 540 900 200")
-            e.tap(rid=rid)
         time.sleep(6)
         e.sh("input keyevent KEYCODE_HOME")   # the launcher: a still screen
         time.sleep(5)

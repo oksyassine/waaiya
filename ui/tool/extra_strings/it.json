@@ -204,6 +204,8 @@
   "protect_what_apps": "Aggiungere un'app a: {name}",
   "protect_what_strictness": "Rendere la sfocatura meno rigorosa",
   "protect_what_gender": "Cambiare chi usa Waaiya",
+  "protect_what_target": "Cambiare chi viene sfocato",
+  "protect_what_strength": "Rendere la sfocatura più leggera",
   "protect_what_delay": "Cambia l'attesa prima di spegnere in: {value}",
   "protect_what_pin_change": "Cambiare il PIN",
   "protect_what_pin_clear": "Rimuovere il PIN",

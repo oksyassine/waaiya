@@ -82,6 +82,7 @@ class BlurOverlay(private val context: Context) {
                 if (layer !== l) return@connect                 // detached meanwhile
                 if (ok) {
                     host = Host.SHELL
+                    l.setStrength(strength)
                     show(lastRects, lastCount, lastThumb, lastFail, lastTest)
                 } else {
                     Log.w(TAG, "blur: shell layer unavailable, using a window")
@@ -126,7 +127,7 @@ class BlurOverlay(private val context: Context) {
                                           else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             if (Build.VERSION.SDK_INT >= 30) p.fitInsetsTypes = 0
             if (h == Host.APP_OVERLAY) { p.x = PARKED[0]; p.y = PARKED[1]; p.width = 1; p.height = 1 } // sized to its group in show()
-            val v = CoverView(ctx)
+            val v = CoverView(ctx).also { it.strength = strength }
             try {
                 w.addView(v, p)
             } catch (e: Exception) {
@@ -213,11 +214,23 @@ class BlurOverlay(private val context: Context) {
             }
             layer = l
             host = Host.SHELL
+            l.setStrength(strength)
             show(lastRects, lastCount, lastThumb, lastFail, lastTest)
             wins.forEach { runCatching { wm?.removeViewImmediate(it.v) } }
             wins.clear()
         }
     }
+
+    /** How much of what is under a person's cover shows ([Settings.blurStrength], 0 opaque .. 3 light); main thread. */
+    var strength = 0
+        set(v) {
+            val n = v.coerceIn(0, STRENGTH_CELL_DP.size - 1)
+            if (n == field) return
+            field = n
+            layer?.setStrength(n)
+            wins.forEach { it.v.strength = n }
+            refresh()
+        }
 
     /** Changes only the failure display, keeping the current covers. */
     fun setFailMode(failMode: Int) {
@@ -365,7 +378,10 @@ class BlurOverlay(private val context: Context) {
         private var oy = 0
         private val bmp = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         private val tint = Paint().apply { color = Color.argb(200, 30, 30, 30) } // mostly opaque: shapes and colours do not show through
-        // Heavy blur: each cover shows its own area averaged into a few big cells (about BLUR_CELL_DP each),
+        /** [BlurOverlay.strength]: smaller cells, a lighter tint and a little of the real screen through people's covers. */
+        var strength = 0
+            set(v) { field = v; tint.alpha = STRENGTH_TINT[v]; bmp.alpha = STRENGTH_CELLS_ALPHA[v] }
+        // Heavy blur: each cover shows its own area averaged into a few big cells (about STRENGTH_CELL_DP each),
         // smoothed by bitmap filtering, so faces, hair and outlines melt into the surroundings.
         private var thumbPx = IntArray(0)
         private var thumbW = 0
@@ -443,7 +459,7 @@ class BlurOverlay(private val context: Context) {
                 return
             }
             val radius = 12 * density
-            val cell = BLUR_CELL_DP * density
+            val cell = STRENGTH_CELL_DP[strength] * density
             for (i in 0 until count) {
                 r.set(rects[i * 5] * w, rects[i * 5 + 1] * h, rects[i * 5 + 2] * w, rects[i * 5 + 3] * h)
                 // outside this window (another window of the pool draws it): skip the cell averaging
@@ -467,7 +483,7 @@ class BlurOverlay(private val context: Context) {
                         c.save(); c.clipRect(r)
                         c.drawBitmap(cells, cellSrc, dst, bmp)
                         c.restore()
-                    } else c.drawRect(r, solid)
+                    } else c.drawRect(r, solid) // no picture of what is under: opaque, whatever the strength
                     // strips overlap a little (no gaps): their tint is drawn once over their union, below
                     if (part) parts.op(r.left.toInt(), r.top.toInt(), Math.ceil(r.right.toDouble()).toInt(),
                         Math.ceil(r.bottom.toDouble()).toInt(), android.graphics.Region.Op.UNION)
@@ -498,8 +514,11 @@ class BlurOverlay(private val context: Context) {
         /** Self-test square, drawn at the left edge, half-way down, for at most a second when the blur starts
          *  (not at the top: an app overlay may sit under the status bar). */
         const val TEST_SQUARE_DP = 16f
-        /** Window hosts: blur cell size; a person's cover shows only a few soft blobs of colour. */
-        const val BLUR_CELL_DP = 140f
+        /** Window hosts, per [strength]: blur cell size (at 0 a person's cover shows only a few soft blobs of colour),
+         *  the tint over it, and the cells' opacity (below 255 a little of the real screen shows through). */
+        val STRENGTH_CELL_DP = floatArrayOf(140f, 80f, 44f, 24f)
+        val STRENGTH_TINT = intArrayOf(200, 160, 120, 80)
+        val STRENGTH_CELLS_ALPHA = intArrayOf(255, 235, 210, 185)
         const val MAX_CELLS = 8
         /** App-overlay host: a whole-screen cover stops here (fraction of the height), leaving the bottom touchable. */
         const val FULL_COVER_BOTTOM = 0.88f

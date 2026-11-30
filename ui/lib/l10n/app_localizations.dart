@@ -1540,6 +1540,150 @@ abstract class AppLocalizations {
   /// **'لا يظهر الشخص إلا إذا تأكد التطبيق أنه رجل، ويُموَّه كل من سواه. في الوضع الصارم يظهر نحو 7 رجال من كل 100، وفي المتوازن نحو 14، وفي المتساهل نحو 16. ومع ذلك تفوت بعض النساء، وكل درجة أقل صرامة تُفوّت نحو امرأة إضافية من كل 100.'**
   String get blurStrictHelp;
 
+  /// Android string blur_men_title
+  ///
+  /// In ar, this message translates to:
+  /// **'تمويه صور الرجال'**
+  String get blurMenTitle;
+
+  /// Android string blur_men_body
+  ///
+  /// In ar, this message translates to:
+  /// **'يغطّي الجسم كله. وإن لم يتأكّد التطبيق أن الشخص امرأة، غطّاه أيضًا.'**
+  String get blurMenBody;
+
+  /// Android string blur_target_title
+  ///
+  /// In ar, this message translates to:
+  /// **'من يُموَّه'**
+  String get blurTargetTitle;
+
+  /// Android string blur_target_value
+  ///
+  /// In ar, this message translates to:
+  /// **'من يُموَّه: {who}'**
+  String blurTargetValue(String who);
+
+  /// Android string blur_target_women
+  ///
+  /// In ar, this message translates to:
+  /// **'النساء'**
+  String get blurTargetWomen;
+
+  /// Android string blur_target_men
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجال'**
+  String get blurTargetMen;
+
+  /// Android string blur_target_help
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيارك أنت، أيًّا كان جوابك عن نفسك في البداية.'**
+  String get blurTargetHelp;
+
+  /// Android string blur_strict_title_men
+  ///
+  /// In ar, this message translates to:
+  /// **'مدى التأكد قبل إظهار امرأة'**
+  String get blurStrictTitleMen;
+
+  /// Android string blur_strict_value_men
+  ///
+  /// In ar, this message translates to:
+  /// **'مدى التأكد قبل إظهار امرأة: {level}'**
+  String blurStrictValueMen(String level);
+
+  /// Android string blur_strict_0_men
+  ///
+  /// In ar, this message translates to:
+  /// **'صارم: فقط من يكاد التطبيق يجزم أنها امرأة'**
+  String get blurStrict0Men;
+
+  /// Android string blur_strict_1_men
+  ///
+  /// In ar, this message translates to:
+  /// **'متوازن: تظهر نساء أكثر دون تغطية'**
+  String get blurStrict1Men;
+
+  /// Android string blur_strict_2_men
+  ///
+  /// In ar, this message translates to:
+  /// **'متساهل: نساء أكثر بقليل من المتوازن'**
+  String get blurStrict2Men;
+
+  /// Android string blur_strict_help_men
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يظهر الشخص إلا إذا تأكد التطبيق أنها امرأة، ويُموَّه كل من سواها. ومع ذلك يفوت بعض الرجال، ويزدادون قليلًا مع كل درجة أقل صرامة.'**
+  String get blurStrictHelpMen;
+
+  /// Android string blur_strength_title
+  ///
+  /// In ar, this message translates to:
+  /// **'قوة التمويه'**
+  String get blurStrengthTitle;
+
+  /// Android string blur_strength_value
+  ///
+  /// In ar, this message translates to:
+  /// **'قوة التمويه: {level}'**
+  String blurStrengthValue(String level);
+
+  /// Android string blur_strength_0
+  ///
+  /// In ar, this message translates to:
+  /// **'كاملة: لا يظهر شيء'**
+  String get blurStrength0;
+
+  /// Android string blur_strength_1
+  ///
+  /// In ar, this message translates to:
+  /// **'قوية'**
+  String get blurStrength1;
+
+  /// Android string blur_strength_2
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get blurStrength2;
+
+  /// Android string blur_strength_3
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيفة: تظهر الأشكال قليلًا'**
+  String get blurStrength3;
+
+  /// Android string blur_strength_0_short
+  ///
+  /// In ar, this message translates to:
+  /// **'كاملة'**
+  String get blurStrength0Short;
+
+  /// Android string blur_strength_1_short
+  ///
+  /// In ar, this message translates to:
+  /// **'قوية'**
+  String get blurStrength1Short;
+
+  /// Android string blur_strength_2_short
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get blurStrength2Short;
+
+  /// Android string blur_strength_3_short
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيفة'**
+  String get blurStrength3Short;
+
+  /// Android string blur_strength_help
+  ///
+  /// In ar, this message translates to:
+  /// **'للأشخاص فقط: الصور غير المحتشمة والمناطق التي تغطيها بنفسك تبقى مخفية تمامًا دائمًا. وفي بعض الهواتف يبقى الغطاء مخفيًا تمامًا مهما اخترت.'**
+  String get blurStrengthHelp;
+
   /// Android string state_on_not_muted
   ///
   /// In ar, this message translates to:
@@ -3249,6 +3393,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تغيير من يستعمل واعية'**
   String get protectWhatGender;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير من يُموَّه'**
+  String get protectWhatTarget;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'جعل التمويه أخف'**
+  String get protectWhatStrength;
 
   /// Flutter only. Not reviewed yet except in English.
   ///

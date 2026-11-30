@@ -204,6 +204,8 @@
   "protect_what_apps": "App toevoegen aan: {name}",
   "protect_what_strictness": "Vervaging minder streng maken",
   "protect_what_gender": "Wijzigen wie Waaiya gebruikt",
+  "protect_what_target": "Wijzigen wie vervaagd wordt",
+  "protect_what_strength": "De vervaging lichter maken",
   "protect_what_delay": "Wachten voor het uitzetten wijzigen in: {value}",
   "protect_what_pin_change": "Pincode wijzigen",
   "protect_what_pin_clear": "Pincode verwijderen",

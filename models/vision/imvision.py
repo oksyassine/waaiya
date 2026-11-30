@@ -12,7 +12,7 @@ import os
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WOMEN, NSFW = 1, 2
+WOMEN, NSFW, MEN = 1, 2, 4
 KINDS = {0: "clear", 1: "woman", 2: "unsure", 3: "nsfw", 4: "full"}
 SHAPE_ROWS = 16
 PART = 16  # IM_VK_PART: a strip of an outline or a bridge
@@ -21,10 +21,10 @@ OUT_MAX = 256  # rects per frame, as the app's buffers (vision_jni.c)
 
 class VRect(C.Structure):
     _fields_ = [("x0", C.c_float), ("y0", C.c_float), ("x1", C.c_float), ("y1", C.c_float), ("kind", C.c_int),
-                ("score", C.c_float), ("p_male", C.c_float)]
+                ("score", C.c_float), ("p_clear", C.c_float)]
 
     def as_tuple(self):
-        return (self.x0, self.y0, self.x1, self.y1, KINDS[self.kind & ~PART], self.score, self.p_male, bool(self.kind & PART))
+        return (self.x0, self.y0, self.x1, self.y1, KINDS[self.kind & ~PART], self.score, self.p_clear, bool(self.kind & PART))
 
 
 class VShape(C.Structure):

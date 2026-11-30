@@ -37,7 +37,10 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         private const val TAG = "IslamicMute"
         private const val LONG_SIDE = 640           // capture size: long side in pixels
         private const val NSFW_EVERY_MS = 300.0     // the nudity model is slower: a few times a second
-        private const val STALL_MS = 1500L          // a frame waiting longer than this = "cannot keep up"
+        private const val STALL_MS = 1500L          // a frame waiting longer than this = "cannot keep up": warning bar
+        // ... and the whole screen is covered only after this long (slow phones take ~1 s a frame, and one longer
+        // frame (garbage collection, the system busy) used to cover the whole screen for a moment)
+        private const val STALL_COVER_MS = 5000L
         private const val SELF_TEST_MS = 1000L
         private const val THUMB_W = 24              // blurred picture: the frame shrunk to 24 cells wide
         private const val MIN_INTERVAL_MS = 50L     // at most ~20 analysed frames a second (battery)
@@ -382,11 +385,15 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         // A model missing from this build never comes back: a whole-screen cover would hide the app's own switch
         // for good, so that case gets the badge (and the status line says which model is missing).
         if (modelsBad) return 2
-        val failing = failStreak >= 3 || (busy != 0L && now - busy > STALL_MS)
+        val stalled = busy != 0L && now - busy > STALL_MS
+        val failing = failStreak >= 3 || stalled
+        if (!failing) return 0
         // a full-screen cover only where touches pass through it (accessibility overlay): otherwise the phone is stuck
         val canCover = settings.blurFailCover &&
             (overlay.host == BlurOverlay.Host.ACCESSIBILITY || overlay.host == BlurOverlay.Host.SHELL)
-        return if (!failing) 0 else if (canCover) 1 else 2
+        // failing models cover at once; a slow frame only once it is really stuck
+        val stuck = failStreak >= 3 || now - busy > STALL_COVER_MS
+        return if (canCover && stuck) 1 else 2
     }
 
     private val watchdog = object : Runnable {
@@ -394,6 +401,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
             if (stopped) return
             if (captureFailed) { reportNoCapture(); main.postDelayed(this, 500); return }
             apply(if (settings.blurOn) Vision.policy(settings) else 0) // settings apply live
+            overlay.strength = settings.blurStrength
             val mc = settings.blurMaleClear
             if (mc != maleClear) { maleClear = mc; worker.post { vision?.setMaleClear(mc) } }
             if (policy <= 0) { main.postDelayed(this, 500); return }

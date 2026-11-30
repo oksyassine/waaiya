@@ -832,6 +832,89 @@ class AppLocalizationsBn extends AppLocalizations {
       'অ্যাপ যখন নিশ্চিত হয় যে কেউ পুরুষ, শুধু তখনই তাকে দেখানো হয়; বাকি সবাইকে ব্লার করা হয়। কঠোরে প্রতি ১০০ জনে প্রায় ৭ জন পুরুষ দেখানো হয়; মাঝামাঝিতে প্রায় ১৪, শিথিলে প্রায় ১৬। তবুও কিছু নারী ধরা পড়েন না; প্রতিটি কম কঠোর ধাপে প্রতি ১০০ জনে আরও প্রায় ১ জন ধরা পড়েন না।';
 
   @override
+  String get blurMenTitle => 'পুরুষদের ছবি ব্লার করুন';
+
+  @override
+  String get blurMenBody =>
+      'পুরো শরীর ঢেকে দেয়। কেউ নারী কিনা অ্যাপ নিশ্চিত না হলে, তাকেও ঢেকে দেয়।';
+
+  @override
+  String get blurTargetTitle => 'কাকে ব্লার করবেন';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'কাকে ব্লার করবেন: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'নারী';
+
+  @override
+  String get blurTargetMen => 'পুরুষ';
+
+  @override
+  String get blurTargetHelp =>
+      'আপনার নিজের পছন্দ, শুরুতে নিজের সম্পর্কে যা-ই বলে থাকুন।';
+
+  @override
+  String get blurStrictTitleMen => 'কোনো নারীকে দেখানোর আগে কতটা নিশ্চিত';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'কোনো নারীকে দেখানোর আগে কতটা নিশ্চিত: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'কঠোর: শুধু যাদের অ্যাপ প্রায় নিশ্চিতভাবে নারী মনে করে';
+
+  @override
+  String get blurStrict1Men => 'মাঝামাঝি: আরও বেশি নারী ঢাকা ছাড়া থাকে';
+
+  @override
+  String get blurStrict2Men => 'শিথিল: মাঝামাঝির চেয়ে আরও কিছু নারী';
+
+  @override
+  String get blurStrictHelpMen =>
+      'অ্যাপ নিশ্চিত হলে তবেই কাউকে নারী হিসেবে দেখানো হয়; বাকি সবাই ব্লার হয়। তবুও কিছু পুরুষ বাদ পড়ে, প্রতিটি কম কঠোর ধাপে আরও কয়েকজন।';
+
+  @override
+  String get blurStrengthTitle => 'ব্লারের মাত্রা';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'ব্লারের মাত্রা: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'পূর্ণ: কিছুই দেখা যায় না';
+
+  @override
+  String get blurStrength1 => 'জোরালো';
+
+  @override
+  String get blurStrength2 => 'মাঝারি';
+
+  @override
+  String get blurStrength3 => 'হালকা: আকার একটু দেখা যায়';
+
+  @override
+  String get blurStrength0Short => 'পূর্ণ';
+
+  @override
+  String get blurStrength1Short => 'জোরালো';
+
+  @override
+  String get blurStrength2Short => 'মাঝারি';
+
+  @override
+  String get blurStrength3Short => 'হালকা';
+
+  @override
+  String get blurStrengthHelp =>
+      'শুধু মানুষের জন্য: অশালীন ছবি আর আপনি নিজে যে জায়গা ঢাকেন, সেগুলো সবসময় পুরো ঢাকা থাকে। কিছু ফোনে আপনি যা-ই বাছুন, ঢাকনা পুরো ঢাকা থাকে।';
+
+  @override
   String get stateOnNotMuted =>
       'আসল শব্দ এখনো নীরব হয়নি, তাই আপনি ফিল্টার করা শব্দের সাথে মিউজিকও শুনছেন। “সেটআপ” পাতায় এককালীন সেটআপ শেষ করুন।';
 
@@ -1863,6 +1946,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Waaiya কে ব্যবহার করেন তা বদলানো';
+
+  @override
+  String get protectWhatTarget => 'কাকে ব্লার করা হবে তা বদলানো';
+
+  @override
+  String get protectWhatStrength => 'ব্লার হালকা করা';
 
   @override
   String protectWhatDelay(Object value) {
