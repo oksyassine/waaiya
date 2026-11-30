@@ -49,6 +49,11 @@ per crop, about 90% Conv.
 | 320 | 94.4% | 93.5% | 74.2% | 123 |
 
   10-16% faster for a coverage loss below the 95.7% bar: not kept.
+- **NNAPI execution provider** (2026-11-30, ORT 1.20.0, the MT6769 phone, detector only, tiles taking turns,
+  2 threads): CPU 241 ms, NNAPI 920 ms, NNAPI fp16 921 ms. The chip has no accelerator NNAPI can use: about 4x
+  slower. Not kept.
+- **Threads** (same run): detector 387 / 240 / 230 / 245 / 236 ms with 1 / 2 / 3 / 4 / 6 threads; detector +
+  gender_v3 (reuse 3) 383 ms with 2 threads, 423 ms with 4. Two big cores: 2 threads (the app's setting) is best.
 
 ## Kept: covered people keep their verdict for a few frames (2026-11-27)
 
