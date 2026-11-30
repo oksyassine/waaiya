@@ -249,6 +249,46 @@ def main():
         c.update(t, img, [VRect(0, 0, 1, 1, 4, 0.9, -1)])
     check("covers not in the capture: nudity hold does not double",
           not any(r[4] == "full" for r in c.update(3200 + 1600, img, None)))
+
+    # not in the capture: covers follow a scroll between detections (frames passed with dets None)
+    c = Cover(covers_visible=False, static_level=0)
+    c.update(0, img, [det(0.4, 0.4, 0.6, 0.7)])
+    out = c.update(100, np.roll(img, -80, axis=0), None)  # the page moved up by 80 px = 0.125 of the height
+    check("scroll: the cover moves up with the content", covers(out, 0.5, 0.3) and not covers(out, 0.5, 0.68))
+    check("scroll: the total movement is reported", abs(c.scroll() + 0.125) < 1e-4)
+    out = c.update(300, np.roll(img, -320, axis=0), None)  # a flick: another 240 px (0.375) in one frame
+    check("scroll: a flick of over a third of the screen is followed",
+          covers(out, 0.5, 0.0) and not covers(out, 0.5, 0.3) and abs(c.scroll() + 0.5) < 1e-4)
+    # a detection from an older frame is moved by the scroll since then and lands on the person's track (one cover);
+    # what scrolled in since that frame is covered until a detection sees it
+    c = Cover(covers_visible=False, static_level=0, merge_gap=0)
+    c.update(0, img, [det(0.4, 0.4, 0.6, 0.7)])
+    at = c.scroll()                                   # a detection starts on this frame
+    c.update(100, np.roll(img, -80, axis=0), None)    # the page moves up by 0.125 meanwhile
+    out = c.update_late(150, [det(0.4, 0.4, 0.6, 0.7)], at)
+    people = [r for r in out if not (r[0] == 0 and r[2] == 1)]
+    check("late detection moved by the scroll since its frame: still one cover, at the new place",
+          len(people) == 1 and covers(people, 0.5, 0.3) and not covers(people, 0.5, 0.68))
+    check("late detection: the part that scrolled in since its frame is covered (a full-width band at the bottom)",
+          covers(out, 0.1, 0.9) and covers(out, 0.9, 0.99) and not covers(out, 0.1, 0.5))
+    out = c.update_late(200, [det(0.4, 0.275, 0.6, 0.575)], c.scroll())
+    check("a detection of the current frame clears the band", not covers(out, 0.1, 0.9))
+    c = Cover(covers_visible=False, static_level=0)
+    c.update(0, img, [])
+    at = c.scroll()
+    c.update(100, np.roll(img, 80, axis=0), None)     # scrolling down: new content comes in at the top
+    out = c.update_late(150, [], at)
+    check("scrolling down: the band is at the top", covers(out, 0.5, 0.05) and not covers(out, 0.5, 0.5))
+    # no cover expires between detections, however slow they are; it expires on a detection frame that misses it
+    c = Cover(covers_visible=False, static_level=0)
+    c.update(0, img, [det(0.4, 0.4, 0.6, 0.7)])
+    check("no expiry on frames without detections", covers(c.update(900, img, None), 0.5, 0.5))
+    check("expiry on the next detection frame past the hold", not covers(c.update(1000, img, []), 0.5, 0.5))
+    # something other than a scroll (a new picture): covers stay where they are
+    c = Cover(covers_visible=False, static_level=0)
+    c.update(0, img, [det(0.4, 0.4, 0.6, 0.7)])
+    out = c.update(100, texture(7), None)
+    check("a new picture is not taken for a scroll", covers(out, 0.5, 0.5) and c.scroll() == 0.0)
     print("ALL PASS" if ok else "SOME FAILED")
     sys.exit(0 if ok else 1)
 
