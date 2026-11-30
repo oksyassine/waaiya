@@ -151,8 +151,14 @@ static int stricter(int a, int b) {
 
 static void drop(im_cover *c, int i) { c->t[i] = c->t[--c->nt]; }
 
-/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, until
- * no pair is left. Only the drawn rects are merged; tracks stay one per person. A FULL rect is left alone. */
+/* A group may be at most this many times as tall as the taller of the two covers it joins. People side by side keep
+ * their height when grouped; covers that chain down a page of photos (a grid of thumbnails, rows of people) do not,
+ * and without this limit they became one cover over most of the screen, text included (a phone, 2026-11-30). */
+#define MERGE_MAX_GROW 1.5f
+
+/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, unless
+ * that box is more than MERGE_MAX_GROW times as tall as the taller of them, until no pair is left. Only the drawn
+ * rects are merged; tracks stay one per person. A FULL rect is left alone. */
 static int merge_close(im_vrect *r, int n, float gap) {
     if (gap <= 0) return n;
     for (int again = 1; again;) {
@@ -165,6 +171,8 @@ static int merge_close(im_vrect *r, int n, float gap) {
                 float gx = fmaxf(r[i].x0, r[j].x0) - fminf(r[i].x1, r[j].x1); /* < 0: they overlap on this axis */
                 float gy = fmaxf(r[i].y0, r[j].y0) - fminf(r[i].y1, r[j].y1);
                 if (gx > g || gy > g) continue;
+                float uh = fmaxf(r[i].y1, r[j].y1) - fminf(r[i].y0, r[j].y0);
+                if (uh > MERGE_MAX_GROW * fmaxf(r[i].y1 - r[i].y0, r[j].y1 - r[j].y0)) continue;
                 r[i].x0 = fminf(r[i].x0, r[j].x0); r[i].y0 = fminf(r[i].y0, r[j].y0);
                 r[i].x1 = fmaxf(r[i].x1, r[j].x1); r[i].y1 = fmaxf(r[i].y1, r[j].y1);
                 r[i].kind = stricter(r[i].kind, r[j].kind);

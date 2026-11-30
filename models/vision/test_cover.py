@@ -77,6 +77,13 @@ def main():
     out = c.update(0, img, [det(0.05, 0.1, 0.15, 0.3), det(0.8, 0.6, 0.9, 0.8)])
     check("people far apart keep their own covers", len(out) == 2 and not covers(out, 0.5, 0.45))
     c = Cover(covers_visible=False, static_level=0)
+    out = c.update(0, img, [det(0.1, 0.05 + k * 0.2, 0.25, 0.2 + k * 0.2) for k in range(5)])
+    check("a column of people (a page of photos) is not chained into one cover",
+          len(out) >= 3 and max(r[3] - r[1] for r in out) < 0.5)
+    c = Cover(covers_visible=False, static_level=0)
+    out = c.update(0, img, [det(0.1, 0.3, 0.3, 0.9), det(0.4, 0.5, 0.48, 0.7)])
+    check("a near and a far person side by side are still one group", len(out) == 1 and covers(out, 0.35, 0.6))
+    c = Cover(covers_visible=False, static_level=0)
     c.update(0, img, [VRect(0, 0, 1, 1, 4, 0.9, -1)])
     out = c.update(10, img, [det(0.4, 0.4, 0.6, 0.8)])
     check("a whole-frame cover is not merged into", sum(r[4] == "full" for r in out) == 1 and len(out) == 2)

@@ -47,3 +47,20 @@ choose the value.
 
 Cost: about 5 points more of the screen covered. With the gender model, a man standing between covered people is
 now covered as well; that number has not been measured again (needs `gender.onnx`).
+
+### Groups no taller than 1.5x (2026-11-30)
+
+On a phone, a Google Images grid of people (Men target, rectangles because frames were slow) was drawn as one
+cover over 88% of the screen, captions included: covers chained down the page, each group reaching the next row.
+A group may now be at most 1.5x as tall as the taller cover it joins (`MERGE_MAX_GROW`); people side by side keep
+their height and still group. That phone frame, run again through the C code: 10 covers, the biggest 13% of the
+screen (before: 1 cover, 88%).
+
+gender_v3, male_clear 0.999, report half, before -> after:
+
+| target | women covered | group boxes | men left clear | screen covered |
+|---|---|---|---|---|
+| women | 95.8% -> 95.7% | 92.4% -> 91.6% | 7.3% -> 7.3% | 70.2% -> 70.1% |
+| men (`--men`: men covered / women left clear) | 95.1% -> 95.1% | 86.9% -> 86.9% | 7.3% -> 7.3% | 72.2% -> 72.1% |
+
+Cost: 2 of 2478 women and 1 of 131 group boxes no longer fully covered on photos.
