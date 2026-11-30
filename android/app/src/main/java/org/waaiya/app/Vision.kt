@@ -4,10 +4,15 @@ import android.content.Context
 import java.nio.ByteBuffer
 
 /**
- * Screen blur models and tracker (engine/src/im_vision.c + im_cover.c) through JNI. Not thread-safe: one thread
- * (ScreenBlur's worker) owns it.
+ * Screen blur models and tracker (engine/src/im_vision.c + im_cover.c) through JNI. Two parts, each used by one
+ * thread at a time: the models ([detect] and the model settings [setTilesPerFrame], [setOutlines], [setMaleClear])
+ * and the tracker ([frame], [apply], [scroll], [setCoversVisible]). [frame] with models = true uses both. ScreenBlur
+ * runs the models on its models thread and the tracker on its worker, and closes this on the models thread. The
+ * models part is also locked, so a setting changed from another thread waits for a detection instead of racing it.
  */
 class Vision private constructor(private var handle: Long) : AutoCloseable {
+    private val modelLock = Any()
+
     companion object {
         init {
             System.loadLibrary("onnxruntime")
@@ -26,6 +31,9 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
         @JvmStatic private external fun nativeFrame(h: Long, buf: ByteBuffer, w: Int, hh: Int, stride: Int, tMs: Double,
                                                     models: Boolean, nsfw: Boolean, out: FloatArray, thumb: IntArray?,
                                                     tw: Int, th: Int): Int
+        @JvmStatic private external fun nativeDetect(h: Long, buf: ByteBuffer, w: Int, hh: Int, stride: Int, nsfw: Boolean): Int
+        @JvmStatic private external fun nativeApply(h: Long, tMs: Double, scrollAt: Float, out: FloatArray): Int
+        @JvmStatic private external fun nativeScroll(h: Long): Float
 
         // engine/include/im_vision.h
         const val POLICY_WOMEN = 1
@@ -58,13 +66,13 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
     fun setCoversVisible(v: Boolean) { if (handle != 0L) nativeSetCoversVisible(handle, v) }
 
     /** A person is left uncovered only when the model's p(man) is at least [t] (Settings.blurMaleClear). */
-    fun setMaleClear(t: Float) { if (handle != 0L) nativeSetMaleClear(handle, t) }
+    fun setMaleClear(t: Float) = synchronized(modelLock) { if (handle != 0L) nativeSetMaleClear(handle, t) }
 
     /** Portrait frames: person-detector tiles per frame (0 = all every frame, 1 = one, taking turns). */
-    fun setTilesPerFrame(n: Int) { if (handle != 0L) nativeSetTilesPerFrame(handle, n) }
+    fun setTilesPerFrame(n: Int) = synchronized(modelLock) { if (handle != 0L) nativeSetTilesPerFrame(handle, n) }
 
     /** Person outlines (when the segmenter is bundled); false = whole rectangles, skipping the segmenter. */
-    fun setOutlines(on: Boolean) { if (handle != 0L) nativeSetOutlines(handle, on) }
+    fun setOutlines(on: Boolean) = synchronized(modelLock) { if (handle != 0L) nativeSetOutlines(handle, on) }
 
     /** Result of one frame: rects as x0,y0,x1,y1 (0..1), kind (maybe | [KIND_PART]); [failed] = the models failed
      *  (covers were held). */
@@ -72,12 +80,33 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
 
     fun frame(buf: ByteBuffer, w: Int, h: Int, stride: Int, tMs: Double, models: Boolean, nsfw: Boolean,
               out: Frame, thumb: IntArray?, tw: Int, th: Int) {
-        val r = if (handle == 0L) -1 else nativeFrame(handle, buf, w, h, stride, tMs, models, nsfw, out.rects, thumb, tw, th)
+        val r = if (models) synchronized(modelLock) { frameNative(buf, w, h, stride, tMs, true, nsfw, out, thumb, tw, th) }
+            else frameNative(buf, w, h, stride, tMs, false, false, out, thumb, tw, th)
         out.failed = r < 0
         out.count = if (r < 0) -r - 1 else r
     }
 
-    override fun close() {
+    /** Models only, on a frame already passed to [frame] (with models = false); the result is kept for [apply].
+     *  False when the models failed. */
+    fun detect(buf: ByteBuffer, w: Int, h: Int, stride: Int, nsfw: Boolean): Boolean =
+        synchronized(modelLock) { handle != 0L && nativeDetect(handle, buf, w, h, stride, nsfw) >= 0 }
+
+    private fun frameNative(buf: ByteBuffer, w: Int, h: Int, stride: Int, tMs: Double, models: Boolean, nsfw: Boolean,
+                            out: Frame, thumb: IntArray?, tw: Int, th: Int): Int =
+        if (handle == 0L) -1 else nativeFrame(handle, buf, w, h, stride, tMs, models, nsfw, out.rects, thumb, tw, th)
+
+    /** The last [detect] result into the tracker at [tMs]: [scrollAt] = [scroll] when its frame was passed to
+     *  [frame]; it is moved by the scroll since, and what scrolled in since stays covered until a detection sees it. */
+    fun apply(tMs: Double, scrollAt: Float, out: Frame) {
+        val r = if (handle == 0L) -1 else nativeApply(handle, tMs, scrollAt, out.rects)
+        out.failed = r < 0
+        out.count = if (r < 0) -r - 1 else r
+    }
+
+    /** How far the screen's content has scrolled in total (frame heights), covers not in the capture. */
+    fun scroll(): Float = if (handle == 0L) 0f else nativeScroll(handle)
+
+    override fun close() = synchronized(modelLock) {
         if (handle != 0L) { nativeDestroy(handle); handle = 0L }
     }
 }

@@ -25,6 +25,11 @@ import java.nio.ByteBuffer
  * either fully covered or shown with a warning badge (Settings.blurFailCover).
  * The overlay is drawn after the frame was captured (~1 frame + model time), so new content can show uncovered for
  * that long: covers are widened and moved ahead by the measured motion to limit it.
+ *
+ * Covers not in the capture (the usual case): the models run on their own thread while every new frame goes through
+ * the tracker alone (a few ms), so covers follow a scroll at the capture's pace instead of the models'; a detection
+ * is then moved by the scroll since its frame, and what scrolled in meanwhile stays covered until one has seen it
+ * (Vision.apply). Covers in the capture: one thread does both, frame by frame, as the tracker needs.
  */
 class ScreenBlur(private val context: Context, private val projection: MediaProjection, private val settings: Settings) {
     enum class State {
@@ -74,6 +79,9 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
     private val main = Handler(Looper.getMainLooper())
     private val thread = HandlerThread("im-blur", Process.THREAD_PRIORITY_DEFAULT).apply { start() }
     private val worker = Handler(thread.looper)
+    // Vision's models part (detect, model settings, close) runs here; the worker owns everything else
+    private val modelsThread = HandlerThread("im-blur-models", Process.THREAD_PRIORITY_DEFAULT).apply { start() }
+    private val models = Handler(modelsThread.looper)
     private val overlay = BlurOverlay(context)
     private var display: VirtualDisplay? = null
     private var reader: ImageReader? = null
@@ -114,6 +122,17 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
     private var stillAt = 0L
     private var tilePasses = 0
     private var stillPasses = 0
+    // models on their own thread (covers not in the capture; worker-thread state)
+    private var detecting = false
+    private var detBuf: ByteBuffer? = null      // the frame the models are looking at
+    private var lastBuf: ByteBuffer? = null     // the newest frame the tracker saw, for the next detection
+    private var lastStride = 0
+    private var lastT = 0.0
+    private var lastAt = 0L
+    private var lastScroll = 0f
+    private var lastGen = -1
+    private var lastBm: Bitmap? = null
+    private var trackerGen = 0                  // the tracker was made again (self-test): older detections are dropped
     /** Policy in force (main thread writes): 0 = blur off, the virtual display is parked (no surface, no cost). */
     @Volatile private var policy = -1
 
@@ -170,7 +189,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
             worker.post {
                 gen++
                 runCatching { display?.surface = null }
-                vision?.close(); vision = null
+                closeVision()
                 modelsBad = false; failStreak = 0
             }
             publish(null)
@@ -185,7 +204,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         worker.post {
             if (policy != p) return@post // changed again meanwhile
             if (turningOn) { testDone = false; coversVisible = false; testUntil = SystemClock.uptimeMillis() + SELF_TEST_MS }
-            vision?.close()
+            closeVision()
             vision = Vision.open(context, p, coversVisible).also {
                 modelsBad = it.status != 0
                 if (modelsBad) Log.e(TAG, "blur models: ${it.error}")
@@ -209,11 +228,20 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         worker.post {
             runCatching { display?.release() }
             runCatching { reader?.close() }
-            vision?.close(); vision = null
+            closeVision()
+            modelsThread.quitSafely() // after the close just posted to it
         }
         thread.quitSafely()
         main.post { overlay.detach() }
         publish(null)
+    }
+
+    /** Worker: the models may still be running a detection on the old one, so it is closed after it, on their
+     *  thread; a detection that finishes for it is then dropped (vision is no longer it). */
+    private fun closeVision() {
+        val v = vision ?: return
+        vision = null
+        models.post { v.close() }
     }
 
     private fun size(scr: Rect) {
@@ -298,6 +326,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
                 else if (now >= testUntil) testDone = true
                 if (testDone) {
                     v.setCoversVisible(coversVisible)
+                    trackerGen++
                     Log.i(TAG, "blur: covers ${if (coversVisible) "VISIBLE" else "not visible"} in the capture " +
                         "(host ${overlay.host}, skip flag applied ${overlay.skipApplied})")
                 } else {
@@ -307,6 +336,9 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
                 }
             }
         }
+
+        // covers not in the capture: the models run on their thread; and in any case not while they are busy there
+        if (detecting || !coversVisible) { track(v, buf, stride, t, still); return }
 
         val runNsfw = t - lastNsfw >= NSFW_EVERY_MS
         if (runNsfw) lastNsfw = t
@@ -368,6 +400,99 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         }, delayMs)
     }
 
+    /** A frame through the tracker alone (the screen moved: covers follow it now), kept for the next detection, and
+     *  one started when the models are free. */
+    private fun track(v: Vision, buf: ByteBuffer, stride: Int, t: Double, still: Boolean) {
+        v.frame(buf, capW, capH, stride, t, false, false, frame, thumbPx, thumbW, thumbH)
+        val bm = Bitmap.createBitmap(thumbPx, thumbW, thumbH, Bitmap.Config.ARGB_8888)
+        lastBm = bm
+        show(bm)
+        if (!still) {
+            val copy = lastBuf?.takeIf { it.capacity() == buf.capacity() }
+                ?: ByteBuffer.allocateDirect(buf.capacity()).also { lastBuf = it }
+            copy.clear(); buf.rewind(); copy.put(buf); copy.rewind()
+            lastStride = stride; lastT = t; lastAt = SystemClock.uptimeMillis(); lastScroll = v.scroll(); lastGen = gen
+        }
+        if (!detecting && !coversVisible) startDetect(v, false)
+    }
+
+    /** The models on the newest kept frame, on their thread; [finishDetect] back on the worker. */
+    private fun startDetect(v: Vision, stillPass: Boolean) {
+        val src = lastBuf ?: return
+        val dst = detBuf?.takeIf { it.capacity() == src.capacity() }
+            ?: ByteBuffer.allocateDirect(src.capacity()).also { detBuf = it }
+        dst.clear(); src.rewind(); dst.put(src); dst.rewind(); src.rewind()
+        val w = capW; val h = capH; val stride = lastStride; val scrollAt = lastScroll; val g = lastGen
+        val tg = trackerGen
+        val runNsfw = lastT - lastNsfw >= NSFW_EVERY_MS
+        if (runNsfw) lastNsfw = lastT
+        detecting = true
+        busySince = SystemClock.uptimeMillis()
+        models.post {
+            val t0 = SystemClock.elapsedRealtimeNanos()
+            val ok = v.detect(dst, w, h, stride, runNsfw)
+            val ms = (SystemClock.elapsedRealtimeNanos() - t0) / 1e6
+            worker.post { finishDetect(v, ok, ms, scrollAt, g, tg, runNsfw, stillPass) }
+        }
+    }
+
+    private fun finishDetect(v: Vision, ok: Boolean, ms: Double, scrollAt: Float, g: Int, tg: Int, ranNsfw: Boolean,
+                             stillPass: Boolean) {
+        detecting = false
+        busySince = 0
+        if (stopped || v !== vision || policy <= 0) return
+        if (tg == trackerGen) {
+            // now, on the tracker's clock (the frames' timestamps)
+            v.apply(lastT + (SystemClock.uptimeMillis() - lastAt), scrollAt, frame)
+            timed(v, ms, stillPass)
+            failStreak = if (!ok || frame.failed) failStreak + 1 else 0
+            if (ok && !frame.failed) lastOk = SystemClock.uptimeMillis()
+            show(lastBm)
+        }
+        if (coversVisible) return // the self-test changed the mode: frames go through process() again
+        if (lastGen != g) { startDetect(v, false); return } // the screen moved on meanwhile: the newest frame
+        // the screen stayed still: what this pass skipped (the nudity model ran too recently, the other tiles)
+        val needNsfw = !ranNsfw && policy and Vision.POLICY_NSFW != 0
+        tilePasses = if (!tilesTakeTurns) 0 else if (stillPass) tilePasses - 1 else TILES - 1
+        val delay = if (needNsfw) (NSFW_EVERY_MS - (lastT - lastNsfw)).toLong().coerceAtLeast(MIN_INTERVAL_MS)
+            else if (tilePasses > 0) MIN_INTERVAL_MS else return
+        worker.postDelayed({
+            if (!stopped && !detecting && v === vision && lastGen == g && !coversVisible) {
+                stillPasses++
+                startDetect(v, true)
+            }
+        }, delay)
+    }
+
+    /** Model time per frame and the speed steps (see process()); model settings go to the models' thread. */
+    private fun timed(v: Vision, ms: Double, still: Boolean) {
+        frameMs = if (frameMs == 0.0) ms else frameMs * 0.9 + ms * 0.1
+        framesSinceStep++
+        if (!tilesTakeTurns && frameMs > SLOW_FRAME_MS) {
+            tilesTakeTurns = true
+            models.post { v.setTilesPerFrame(1) }
+            Log.i(TAG, "blur: frames take ${frameMs.toInt()} ms, detector tiles now take turns")
+            frameMs = 0.0; framesSinceStep = 0
+        } else if (tilesTakeTurns && !outlinesOff && framesSinceStep >= SPEED_FRAMES && frameMs > SLOW_OUTLINE_MS) {
+            outlinesOff = true
+            models.post { v.setOutlines(false) }
+            Log.i(TAG, "blur: frames still take ${frameMs.toInt()} ms, person outlines off (rectangles)")
+            frameMs = 0.0; framesSinceStep = 0
+        }
+        stats = ("Frames: %.0f ms each on average (last %.0f ms), tiles take turns %s, outlines %s, capture %dx%d, " +
+            "still-screen passes %d, models on their own thread %s").format(java.util.Locale.ROOT, frameMs, ms,
+            if (tilesTakeTurns) "yes" else "no", if (outlinesOff) "off (slow)" else "on", capW, capH, stillPasses,
+            if (coversVisible) "no" else "yes")
+    }
+
+    /** The current covers to the overlay (main thread). */
+    private fun show(bm: Bitmap?) {
+        val dbg = if (BuildConfig.DEBUG) debugCovers else null
+        val rects = dbg ?: frame.rects.copyOf(frame.count * 5)
+        val n = dbg?.let { it.size / 5 } ?: frame.count
+        main.post { if (!stopped) overlay.show(rects, n, bm, failMode(), false) }
+    }
+
     /** start() failed: with the blur on, say so and show the warning badge (a whole-screen cover could never lift,
      *  since nothing is analysed); with it off, nothing. */
     private fun reportNoCapture() {
@@ -403,7 +528,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
             apply(if (settings.blurOn) Vision.policy(settings) else 0) // settings apply live
             overlay.strength = settings.blurStrength
             val mc = settings.blurMaleClear
-            if (mc != maleClear) { maleClear = mc; worker.post { vision?.setMaleClear(mc) } }
+            if (mc != maleClear) { maleClear = mc; worker.post { vision?.let { v -> models.post { v.setMaleClear(mc) } } } }
             if (policy <= 0) { main.postDelayed(this, 500); return }
             if (overlay.host == null && !overlay.connecting && overlay.attach())
                 Log.i(TAG, "blur overlay attached late (${overlay.host ?: "shell layer connecting"})")
