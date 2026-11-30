@@ -43,7 +43,7 @@ for i in rep:
         rules[f"{T} real"] = lambda j, p, T=T: kind(p, T)
         rules[f"{T} real + man parts"] = lambda j, p, T=T: B.CLEAR if j in part else kind(p, T)
     for c, f in rules.items():
-        for j, x in enumerate(dets): x.kind = f(j, x.p_male)
+        for j, x in enumerate(dets): x.kind = f(j, x.p_clear)
         r = cover.update(0.0, rgba, dets); cover.reset()
         for g, (l, grp, _) in enumerate(G):
             fr = B.covered_fraction(boxes[g], r)

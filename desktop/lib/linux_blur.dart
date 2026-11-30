@@ -6,34 +6,39 @@ import 'package:waaiya_ui/waaiya_ui.dart';
 
 /// What the blur helper should do (the blur settings, docs/UI_CONTRACT.md).
 class BlurConfig {
-  const BlurConfig({required this.women, required this.nudity, required this.strictness, required this.failCover});
+  const BlurConfig(
+      {required this.women, required this.nudity, required this.strictness, required this.failCover, this.men = false});
 
   /// Switched off with the power button: nothing to cover (policy 0), the choices are kept in the settings.
   factory BlurConfig.of(WaaiyaSettings s) => BlurConfig(
-      women: s.blurOn && s.blurWomen,
+      // the people switch covers the side chosen in blur_target
+      women: s.blurOn && s.blurWomen && s.blurTarget != 'men',
+      men: s.blurOn && s.blurWomen && s.blurTarget == 'men',
       nudity: s.blurOn && s.blurNudity,
       strictness: s.blurStrictness,
       failCover: s.blurFailCover);
 
   final bool women;
+  final bool men;
   final bool nudity;
   final int strictness;
   final bool failCover;
 
-  /// im-blur's policy bits: 1 women, 2 nudity.
-  int get policy => (women ? 1 : 0) | (nudity ? 2 : 0);
+  /// im-blur's policy bits: 1 women, 2 nudity, 4 men.
+  int get policy => (women ? 1 : 0) | (nudity ? 2 : 0) | (men ? 4 : 0);
   bool get on => policy != 0;
 
   @override
   bool operator ==(Object other) =>
       other is BlurConfig &&
       other.women == women &&
+      other.men == men &&
       other.nudity == nudity &&
       other.strictness == strictness &&
       other.failCover == failCover;
 
   @override
-  int get hashCode => Object.hash(women, nudity, strictness, failCover);
+  int get hashCode => Object.hash(women, men, nudity, strictness, failCover);
 }
 
 /// One line of the helper's state (stdout JSON).

@@ -204,6 +204,8 @@
   "protect_what_apps": "Kuongeza programu kwenye: {name}",
   "protect_what_strictness": "Kupunguza ukali wa ufifishaji",
   "protect_what_gender": "Kubadilisha anayetumia Waaiya",
+  "protect_what_target": "Kubadilisha nani anafifishwa",
+  "protect_what_strength": "Kufanya ufifishaji kuwa mwepesi",
   "protect_what_delay": "Badilisha kusubiri kabla ya kuzima kuwa: {value}",
   "protect_what_pin_change": "Kubadilisha PIN",
   "protect_what_pin_clear": "Kuondoa PIN",

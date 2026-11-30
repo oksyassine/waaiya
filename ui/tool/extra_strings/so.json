@@ -204,6 +204,8 @@
   "protect_what_apps": "Barnaamij ku dar: {name}",
   "protect_what_strictness": "Ka dhig qarinta mid ka adkaan yar",
   "protect_what_gender": "Beddel cidda isticmaasha Waaiya",
+  "protect_what_target": "Beddel cidda la qarinayo",
+  "protect_what_strength": "Ka dhig qarinta mid fudud",
   "protect_what_delay": "U beddel sugidda ka hor damin: {value}",
   "protect_what_pin_change": "Beddel PIN-ka",
   "protect_what_pin_clear": "Ka saar PIN-ka",

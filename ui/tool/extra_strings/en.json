@@ -204,6 +204,8 @@
   "protect_what_apps": "Add an app to: {name}",
   "protect_what_strictness": "Make the blur less strict",
   "protect_what_gender": "Change who uses Waaiya",
+  "protect_what_target": "Change who is blurred",
+  "protect_what_strength": "Make the blur lighter",
   "protect_what_delay": "Change the wait before turning off to: {value}",
   "protect_what_pin_change": "Change the PIN",
   "protect_what_pin_clear": "Remove the PIN",

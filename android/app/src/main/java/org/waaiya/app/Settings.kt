@@ -50,6 +50,22 @@ class Settings(context: Context) {
         get() = p.getInt("blur_strictness", 0).coerceIn(0, 2)
         set(v) = p.edit().putInt("blur_strictness", v.coerceIn(0, 2)).apply()
 
+    /**
+     * Screen blur, the people switch ([blurWomen], key kept from before this choice): "women" (default) or "men".
+     * Chosen here whatever [gender] says.
+     */
+    var blurTarget: String
+        get() = p.getString("blur_target", "women").takeIf { it == "men" } ?: "women"
+        set(v) = p.edit().putString("blur_target", if (v == "men") "men" else "women").apply()
+
+    /**
+     * Screen blur: how much of what is under a cover shows. 0 fully hidden (the default), 1 strong, 2 medium,
+     * 3 light (a soft blur: shapes show a little). BlurOverlay.STRENGTH.
+     */
+    var blurStrength: Int
+        get() = p.getInt("blur_strength", 0).coerceIn(0, 3)
+        set(v) = p.edit().putInt("blur_strength", v.coerceIn(0, 3)).apply()
+
     /** The classifier threshold for [blurStrictness]. */
     val blurMaleClear: Float get() = MALE_CLEAR[blurStrictness]
 

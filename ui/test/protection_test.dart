@@ -126,6 +126,12 @@ void main() {
       expect(w('blur_women', false, true), isFalse);
       expect(w('keep_singing', false, true), isTrue);
       expect(w('blur_strictness', 0, 1), isTrue);
+      expect(w('blur_strength', 0, 2), isTrue);
+      expect(w('blur_strength', 3, 0), isFalse);
+      expect(w('blur_target', 'women', 'men'), isTrue);
+      expect(w('blur_target', 'men', 'women'), isTrue);
+      expect(w('blur_target', 'women', 'women'), isFalse);
+      expect(w('blur_target', 'women', 'children'), isFalse);
       expect(w('filter_off_apps', 'a', 'a,b'), isTrue);
       expect(w('filter_off_apps', 'a,b', 'a'), isFalse);
       expect(w('gender', '', 'man'), isFalse);

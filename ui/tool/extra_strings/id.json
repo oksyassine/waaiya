@@ -204,6 +204,8 @@
   "protect_what_apps": "Tambahkan aplikasi ke: {name}",
   "protect_what_strictness": "Buat blur kurang ketat",
   "protect_what_gender": "Ubah siapa yang memakai Waaiya",
+  "protect_what_target": "Ubah siapa yang diburamkan",
+  "protect_what_strength": "Membuat buram lebih ringan",
   "protect_what_delay": "Ubah waktu tunggu sebelum mematikan menjadi: {value}",
   "protect_what_pin_change": "Ubah PIN",
   "protect_what_pin_clear": "Hapus PIN",

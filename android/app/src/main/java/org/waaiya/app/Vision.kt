@@ -30,6 +30,7 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
         // engine/include/im_vision.h
         const val POLICY_WOMEN = 1
         const val POLICY_NSFW = 2
+        const val POLICY_MEN = 4
         const val KIND_WOMAN = 1
         const val KIND_UNSURE = 2
         const val KIND_NSFW = 3
@@ -39,7 +40,8 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
         /** Rects per frame (vision_jni.c MAX_RECTS): an outlined person is drawn as up to 16 strips. */
         const val MAX_RECTS = 256
 
-        fun policy(s: Settings): Int = (if (s.blurWomen) POLICY_WOMEN else 0) or (if (s.blurNudity) POLICY_NSFW else 0)
+        fun policy(s: Settings): Int = (if (!s.blurWomen) 0 else if (s.blurTarget == "men") POLICY_MEN else POLICY_WOMEN) or
+            (if (s.blurNudity) POLICY_NSFW else 0)
 
         fun open(context: Context, policy: Int, coversVisible: Boolean): Vision = Vision(nativeCreate(
             ModelStore.blurModel(context, ModelStore.BLUR_PERSON),

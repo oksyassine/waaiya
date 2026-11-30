@@ -32,8 +32,10 @@ extern "C" {
 /* policy bits */
 #define IM_VISION_WOMEN 1u /* cover women (and people not confidently men) */
 #define IM_VISION_NSFW  2u /* cover nudity / immodest frames, anyone */
+#define IM_VISION_MEN   4u /* cover men (and people not confidently women); with IM_VISION_WOMEN: everyone */
 
 /* rect kinds */
+/* IM_VK_WOMAN is a person confidently of the covered side: a woman, or a man under IM_VISION_MEN alone */
 enum { IM_VK_CLEAR = 0, IM_VK_WOMAN = 1, IM_VK_UNSURE = 2, IM_VK_NSFW = 3, IM_VK_FULL = 4 };
 /* flag OR-ed into the kind of an im_cover output rect that is one piece of a larger shape (a strip of an outline, or a
  * bridge): draw it with square corners, so the pieces read as one shape */
@@ -43,12 +45,13 @@ typedef struct {
     float x0, y0, x1, y1;
     int kind;
     float score; /* detector score (people) or nudity probability (FULL) */
-    float p_male; /* classifier: probability of man or boy (or "other", not a person, when the model has that
-                     label): the box is left clear when >= male_clear; -1 when not classified */
+    float p_clear; /* classifier: probability of the side left clear, plus "other" (not a person) when the model
+                      has that label: man/boy under IM_VISION_WOMEN, woman/girl under IM_VISION_MEN. The box is left
+                      clear when >= male_clear; -1 when not classified */
 } im_vrect;
 
 typedef struct {
-    const char *person_model; /* required when policy has IM_VISION_WOMEN */
+    const char *person_model; /* required when policy has IM_VISION_WOMEN or IM_VISION_MEN */
     const char *gender_model; /* optional: without it every person is covered */
     const char *nsfw_model;   /* required when policy has IM_VISION_NSFW */
     int threads;              /* ONNX Runtime intra-op threads per model (default 2) */
@@ -59,7 +62,7 @@ typedef struct {
 typedef struct {
     float person_score;  /* detector threshold (default 0.10: low, recall first; eval_blur.py) */
     float nms_iou;       /* default 0.5 */
-    float male_clear;    /* a person is left clear only when p(man, boy or other) >= this (default 0.999, for gender_v3.onnx: eval/results/blur_animals.md) */
+    float male_clear;    /* a person is left clear only when p_clear >= this (default 0.999, for gender_v3.onnx: eval/results/blur_animals.md) */
     float nsfw_score;    /* frame covered when p(nsfw) >= this (default 0.6) */
     int max_people;      /* people classified per frame, largest first; the rest are covered (default 12) */
     int tiles;           /* elongated frames (a phone held upright): the person detector also runs on up to this many
@@ -139,7 +142,8 @@ typedef struct {
     float cut_level;     /* mean thumbnail change (0..1) that counts as a scene change (default 0.12) */
     float merge_gap;     /* covers closer than this fraction of the smaller one's height are drawn as one, so the
                           * gaps in a group (where a missed person often is) are covered too (default 0.30: eval/results/blur.md; 0 = off).
-                          * Only rectangle covers are joined this way; outlined people are joined by bridges (bridge_gap) */
+                          * Only rectangle covers are joined this way; outlined people are joined by bridges (bridge_gap).
+                          * Groups are limited so they do not chain across a page of photos (MERGE_MAX_TALL, MERGE_MAX_FILL in im_cover.c) */
     float strip_margin;  /* outlined people: border added around each strip, fraction of the person's size (default 0.10;
                           * each strip also spans its neighbours' width, so the cover does not trace the body's shape);
                           * strips never reach past the rectangle the person would get without an outline */

@@ -71,3 +71,18 @@ mobilenetv3_large_100`; shipped detector, male_clear 0.999, rectangles.
 
 Rule check: women 95.8% >= 95.7%, small women unchanged, animal covers halved against both. Cost: men left clear
 8.9% -> 7.3% (more men covered), screen covered 68.9% -> 70.2%.
+
+## Covering men instead (IM_VISION_MEN, 2026-11-28)
+
+The user chooses who the people switch covers (Settings.blurTarget), whatever they answered about themselves. Under
+IM_VISION_MEN a person is left clear only when p(woman, girl or other) >= male_clear. gender_v3, report half,
+`eval_blur.py --men` (its rows then read men covered / women left clear):
+
+| male_clear | men covered | small men covered | group boxes | women left clear |
+|---|---|---|---|---|
+| 0.999 (strict) | 95.1% | 82.8% | 86.9% | 7.3% |
+| 0.99 (balanced) | 94.7% | 82.8% | 86.2% | 19.2% |
+| 0.98 (relaxed) | 94.2% | 82.4% | 85.5% | 22.6% |
+
+Women as before (0.999): women covered 95.8%, small 90.9%, men left clear 7.3%. Small men (< 10% of the frame)
+are covered less often than small women (82.8% vs 90.9%): the classifier is less sure about small men.
