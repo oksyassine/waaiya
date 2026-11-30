@@ -378,9 +378,10 @@ class BlurOverlay(private val context: Context) {
         private var oy = 0
         private val bmp = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         private val tint = Paint().apply { color = Color.argb(200, 30, 30, 30) } // mostly opaque: shapes and colours do not show through
-        /** [BlurOverlay.strength]: smaller cells, a lighter tint and a little of the real screen through people's covers. */
+        /** [BlurOverlay.strength]: smaller cells and a lighter tint. Never any of the real screen: a window cannot blur
+         *  what is under it, so what showed through would be sharp (seen on an MT6769 phone at Light: faces readable). */
         var strength = 0
-            set(v) { field = v; tint.alpha = STRENGTH_TINT[v]; bmp.alpha = STRENGTH_CELLS_ALPHA[v] }
+            set(v) { field = v; tint.alpha = STRENGTH_TINT[v] }
         // Heavy blur: each cover shows its own area averaged into a few big cells (about STRENGTH_CELL_DP each),
         // smoothed by bitmap filtering, so faces, hair and outlines melt into the surroundings.
         private var thumbPx = IntArray(0)
@@ -514,11 +515,10 @@ class BlurOverlay(private val context: Context) {
         /** Self-test square, drawn at the left edge, half-way down, for at most a second when the blur starts
          *  (not at the top: an app overlay may sit under the status bar). */
         const val TEST_SQUARE_DP = 16f
-        /** Window hosts, per [strength]: blur cell size (at 0 a person's cover shows only a few soft blobs of colour),
-         *  the tint over it, and the cells' opacity (below 255 a little of the real screen shows through). */
+        /** Window hosts, per [strength]: blur cell size (at 0 a person's cover shows only a few soft blobs of colour)
+         *  and the tint over it. The cells are always opaque (see [CoverView.strength]). */
         val STRENGTH_CELL_DP = floatArrayOf(140f, 80f, 44f, 24f)
         val STRENGTH_TINT = intArrayOf(200, 160, 120, 80)
-        val STRENGTH_CELLS_ALPHA = intArrayOf(255, 235, 210, 185)
         const val MAX_CELLS = 8
         /** App-overlay host: a whole-screen cover stops here (fraction of the height), leaving the bottom touchable. */
         const val FULL_COVER_BOTTOM = 0.88f
