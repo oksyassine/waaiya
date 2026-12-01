@@ -185,6 +185,15 @@ IM_VAPI void im_cover_destroy(im_cover *c);
 IM_VAPI void im_cover_get_params(const im_cover *c, im_cover_params *p);
 IM_VAPI void im_cover_set_params(im_cover *c, const im_cover_params *p);
 IM_VAPI void im_cover_reset(im_cover *c);
+/* Covers not in the capture: how far the content has scrolled in total (frame heights, + = down), measured on the
+ * frames passed to im_cover_update. Detections from an older frame are moved down by the change since that frame
+ * before they are passed in (with rgba = NULL), so they land where their people are now. */
+IM_VAPI float im_cover_scroll(const im_cover *c);
+/* Detections from an older frame (models are slower than the screen): scroll_at = im_cover_scroll() when that frame
+ * was passed to im_cover_update. They are moved by the scroll since, and what scrolled in since that frame stays
+ * covered (a full-width band) until a detection has seen it. Covers not in the capture only. */
+IM_VAPI int im_cover_update_late(im_cover *c, double t_ms, const im_vrect *dets, const im_vshape *shapes, int n,
+                                 float scroll_at, im_vrect *out, int max);
 /* One frame: t_ms its capture time, dets/n the im_vision_detect output for it (or n = -1 when the models were not
  * run on this frame: tracks are only moved/held). The frame is used for scene-change and scroll detection.
  * Writes the rects to draw now (kind WOMAN / UNSURE / NSFW / FULL). Returns their count. */
