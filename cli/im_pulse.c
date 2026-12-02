@@ -14,13 +14,20 @@
  * default: under CPU load it raised the delay to the pipe's level without reducing underruns. Every correction is logged, with
  * stats every --stats-s seconds.
  * Total delay is about engine look-ahead (30 ms) + target + 3 ms.
+ * The worker and the mainloop thread ask for real-time scheduling (cli/rt_dl.h: SCHED_RR, priority --rt-prio,
+ * default 4, below PulseAudio's 5; through rtkit when RLIMIT_RTPRIO does not allow it): at normal priority, other
+ * programs bursting on every core delayed them by 20-40 ms, which emptied the playback buffer (a click). The kernel
+ * kills a real-time thread that runs for RLIMIT_RTTIME (rtkit: 200 ms) without sleeping, so the worker goes back to
+ * normal priority once it has run 40% of that (at most 80 ms) since it last waited for input, or when the engine
+ * needs more than 90% of a hop on average (it would never catch up). --rt-prio 0 turns it off.
  * Fail-closed: if the engine cannot load or a call fails, silence is written, never the unfiltered input.
  * Exits 1 if the server connection or a stream fails (the daemon restarts it), 3 if libpulse.so.0 is missing.
  *
  * Usage: im-pulse -m model.onnx --sink <real sink> [--source islamic_mute.monitor] [--target-ms 35] [--max-target-ms 0]
  *                 [--mono] [--threads 1] [-d detector.onnx --mute-female-singing|--mute-female-voice [--fail-closed]]
- *                 [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10]
+ *                 [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--rt-prio 4]
  * libpulse is loaded with dlopen (cli/pulse_dl.h), so building needs no libpulse-dev. */
+#define _GNU_SOURCE /* syscall(SYS_gettid), SCHED_RESET_ON_FORK (cli/rt_dl.h) */
 #include <dlfcn.h>
 #include <math.h>
 #include <pthread.h>
@@ -34,6 +41,14 @@
 
 #include "im_engine.h"
 #include "pulse_dl.h"
+#include "rt_dl.h"
+
+#ifndef IM_RT_MAX_LOAD
+#define IM_RT_MAX_LOAD 0.9 /* engine time per hop (smoothed), as a share of the hop, above which the worker leaves RT */
+#endif
+#ifndef IM_RT_MAX_RUN_US
+#define IM_RT_MAX_RUN_US 80000 /* longest run without waiting for input before the worker leaves RT (and 40% of RTTIME) */
+#endif
 
 /* ---- libpulse loaded at run time ---- */
 static struct {
@@ -75,6 +90,9 @@ typedef struct {
     int hi_run, lo_run;  /* controller state */
     double compute_us;   /* engine time per hop, smoothed */
     int failed;         /* a stream or the connection failed: exit and let the daemon restart us */
+    int rt_prio, rt_asked, rt_on; /* real-time scheduling (rt_dl.h): priority (0 = off), requested, worker is RT */
+    double rt_max_run_s;          /* longest run of the worker without waiting, while real-time */
+    pid_t ml_tid;       /* the mainloop thread (set by the first read callback) */
     char why[256];
     double t0;
     /* totals */
@@ -216,11 +234,28 @@ static void decide(int n, long *drop_out, long *pad_out) {
  * server while the engine computes; computing inside the read callback caused many more underruns) and writes. */
 static void *worker_main(void *arg) {
     (void)arg;
+    pid_t self = rt_gettid();
+    double woke = now_s();
     pa.pa_threaded_mainloop_lock(A.ml);
     while (!A.stop && !A.failed) {
+        if (!A.rt_asked && A.ml_tid) {
+            /* once both audio threads exist: real-time for both (a D-Bus round trip, so without the lock) */
+            A.rt_asked = 1;
+            pid_t tids[2] = {self, A.ml_tid};
+            char how[256];
+            pa.pa_threaded_mainloop_unlock(A.ml);
+            int k = rt_request(tids, 2, A.rt_prio, how, sizeof how);
+            pa.pa_threaded_mainloop_lock(A.ml);
+            A.rt_on = (sched_getscheduler(0) & ~SCHED_RESET_ON_FORK) != SCHED_OTHER; /* this thread's policy */
+            A.rt_max_run_s = fmin(IM_RT_MAX_RUN_US, 0.4 * (double)rt_rttime_us()) / 1e6;
+            woke = now_s();
+            if (A.rt_prio > 0) logf_("real-time scheduling: %s%s", k ? how : "unavailable, normal priority: ", k ? "" : how);
+            continue;
+        }
         int n = (int)(A.acc_len / A.hop_bytes);
         if (n == 0) {
             pa.pa_threaded_mainloop_wait(A.ml);
+            woke = now_s(); /* the kernel's RLIMIT_RTTIME count restarts when the thread sleeps */
             continue;
         }
         long drop = 0, pad = 0;
@@ -245,6 +280,13 @@ static void *worker_main(void *arg) {
         pa.pa_threaded_mainloop_lock(A.ml);
         if (A.stop || A.failed) break;
         if (np > 0) A.compute_us += 0.05 * (dt * 1e6 / np - A.compute_us);
+        if (A.rt_on && (now_s() - woke > A.rt_max_run_s || A.compute_us > IM_RT_MAX_LOAD * (double)A.hop_us)) {
+            /* the kernel kills a real-time thread that does not sleep for RLIMIT_RTTIME: leave well before */
+            rt_drop();
+            A.rt_on = 0;
+            logf_("worker back to normal priority: ran %.0f ms without waiting for input, engine %.1f ms per %.1f ms hop",
+                  (now_s() - woke) * 1e3, A.compute_us / 1e3, A.hop_us / 1e3);
+        }
         A.engine_fail_hops += (unsigned long)silent;
         size_t bytes = (size_t)np * A.hop_bytes, sb = (size_t)skip * A.frame;
         if ((pad > 0 && pa.pa_stream_write(A.play, A.zeros, (size_t)pad * A.frame, NULL, 0, PA_SEEK_RELATIVE) < 0) ||
@@ -281,6 +323,7 @@ static void append(const void *data, size_t n) {
 
 static void read_cb(pa_stream *s, size_t nbytes, void *ud) {
     (void)nbytes; (void)ud;
+    if (!A.ml_tid) { A.ml_tid = rt_gettid(); pa.pa_threaded_mainloop_signal(A.ml, 0); }
     for (;;) {
         const void *data = NULL;
         size_t n = 0;
@@ -361,7 +404,8 @@ static void stats_line(void) {
 static void usage(void) {
     fprintf(stderr, "usage: im-pulse -m model.onnx --sink <sink> [--source islamic_mute.monitor] [--target-ms 35] [--max-target-ms 0]\n"
                     "                [--mono] [--threads 1] [-d detector.onnx --mute-female-singing|--mute-female-voice [--fail-closed]]\n"
-                    "                [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--status-file PATH]\n");
+                    "                [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--status-file PATH]\n"
+                    "                [--rt-prio 4 (real-time priority, 0 = off)]\n");
 }
 
 /* --status-file: what the engine loaded, for 'waaiya status' (one line: ok | model_failed <why> |
@@ -380,7 +424,7 @@ static void write_status(const char *path, const char *what, const char *why) {
 int main(int argc, char **argv) {
     const char *model = NULL, *detector = NULL, *status_file = NULL, *source = "islamic_mute.monitor", *sink = NULL;
     unsigned policy = 0;
-    int ch = 2, rate = 48000, mono = 0, threads = 1;
+    int ch = 2, rate = 48000, mono = 0, threads = 1, rt_prio = 4;
     double target_ms = 35, max_target_ms = 0, minreq_ms = 10, stats_s = 10;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-m") && i + 1 < argc) model = argv[++i];
@@ -394,6 +438,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--channels") && i + 1 < argc) ch = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--rate") && i + 1 < argc) rate = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--threads") && i + 1 < argc) threads = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--rt-prio") && i + 1 < argc) rt_prio = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--mono")) mono = 1;
         else if (!strcmp(argv[i], "-d") && i + 1 < argc) detector = argv[++i];
         else if (!strcmp(argv[i], "--mute-female-singing")) policy |= IM_POLICY_MUTE_FEMALE_SINGING;
@@ -419,6 +464,7 @@ int main(int argc, char **argv) {
         write_status(status_file, "detector_failed", im_engine_detector_error(A.e));
     else write_status(status_file, "ok", NULL);
     A.ch = ch; A.rate = rate;
+    A.rt_prio = rt_prio < 0 ? 0 : rt_prio > 99 ? 99 : rt_prio;
     A.frame = sizeof(float) * (size_t)ch;
     A.hop_bytes = A.frame * (size_t)A.hop;
     A.hop_us = (pa_usec_t)A.hop * 1000000u / (pa_usec_t)rate;
