@@ -13,6 +13,14 @@
  * (3 within 10 s) raise the target by 5 ms up to that maximum, and it decays by 1 ms per quiet 10 s. Off by
  * default: under CPU load it raised the delay to the pipe's level without reducing underruns. Every correction is logged, with
  * stats every --stats-s seconds.
+ * Clock drift: the virtual sink runs on the system clock, the sound card on its own crystal (about 20 ppm apart on a
+ * laptop), so the playback latency creeps away from the target. Correcting that by dropping or inserting 5-10 ms
+ * made a click every few minutes. Instead the output slips single samples (one removed by merging two neighbours,
+ * or one added as the midpoint of two), at a rate that brings the smoothed latency back to the target over
+ * --drift-adjust-s (20 s; smoothed over ~5 s), at most 500 ppm: about one sample a second for 20 ppm, inaudible.
+ * Only larger jumps (more than 1.5 hops: stalls, underruns) are still dropped or filled with silence.
+ * --drift-adjust-s 0 turns the slipping off (the old drop/insert control). (Changing the playback stream's rate in the server instead, as
+ * module-loopback does, made PulseAudio 13's reported latency jump by 15 ms at each change and the control unstable.)
  * Total delay is about engine look-ahead (30 ms) + target + 3 ms.
  * The worker and the mainloop thread ask for real-time scheduling (cli/rt_dl.h: SCHED_RR, priority --rt-prio,
  * default 4, below PulseAudio's 5; through rtkit when RLIMIT_RTPRIO does not allow it): at normal priority, other
@@ -25,7 +33,7 @@
  *
  * Usage: im-pulse -m model.onnx --sink <real sink> [--source islamic_mute.monitor] [--target-ms 35] [--max-target-ms 0]
  *                 [--mono] [--threads 1] [-d detector.onnx --mute-female-singing|--mute-female-voice [--fail-closed]]
- *                 [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--rt-prio 4]
+ *                 [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--rt-prio 4] [--drift-adjust-s 20]
  * libpulse is loaded with dlopen (cli/pulse_dl.h), so building needs no libpulse-dev. */
 #define _GNU_SOURCE /* syscall(SYS_gettid), SCHED_RESET_ON_FORK (cli/rt_dl.h) */
 #include <dlfcn.h>
@@ -92,12 +100,16 @@ typedef struct {
     int failed;         /* a stream or the connection failed: exit and let the daemon restart us */
     int rt_prio, rt_asked, rt_on; /* real-time scheduling (rt_dl.h): priority (0 = off), requested, worker is RT */
     double rt_max_run_s;          /* longest run of the worker without waiting, while real-time */
+    /* drift (sample slipping): on, adjust time, smoothed level error, slip rate, fractional samples owed, count */
+    int ds_on;
+    double ds_adjust_us, ds_err, ds_ppm, ds_acc;
+    unsigned long ds_removed, ds_added;
     pid_t ml_tid;       /* the mainloop thread (set by the first read callback) */
     char why[256];
     double t0;
     /* totals */
     unsigned long hops, underflows, overflows, engine_fail_hops, holes, corrections;
-    double dropped_us, padded_us;
+    double dropped_us, padded_us, held_us; /* held: input not played while the output was suspended */
     /* window since the last stats line */
     unsigned long w_corr_logged, w_under, w_n;
     double w_drop_us, w_pad_us;
@@ -167,14 +179,22 @@ static void decide(int n, long *drop_out, long *pad_out) {
     if (!ti || !ti->playing) {
         /* Stopped (start, or prebuffering after an underrun): the reported latency is not moving, so use the
          * queue itself and fill it up to the target only; audio that arrives late after a stall is cut here
-         * instead of being queued and played late. At least one hop is always written, so the queue reaches
-         * prebuf (<= target) and the stream restarts. */
+         * instead of being queued and played late. At least one hop is written while less than the target is
+         * queued, so the queue reaches prebuf (<= target) and the stream restarts. With the target queued and the
+         * stream still stopped, the output is suspended (session locked, another user, device busy): nothing more
+         * is written, which used to fill the server's buffer (seconds) and flood the log with overflows. */
         lat = -1;
         A.hi_run = A.lo_run = 0;
         if (ti && !ti->write_index_corrupt && !ti->read_index_corrupt) {
             double queued = (double)(ti->write_index - ti->read_index) / (double)A.frame * fr_us;
             shown = queued;
             long keep = lround((target - queued) / fr_us);
+            if (queued >= target) {
+                A.held_us += (double)n * A.hop * fr_us; /* not a correction: counted apart */
+                *drop_out = (long)n * A.hop;
+                *pad_out = 0;
+                return;
+            }
             if (keep < A.hop) keep = A.hop;
             if (keep < (long)n * A.hop) drop = (long)n * A.hop - keep;
             if (A.trace)
@@ -191,7 +211,7 @@ static void decide(int n, long *drop_out, long *pad_out) {
          * small phase shifts cause no audible corrections. Nothing is inserted right after an underrun: the late
          * audio is still on its way and would only be cut again. */
         enum { PERSIST = 10 };
-        const double tol = hop / 2;
+        const double tol = A.ds_on ? 1.5 * hop : hop / 2; /* with slipping, only large jumps are cut or filled */
         double lvl = lat + n * (hop - A.compute_us), dev = lvl - target;
         A.hi_run = dev > tol ? A.hi_run + 1 : 0;
         A.lo_run = dev < -tol ? A.lo_run + 1 : 0;
@@ -204,6 +224,12 @@ static void decide(int n, long *drop_out, long *pad_out) {
         }
         if (drop || pad) A.hi_run = A.lo_run = 0;
         lvl += (pad - drop) * fr_us;
+        if (A.ds_on) {
+            /* drift: slip rate that brings the smoothed level back to the target over ds_adjust_us (positive: too
+             * much queued, samples are removed) */
+            A.ds_err += 0.002 * ((lvl - target) - A.ds_err); /* ~5 s: latency readings jitter by a few ms */
+            A.ds_ppm = fmax(-500.0, fmin(500.0, 1e6 * A.ds_err / A.ds_adjust_us));
+        }
         if (A.w_n == 0 || lvl < A.w_lvl_min) A.w_lvl_min = lvl;
         if (A.w_n == 0 || lvl > A.w_lvl_max) A.w_lvl_max = lvl;
         A.w_lvl_sum += lvl;
@@ -232,6 +258,29 @@ static void decide(int n, long *drop_out, long *pad_out) {
 
 /* Worker thread: takes pending hops, runs the engine without the lock (so the mainloop thread keeps serving the
  * server while the engine computes; computing inside the read callback caused many more underruns) and writes. */
+/* Sample slipping (drift, see top): removes or adds whole frames in buf (frames long, room for 2 more) as the slip
+ * rate asks, in the middle of the block; returns the new length. Lock held. */
+static size_t slip(float *buf, size_t frames) {
+    const size_t ch = (size_t)A.ch;
+    A.ds_acc += (double)frames * A.ds_ppm * 1e-6;
+    if (A.ds_acc >= 1 && frames >= 4) { /* remove one: frames k and k+1 become their mean */
+        size_t k = frames / 2;
+        for (size_t c = 0; c < ch; c++) buf[k * ch + c] = 0.5f * (buf[k * ch + c] + buf[(k + 1) * ch + c]);
+        memmove(buf + (k + 1) * ch, buf + (k + 2) * ch, (frames - k - 2) * ch * sizeof(float));
+        frames--;
+        A.ds_acc -= 1;
+        A.ds_removed++;
+    } else if (A.ds_acc <= -1 && frames >= 4) { /* add one: the midpoint between frames k and k+1 */
+        size_t k = frames / 2;
+        memmove(buf + (k + 2) * ch, buf + (k + 1) * ch, (frames - k - 1) * ch * sizeof(float));
+        for (size_t c = 0; c < ch; c++) buf[(k + 1) * ch + c] = 0.5f * (buf[k * ch + c] + buf[(k + 2) * ch + c]);
+        frames++;
+        A.ds_acc += 1;
+        A.ds_added++;
+    }
+    return frames;
+}
+
 static void *worker_main(void *arg) {
     (void)arg;
     pid_t self = rt_gettid();
@@ -288,7 +337,9 @@ static void *worker_main(void *arg) {
                   (now_s() - woke) * 1e3, A.compute_us / 1e3, A.hop_us / 1e3);
         }
         A.engine_fail_hops += (unsigned long)silent;
-        size_t bytes = (size_t)np * A.hop_bytes, sb = (size_t)skip * A.frame;
+        size_t frames = (size_t)np * (size_t)A.hop;
+        if (A.ds_on && np > 0) frames = slip(A.out, frames);
+        size_t bytes = frames * A.frame, sb = (size_t)skip * A.frame;
         if ((pad > 0 && pa.pa_stream_write(A.play, A.zeros, (size_t)pad * A.frame, NULL, 0, PA_SEEK_RELATIVE) < 0) ||
             (sb < bytes && pa.pa_stream_write(A.play, (const char *)A.out + sb, bytes - sb, NULL, 0, PA_SEEK_RELATIVE) < 0)) {
             fail("playback write failed");
@@ -356,7 +407,7 @@ static void underflow_cb(pa_stream *s, void *ud) {
 static void overflow_cb(pa_stream *s, void *ud) {
     (void)s; (void)ud;
     A.overflows++;
-    logf_("overflow: playback buffer full (data lost)");
+    log_correction("overflow: playback buffer full (data lost)");
 }
 
 static void ctx_state_cb(pa_context *c, void *ud) {
@@ -393,6 +444,8 @@ static void stats_line(void) {
               " engine %.1f ms -> about %.0f ms total + compute | window: %lu underruns, %.0f ms dropped, %.0f ms inserted",
               avg, A.w_lvl_min / 1e3, A.w_lvl_max / 1e3, A.cur_target_us / 1e3, rec_ms, eng_ms, avg + rec_ms + eng_ms, A.w_under,
               A.w_drop_us / 1e3, A.w_pad_us / 1e3);
+        if (A.ds_on) logf_("drift: %+.0f ppm, samples removed %lu, added %lu", A.ds_ppm, A.ds_removed, A.ds_added);
+        if (A.held_us > 0) logf_("output suspended (not playing) for %.0f s in all; input not played meanwhile", A.held_us / 1e6);
     }
     logf_("totals: %lu underruns, %lu corrections, %.0f ms dropped, %.0f ms inserted, %lu overflows, %lu silent hops"
           " from the engine (fail-closed), %lu capture holes",
@@ -405,7 +458,7 @@ static void usage(void) {
     fprintf(stderr, "usage: im-pulse -m model.onnx --sink <sink> [--source islamic_mute.monitor] [--target-ms 35] [--max-target-ms 0]\n"
                     "                [--mono] [--threads 1] [-d detector.onnx --mute-female-singing|--mute-female-voice [--fail-closed]]\n"
                     "                [--channels 2] [--rate 48000] [--minreq-ms 10] [--stats-s 10] [--status-file PATH]\n"
-                    "                [--rt-prio 4 (real-time priority, 0 = off)]\n");
+                    "                [--rt-prio 4 (real-time priority, 0 = off)] [--drift-adjust-s 20 (0 = drop/insert)]\n");
 }
 
 /* --status-file: what the engine loaded, for 'waaiya status' (one line: ok | model_failed <why> |
@@ -425,7 +478,7 @@ int main(int argc, char **argv) {
     const char *model = NULL, *detector = NULL, *status_file = NULL, *source = "islamic_mute.monitor", *sink = NULL;
     unsigned policy = 0;
     int ch = 2, rate = 48000, mono = 0, threads = 1, rt_prio = 4;
-    double target_ms = 35, max_target_ms = 0, minreq_ms = 10, stats_s = 10;
+    double target_ms = 35, max_target_ms = 0, minreq_ms = 10, stats_s = 10, drift_adjust_s = 20;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-m") && i + 1 < argc) model = argv[++i];
         else if (!strcmp(argv[i], "--source") && i + 1 < argc) source = argv[++i];
@@ -439,6 +492,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--rate") && i + 1 < argc) rate = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--threads") && i + 1 < argc) threads = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--rt-prio") && i + 1 < argc) rt_prio = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--drift-adjust-s") && i + 1 < argc) drift_adjust_s = atof(argv[++i]);
         else if (!strcmp(argv[i], "--mono")) mono = 1;
         else if (!strcmp(argv[i], "-d") && i + 1 < argc) detector = argv[++i];
         else if (!strcmp(argv[i], "--mute-female-singing")) policy |= IM_POLICY_MUTE_FEMALE_SINGING;
@@ -465,6 +519,8 @@ int main(int argc, char **argv) {
     else write_status(status_file, "ok", NULL);
     A.ch = ch; A.rate = rate;
     A.rt_prio = rt_prio < 0 ? 0 : rt_prio > 99 ? 99 : rt_prio;
+    A.ds_on = drift_adjust_s > 0;
+    A.ds_adjust_us = drift_adjust_s * 1e6;
     A.frame = sizeof(float) * (size_t)ch;
     A.hop_bytes = A.frame * (size_t)A.hop;
     A.hop_us = (pa_usec_t)A.hop * 1000000u / (pa_usec_t)rate;
@@ -473,7 +529,7 @@ int main(int argc, char **argv) {
     A.max_target_us = fmax(max_target_ms, target_ms) * 1000;
     A.acc_cap = A.hop_bytes * (size_t)((rate + A.hop - 1) / A.hop); /* about 1 s */
     A.acc = malloc(A.acc_cap);
-    A.out = malloc(A.acc_cap);
+    A.out = malloc(A.acc_cap + 4 * A.frame); /* + room for slipped samples */
     A.work = malloc(A.acc_cap);
     A.pad_max = (int)(A.max_target_us / A.hop_us) + 2;
     A.zeros = calloc((size_t)A.pad_max, A.hop_bytes);
