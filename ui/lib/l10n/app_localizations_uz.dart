@@ -836,6 +836,91 @@ class AppLocalizationsUz extends AppLocalizations {
       'Odam faqat ilova uning erkak ekaniga ishonch hosil qilgandagina koʻrsatiladi; qolgan hamma xiralashtiriladi. Qatʼiy rejim 100 erkakdan taxminan 7 tasini koʻrsatadi, muvozanatli taxminan 14 tasini, yumshoq taxminan 16 tasini. Baʼzi ayollar baribir oʻtkazib yuboriladi; har bir yumshoqroq bosqich 100 tadan yana taxminan 1 tasini oʻtkazib yuboradi.';
 
   @override
+  String get blurMenTitle => 'Erkaklar tasvirlarini xiralashtirish';
+
+  @override
+  String get blurMenBody =>
+      'Butun tanani yopadi. Agar ilova odamning ayol ekaniga ishonch hosil qila olmasa, uni ham yopadi.';
+
+  @override
+  String get blurTargetTitle => 'Kimni xiralashtirish';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Kimni xiralashtirish: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Ayollar';
+
+  @override
+  String get blurTargetMen => 'Erkaklar';
+
+  @override
+  String get blurTargetHelp =>
+      'Oʻzingizning tanlovingiz, boshida oʻzingiz haqingizda nima deb javob bergan boʻlsangiz ham.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Ayol koʻrsatilishi uchun qancha ishonch kerak';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Ayol koʻrsatilishi uchun qancha ishonch kerak: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Qatʼiy: faqat ilova ayol ekaniga deyarli ishongan odamlar';
+
+  @override
+  String get blurStrict1Men => 'Muvozanatli: koʻproq ayollar yopilmay qoladi';
+
+  @override
+  String get blurStrict2Men =>
+      'Yumshoq: muvozanatlidan bir nechta koʻproq ayol';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Odam faqat ilova uning ayol ekaniga ishonsa koʻrsatiladi; qolganlarning hammasi xiralashtiriladi. Shunda ham baʼzi erkaklar oʻtkazib yuboriladi, har bir yumshoqroq bosqichda yana bir nechtasi.';
+
+  @override
+  String get blurStrengthTitle => 'Xiralik kuchi';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Xiralik kuchi: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Toʻliq: hech narsa koʻrinmaydi';
+
+  @override
+  String get blurStrength1 => 'Kuchli';
+
+  @override
+  String get blurStrength2 => 'Oʻrtacha';
+
+  @override
+  String get blurStrength3 => 'Yengil: shakllar biroz koʻrinadi';
+
+  @override
+  String get blurStrength0Short => 'toʻliq';
+
+  @override
+  String get blurStrength1Short => 'kuchli';
+
+  @override
+  String get blurStrength2Short => 'oʻrtacha';
+
+  @override
+  String get blurStrength3Short => 'yengil';
+
+  @override
+  String get blurStrengthHelp =>
+      'Faqat odamlar uchun: odobsiz tasvirlar va oʻzingiz yopgan joylar doim toʻliq yashirin qoladi. Baʼzi telefonlarda nima tanlasangiz ham qoplama toʻliq yashirin qoladi.';
+
+  @override
   String get stateOnNotMuted =>
       'Asl ovoz hali oʻchirilmagan, shuning uchun musiqani filtrlangan ovoz bilan birga eshitasiz. “Sozlash” sahifasidagi bir martalik sozlashni yakunlang.';
 
@@ -1882,6 +1967,12 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Waaiyadan kim foydalanishini oʻzgartirish';
+
+  @override
+  String get protectWhatTarget => 'Kim xiralashtirilishini oʻzgartirish';
+
+  @override
+  String get protectWhatStrength => 'Xiralikni yengillashtirish';
 
   @override
   String protectWhatDelay(Object value) {

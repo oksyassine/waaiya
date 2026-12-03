@@ -25,7 +25,11 @@ typedef struct {
     int ok;
 } vmodel;
 
+typedef struct { im_vrect r; int age; } vseen; /* a person covered by an earlier call (prm.reuse_frames) */
+
 #define MAX_CAND 512 /* person candidates per frame, whole frame and tiles together */
+
+#define PEOPLE (IM_VISION_WOMEN | IM_VISION_MEN)
 
 struct im_vision {
     const OrtApi *api;
@@ -34,13 +38,19 @@ struct im_vision {
     vmodel person, gender, nsfw, seg;
     unsigned policy;
     im_vision_params prm;
-    int male_idx[MAX_LABELS], n_male;
+    int male_idx[MAX_LABELS], n_male;     /* man, boy */
+    int female_idx[MAX_LABELS], n_female; /* woman, girl */
+    int other_idx[MAX_LABELS], n_other;   /* other: not a person (an animal the detector took for one) */
     float last_nsfw;
     int nsfw_idx;
     char err[512];
     im_vrect cand[MAX_CAND]; /* person candidates of the frame being detected (detect_people) */
     int tile_next;           /* next tile to run when tiles take turns (prm.tiles_per_frame) */
+    vseen seen[MAX_DETS];    /* people covered by the last call, with how many calls their verdict was reused */
+    int n_seen;
 };
+
+#define REUSE_IOU 0.6f
 
 static void seterr(im_vision *v, const char *what, OrtStatus *st) {
     const char *m = st ? v->api->GetErrorMessage(st) : "";
@@ -130,7 +140,7 @@ static void unload(im_vision *v, vmodel *m) {
 im_vision *im_vision_create(const im_vision_config *cfg, char *err, size_t errlen) {
     im_vision *v = calloc(1, sizeof *v);
     if (!v) { if (err && errlen) snprintf(err, errlen, "out of memory"); return NULL; }
-    v->prm = (im_vision_params){0.10f, 0.5f, 0.999f, 0.6f, 12, 3, 0, 0, 0, 1, 0.15f, 0.25f, 6, 48};
+    v->prm = (im_vision_params){0.10f, 0.5f, 0.999f, 0.6f, 12, 3, 0, 0, 0, 1, 0.15f, 0.25f, 6, 48, 0};
     v->last_nsfw = -1;
     v->nsfw_idx = -1;
     v->policy = cfg ? cfg->policy : 0;
@@ -146,11 +156,16 @@ im_vision *im_vision_create(const im_vision_config *cfg, char *err, size_t errle
     int th = cfg->threads > 0 ? cfg->threads : 2;
     load(v, &v->person, cfg->person_model, "detector", th);
     if (load(v, &v->gender, cfg->gender_model, "classifier", th)) {
-        for (int i = 0; i < v->gender.n_labels; i++)
-            if (!strcmp(v->gender.labels[i], "man") || !strcmp(v->gender.labels[i], "boy") ||
-                !strcmp(v->gender.labels[i], "male"))
-                v->male_idx[v->n_male++] = i;
-        if (!v->n_male) { seterr(v, "gender model has no 'man' label", NULL); unload(v, &v->gender); }
+        for (int i = 0; i < v->gender.n_labels; i++) {
+            const char *l = v->gender.labels[i];
+            if (!strcmp(l, "man") || !strcmp(l, "boy") || !strcmp(l, "male")) v->male_idx[v->n_male++] = i;
+            else if (!strcmp(l, "woman") || !strcmp(l, "girl") || !strcmp(l, "female")) v->female_idx[v->n_female++] = i;
+            else if (!strcmp(l, "other")) v->other_idx[v->n_other++] = i;
+        }
+        if (!v->n_male || !v->n_female) {
+            seterr(v, "gender model needs 'man' and 'woman' labels", NULL);
+            unload(v, &v->gender);
+        }
     }
     if (load(v, &v->nsfw, cfg->nsfw_model, "classifier", th)) {
         for (int i = 0; i < v->nsfw.n_labels; i++)
@@ -176,16 +191,21 @@ void im_vision_destroy(im_vision *v) {
     free(v);
 }
 
-void im_vision_set_policy(im_vision *v, unsigned p) { if (v) v->policy = p; }
+void im_vision_set_policy(im_vision *v, unsigned p) {
+    if (!v) return;
+    /* a reused verdict is a p_clear of the old side: forget them when the side changes */
+    if ((p ^ v->policy) & PEOPLE) v->n_seen = 0;
+    v->policy = p;
+}
 void im_vision_get_params(const im_vision *v, im_vision_params *p) { if (v && p) *p = v->prm; }
 void im_vision_set_params(im_vision *v, const im_vision_params *p) { if (v && p) v->prm = *p; }
 const char *im_vision_error(const im_vision *v) { return v ? v->err : "no vision"; }
 float im_vision_last_nsfw(const im_vision *v) { return v ? v->last_nsfw : -1; }
 
 unsigned im_vision_status(const im_vision *v) {
-    if (!v) return IM_VISION_WOMEN | IM_VISION_NSFW;
+    if (!v) return IM_VISION_WOMEN | IM_VISION_MEN | IM_VISION_NSFW;
     unsigned bad = 0;
-    if ((v->policy & IM_VISION_WOMEN) && !v->person.ok) bad |= IM_VISION_WOMEN;
+    if (!v->person.ok) bad |= v->policy & PEOPLE;
     if ((v->policy & IM_VISION_NSFW) && !v->nsfw.ok) bad |= IM_VISION_NSFW;
     return bad;
 }
@@ -387,7 +407,8 @@ static int detect_people(im_vision *v, const uint8_t *rgba, int w, int h, int st
     return n;
 }
 
-/* p(man or boy) for one person box, with the same 10% context as training (fetch_openimages.py). */
+/* p_clear for one person box (im_vrect.p_clear: man/boy under IM_VISION_WOMEN, woman/girl under IM_VISION_MEN, plus
+ * "other"), with the same 10% context as training (fetch_openimages.py). Only called when one side is covered. */
 static float classify(im_vision *v, const uint8_t *rgba, int w, int h, int stride, const im_vrect *r) {
     vmodel *m = &v->gender;
     float bw = (r->x1 - r->x0) * w, bh = (r->y1 - r->y0) * h;
@@ -399,11 +420,15 @@ static float classify(im_vision *v, const uint8_t *rgba, int w, int h, int strid
     size_t cnt = 0;
     const float *p = run(v, m, &ov, &cnt);
     if (!p) return -1;
-    float male = 0;
-    for (int i = 0; i < v->n_male; i++)
-        if ((size_t)v->male_idx[i] < cnt) male += p[v->male_idx[i]];
+    const int men = (v->policy & PEOPLE) == IM_VISION_MEN;
+    const int *idx = men ? v->female_idx : v->male_idx, n = men ? v->n_female : v->n_male;
+    float clear = 0;
+    for (int i = 0; i < n; i++)
+        if ((size_t)idx[i] < cnt) clear += p[idx[i]];
+    for (int i = 0; i < v->n_other; i++)
+        if ((size_t)v->other_idx[i] < cnt) clear += p[v->other_idx[i]];
     v->api->ReleaseValue(ov);
-    return male;
+    return clear;
 }
 
 /* p(person) map lookup, bilinear, at crop-normalised (u across, t down). */
@@ -502,8 +527,11 @@ int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int
                             im_vshape *shapes, int max) {
     if (!v || !rgba || w < 8 || h < 8 || stride < w * 4 || !out || max < 1) return -1;
     v->err[0] = 0;
-    int n = 0, failed = 0, nseg = 0;
-    if ((v->policy & IM_VISION_WOMEN) && v->person.ok) {
+    int n = 0, failed = 0, nseg = 0, n_seen = 0, used[MAX_DETS] = {0};
+    vseen seen[MAX_DETS];
+    /* both sides covered: everyone, no classifier */
+    const int one_side = (v->policy & PEOPLE) == IM_VISION_WOMEN || (v->policy & PEOPLE) == IM_VISION_MEN;
+    if ((v->policy & PEOPLE) && v->person.ok) {
         im_vrect people[MAX_DETS];
         int np = detect_people(v, rgba, w, h, stride, people, MAX_DETS);
         if (np < 0) failed = 1;
@@ -512,11 +540,27 @@ int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int
             for (int i = 0; i < np; i++) {
                 im_vrect r = people[i];
                 r.kind = IM_VK_UNSURE; /* fail-closed default */
-                if (v->gender.ok && i < v->prm.max_people) {
-                    float pm = classify(v, rgba, w, h, stride, &r);
+                if (one_side && v->gender.ok && i < v->prm.max_people) {
+                    /* reuse: the best-overlapping person covered last call, while young enough, and only when
+                       their p_clear still means "cover" at today's male_clear (clear verdicts are never reused) */
+                    int best = -1, age = 0;
+                    float bi = REUSE_IOU;
+                    for (int j = 0; v->prm.reuse_frames > 0 && j < v->n_seen; j++) {
+                        float o = iou(&r, &v->seen[j].r);
+                        if (!used[j] && o >= bi && v->seen[j].age < v->prm.reuse_frames &&
+                            v->seen[j].r.p_clear < v->prm.male_clear) { bi = o; best = j; }
+                    }
+                    float pm;
+                    if (best >= 0) { used[best] = 1; pm = v->seen[best].r.p_clear; age = v->seen[best].age + 1; }
+                    else pm = classify(v, rgba, w, h, stride, &r);
+                    if (pm >= 0 && pm < v->prm.male_clear && v->prm.reuse_frames > 0 && n_seen < MAX_DETS) {
+                        seen[n_seen].r = r;
+                        seen[n_seen].r.p_clear = pm;
+                        seen[n_seen++].age = age;
+                    }
                     if (pm < 0) failed = 1;
                     else {
-                        r.p_male = pm;
+                        r.p_clear = pm;
                         r.kind = pm >= v->prm.male_clear ? IM_VK_CLEAR : pm <= 1 - v->prm.male_clear ? IM_VK_WOMAN
                                                                                                       : IM_VK_UNSURE;
                     }
@@ -535,6 +579,8 @@ int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int
             }
         }
     }
+    memcpy(v->seen, seen, (size_t)n_seen * sizeof seen[0]); /* a failed or empty call forgets everyone */
+    v->n_seen = failed ? 0 : n_seen;
     if ((v->policy & IM_VISION_NSFW) && v->nsfw.ok && run_nsfw) {
         letterbox(&v->nsfw, rgba, w, h, stride);
         OrtValue *ov = NULL;

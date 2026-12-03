@@ -820,6 +820,88 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يظهر الشخص إلا إذا تأكد التطبيق أنه رجل، ويُموَّه كل من سواه. في الوضع الصارم يظهر نحو 7 رجال من كل 100، وفي المتوازن نحو 14، وفي المتساهل نحو 16. ومع ذلك تفوت بعض النساء، وكل درجة أقل صرامة تُفوّت نحو امرأة إضافية من كل 100.';
 
   @override
+  String get blurMenTitle => 'تمويه صور الرجال';
+
+  @override
+  String get blurMenBody =>
+      'يغطّي الجسم كله. وإن لم يتأكّد التطبيق أن الشخص امرأة، غطّاه أيضًا.';
+
+  @override
+  String get blurTargetTitle => 'من يُموَّه';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'من يُموَّه: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'النساء';
+
+  @override
+  String get blurTargetMen => 'الرجال';
+
+  @override
+  String get blurTargetHelp =>
+      'اختيارك أنت، أيًّا كان جوابك عن نفسك في البداية.';
+
+  @override
+  String get blurStrictTitleMen => 'مدى التأكد قبل إظهار امرأة';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'مدى التأكد قبل إظهار امرأة: $level';
+  }
+
+  @override
+  String get blurStrict0Men => 'صارم: فقط من يكاد التطبيق يجزم أنها امرأة';
+
+  @override
+  String get blurStrict1Men => 'متوازن: تظهر نساء أكثر دون تغطية';
+
+  @override
+  String get blurStrict2Men => 'متساهل: نساء أكثر بقليل من المتوازن';
+
+  @override
+  String get blurStrictHelpMen =>
+      'لا يظهر الشخص إلا إذا تأكد التطبيق أنها امرأة، ويُموَّه كل من سواها. ومع ذلك يفوت بعض الرجال، ويزدادون قليلًا مع كل درجة أقل صرامة.';
+
+  @override
+  String get blurStrengthTitle => 'قوة التمويه';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'قوة التمويه: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'كاملة: لا يظهر شيء';
+
+  @override
+  String get blurStrength1 => 'قوية';
+
+  @override
+  String get blurStrength2 => 'متوسطة';
+
+  @override
+  String get blurStrength3 => 'خفيفة: تظهر الأشكال قليلًا';
+
+  @override
+  String get blurStrength0Short => 'كاملة';
+
+  @override
+  String get blurStrength1Short => 'قوية';
+
+  @override
+  String get blurStrength2Short => 'متوسطة';
+
+  @override
+  String get blurStrength3Short => 'خفيفة';
+
+  @override
+  String get blurStrengthHelp =>
+      'للأشخاص فقط: الصور غير المحتشمة والمناطق التي تغطيها بنفسك تبقى مخفية تمامًا دائمًا. وفي بعض الهواتف يبقى الغطاء مخفيًا تمامًا مهما اخترت.';
+
+  @override
   String get stateOnNotMuted =>
       'الصوت الأصلي لم يُكتم بعد، ولذلك تسمع الموسيقى مع الصوت المُصفّى. أكمل الإعداد لمرة واحدة في صفحة «الإعداد».';
 
@@ -1856,6 +1938,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'تغيير من يستعمل واعية';
+
+  @override
+  String get protectWhatTarget => 'تغيير من يُموَّه';
+
+  @override
+  String get protectWhatStrength => 'جعل التمويه أخف';
 
   @override
   String protectWhatDelay(Object value) {

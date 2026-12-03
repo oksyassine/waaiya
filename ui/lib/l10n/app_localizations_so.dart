@@ -844,6 +844,91 @@ class AppLocalizationsSo extends AppLocalizations {
       'Qof waxaa la muujiyaa oo keliya marka barnaamijku hubo inuu nin yahay; qof kasta oo kale waa la qariyaa. Adag wuxuu muujiyaa qiyaastii 7 nin 100-kii, dhexdhexaad qiyaastii 14, fudud qiyaastii 16. Haween qaarkood weli waa laga dhaafaa; heer kasta oo ka adkaan yar wuxuu ka dhaafaa qiyaastii 1 kale 100-kii.';
 
   @override
+  String get blurMenTitle => 'Qari sawirrada ragga';
+
+  @override
+  String get blurMenBody =>
+      'Jirka oo dhan waa la daboolaa. Haddii barnaamijku uusan hubin in qofku naag tahay, iyadana waa la daboolaa.';
+
+  @override
+  String get blurTargetTitle => 'Yaa la qarinayaa';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Yaa la qarinayaa: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Haweenka';
+
+  @override
+  String get blurTargetMen => 'Ragga';
+
+  @override
+  String get blurTargetHelp =>
+      'Doorashadaada gaarka ah, wax kasta oo aad bilowgii naftaada ka sheegtay.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Hubinta loo baahan yahay ka hor inta naag la muujin';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Hubinta loo baahan yahay ka hor inta naag la muujin: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Adag: kaliya dadka barnaamijku ku dhow yahay inuu hubo inay haween yihiin';
+
+  @override
+  String get blurStrict1Men =>
+      'Dhexdhexaad: haween badan ayaa la dhaafaa iyagoo aan la daboolin';
+
+  @override
+  String get blurStrict2Men => 'Fudud: haween yar oo ka badan dhexdhexaadka';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Qof waxaa la muujiyaa kaliya marka barnaamijku hubo inay naag tahay; inta kale waa la qariyaa. Weli rag qaar ayaa la seegaa, in yar oo kale tallaabo kasta oo ka fudud.';
+
+  @override
+  String get blurStrengthTitle => 'Xoogga qarinta';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Xoogga qarinta: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Buuxa: waxba ma muuqdaan';
+
+  @override
+  String get blurStrength1 => 'Xoog leh';
+
+  @override
+  String get blurStrength2 => 'Dhexdhexaad';
+
+  @override
+  String get blurStrength3 => 'Fudud: qaababku wax yar ayay muuqdaan';
+
+  @override
+  String get blurStrength0Short => 'buuxa';
+
+  @override
+  String get blurStrength1Short => 'xoog leh';
+
+  @override
+  String get blurStrength2Short => 'dhexdhexaad';
+
+  @override
+  String get blurStrength3Short => 'fudud';
+
+  @override
+  String get blurStrengthHelp =>
+      'Dadka kaliya: sawirrada aan xishoodka lahayn iyo meelaha aad adigu daboosho had iyo jeer gebi ahaanba way qarsoon yihiin. Taleefannada qaarkood daboolku gebi ahaanba wuu qarsoon yahay wax kasta oo aad doorato.';
+
+  @override
   String get stateOnNotMuted =>
       'Codka asalka ah weli lama aamusiin, sidaas darteed waxaad maqlaysaa muusigga oo la socda codka la shaandheeyay. Dhammaystir habaynta hal mar ah ee bogga “Habaynta”.';
 
@@ -1892,6 +1977,12 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Beddel cidda isticmaasha Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Beddel cidda la qarinayo';
+
+  @override
+  String get protectWhatStrength => 'Ka dhig qarinta mid fudud';
 
   @override
   String protectWhatDelay(Object value) {

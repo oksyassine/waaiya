@@ -399,6 +399,7 @@ class DesktopBackend extends MemoryBackend {
     SettingKeys.blurWomen,
     SettingKeys.blurNudity,
     SettingKeys.blurStrictness,
+    SettingKeys.blurTarget,
     SettingKeys.blurFailCover,
   };
 

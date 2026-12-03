@@ -130,7 +130,7 @@ def cmd_run(a):
         rgba, mp = frame(os.path.join(full, i + ".jpg"), a.layout, a.long_side)
         dets, _ = v.detect_raw(rgba, run_nsfw=False)
         dets = [type(d).from_buffer_copy(d) for d in dets]
-        pm = [d.p_male for d in dets]
+        pm = [d.p_clear for d in dets]
         boxes = [mp(b) for _, _, b in gt[i]]
         m = match(boxes, [(d.x0, d.y0, d.x1, d.y1) for d in dets])
         male_dets = {m[b] for b, (lab, _, _) in enumerate(gt[i]) if b in m and lab in ("man", "boy")}
@@ -285,7 +285,7 @@ class Classifier:
         labels = meta["im.labels"].split(",")
         self.male = [labels.index("man"), labels.index("boy")]
 
-    def p_male(self, x):  # x: HxWx3 float 0..1
+    def p_clear(self, x):  # x: HxWx3 float 0..1
         p = self.s.run(None, {"image": x.transpose(2, 0, 1)[None]})[0][0]
         return float(p[self.male].sum())
 
@@ -294,7 +294,7 @@ def crop_metrics(pm, female):
     pm, female = np.asarray(pm), np.asarray(female)
     from itertools import product  # noqa: F401
     pf, pmm = pm[female], pm[~female]
-    # AUC: P(p_male(man) > p_male(woman))
+    # AUC: P(p_clear(man) > p_clear(woman))
     allp = np.concatenate([pf, pmm])
     ranks = allp.argsort().argsort() + 1
     auc = (ranks[len(pf):].sum() - len(pmm) * (len(pmm) + 1) / 2) / (len(pf) * len(pmm))
@@ -334,15 +334,15 @@ def cmd_crops(a):
         m = match([b for _, b in items], dboxes)
         for gi, (lab, b) in enumerate(items):
             key = (i, round(b[0], 4), round(b[1], 4))
-            if gi not in m or key not in ann or dets[m[gi]].p_male < 0:
+            if gi not in m or key not in ann or dets[m[gi]].p_clear < 0:
                 continue
             d = dets[m[gi]]
-            p_rt = d.p_male
+            p_rt = d.p_clear
             if len(parity) < 200:  # check the numpy port against the C path on the same box
-                parity.append(abs(clf.p_male(sample(rgba, context_box(dboxes[m[gi]], W, H), clf.w, clf.h)) - p_rt))
-            p_gt640 = clf.p_male(sample(rgba, context_box(b, W, H), clf.w, clf.h))
+                parity.append(abs(clf.p_clear(sample(rgba, context_box(dboxes[m[gi]], W, H), clf.w, clf.h)) - p_rt))
+            p_gt640 = clf.p_clear(sample(rgba, context_box(b, W, H), clf.w, clf.h))
             im = Image.open(ann[key]).convert("RGB").resize((clf.w, clf.h), Image.BILINEAR)
-            p_ann = clf.p_male(np.asarray(im, np.float32) / 255.0)
+            p_ann = clf.p_clear(np.asarray(im, np.float32) / 255.0)
             rows.append((lab, half(i), b[3] - b[1], p_ann, p_gt640, p_rt))
         if (k + 1) % 500 == 0:
             print(f"{k + 1}/{len(ids)} {time.time() - t0:.0f} s, {len(rows)} people", flush=True)

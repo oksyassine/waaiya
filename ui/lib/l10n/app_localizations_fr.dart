@@ -840,6 +840,89 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une personne n\'est montrée que si l\'appli est sûre que c\'est un homme ; toutes les autres sont floutées. Strict montre environ 7 hommes sur 100, équilibré environ 14, souple environ 16. Quelques femmes échappent tout de même au flou ; chaque cran moins strict en laisse passer environ 1 de plus sur 100.';
 
   @override
+  String get blurMenTitle => 'Flouter les images d\'hommes';
+
+  @override
+  String get blurMenBody =>
+      'Couvre tout le corps. Si l\'appli n\'est pas sûre qu\'une personne est une femme, elle la couvre aussi.';
+
+  @override
+  String get blurTargetTitle => 'Qui flouter';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Qui flouter : $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Les femmes';
+
+  @override
+  String get blurTargetMen => 'Les hommes';
+
+  @override
+  String get blurTargetHelp =>
+      'Votre propre choix, quelle que soit votre réponse sur vous-même au début.';
+
+  @override
+  String get blurStrictTitleMen => 'Certitude avant de montrer une femme';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Certitude avant de montrer une femme : $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Strict : seulement celles que l\'appli juge presque sûrement des femmes';
+
+  @override
+  String get blurStrict1Men => 'Équilibré : plus de femmes laissées visibles';
+
+  @override
+  String get blurStrict2Men => 'Souple : quelques femmes de plus qu\'équilibré';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Une personne n\'est montrée que si l\'appli est sûre que c\'est une femme ; toutes les autres sont floutées. Quelques hommes échappent tout de même au flou, un peu plus à chaque cran moins strict.';
+
+  @override
+  String get blurStrengthTitle => 'Force du flou';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Force du flou : $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Totale : rien ne transparaît';
+
+  @override
+  String get blurStrength1 => 'Forte';
+
+  @override
+  String get blurStrength2 => 'Moyenne';
+
+  @override
+  String get blurStrength3 => 'Légère : les formes se devinent un peu';
+
+  @override
+  String get blurStrength0Short => 'totale';
+
+  @override
+  String get blurStrength1Short => 'forte';
+
+  @override
+  String get blurStrength2Short => 'moyenne';
+
+  @override
+  String get blurStrength3Short => 'légère';
+
+  @override
+  String get blurStrengthHelp =>
+      'Pour les personnes seulement : les images indécentes et les zones que vous couvrez vous-même restent toujours entièrement cachées. Sur certains téléphones, la couverture reste entièrement cachée quel que soit votre choix.';
+
+  @override
   String get stateOnNotMuted =>
       'Le son d\'origine n\'est pas encore coupé, donc vous entendez la musique avec le son filtré. Terminez la configuration initiale dans la page Configuration.';
 
@@ -1889,6 +1972,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Changer qui utilise Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Changer qui est flouté';
+
+  @override
+  String get protectWhatStrength => 'Rendre le flou plus léger';
 
   @override
   String protectWhatDelay(Object value) {

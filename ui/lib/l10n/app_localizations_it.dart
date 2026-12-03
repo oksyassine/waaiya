@@ -839,6 +839,91 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una persona viene mostrata solo quando l\'app è sicura che sia un uomo; tutti gli altri vengono sfocati. Rigoroso mostra circa 7 uomini su 100, equilibrato circa 14, permissivo circa 16. Alcune donne sfuggono comunque; ogni livello meno rigoroso ne lascia sfuggire circa 1 in più su 100.';
 
   @override
+  String get blurMenTitle => 'Sfoca le immagini di uomini';
+
+  @override
+  String get blurMenBody =>
+      'Copre tutto il corpo. Se l\'app non è sicura che una persona sia una donna, copre anche lei.';
+
+  @override
+  String get blurTargetTitle => 'Chi sfocare';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Chi sfocare: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Donne';
+
+  @override
+  String get blurTargetMen => 'Uomini';
+
+  @override
+  String get blurTargetHelp =>
+      'Una tua scelta, qualunque cosa tu abbia risposto su di te all\'inizio.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Quanta certezza prima di mostrare una donna';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Quanta certezza prima di mostrare una donna: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Rigoroso: solo le persone che l\'app ritiene quasi certamente donne';
+
+  @override
+  String get blurStrict1Men => 'Equilibrato: più donne lasciate scoperte';
+
+  @override
+  String get blurStrict2Men =>
+      'Permissivo: qualche donna in più rispetto a equilibrato';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Una persona viene mostrata solo quando l\'app è sicura che sia una donna; tutte le altre vengono sfocate. Alcuni uomini sfuggono comunque, qualcuno in più a ogni livello meno rigoroso.';
+
+  @override
+  String get blurStrengthTitle => 'Intensità della sfocatura';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Intensità della sfocatura: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Totale: non traspare nulla';
+
+  @override
+  String get blurStrength1 => 'Forte';
+
+  @override
+  String get blurStrength2 => 'Media';
+
+  @override
+  String get blurStrength3 => 'Leggera: le forme si vedono un po\'';
+
+  @override
+  String get blurStrength0Short => 'totale';
+
+  @override
+  String get blurStrength1Short => 'forte';
+
+  @override
+  String get blurStrength2Short => 'media';
+
+  @override
+  String get blurStrength3Short => 'leggera';
+
+  @override
+  String get blurStrengthHelp =>
+      'Solo per le persone: le immagini indecenti e le zone che copri tu restano sempre del tutto nascoste. Su alcuni telefoni la copertura resta del tutto nascosta qualunque cosa tu scelga.';
+
+  @override
   String get stateOnNotMuted =>
       'L\'audio originale non è ancora silenziato, quindi senti la musica insieme all\'audio filtrato. Completa la configurazione iniziale nella pagina “Configura”.';
 
@@ -1887,6 +1972,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Cambiare chi usa Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Cambiare chi viene sfocato';
+
+  @override
+  String get protectWhatStrength => 'Rendere la sfocatura più leggera';
 
   @override
   String protectWhatDelay(Object value) {

@@ -836,6 +836,90 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una persona solo se muestra cuando la aplicación está segura de que es un hombre; todas las demás se desenfocan. Estricto muestra a unos 7 hombres de cada 100; equilibrado, a unos 14; flexible, a unos 16. Aun así, se escapan algunas mujeres; cada nivel menos estricto deja escapar aproximadamente 1 más de cada 100.';
 
   @override
+  String get blurMenTitle => 'Desenfocar imágenes de hombres';
+
+  @override
+  String get blurMenBody =>
+      'Cubre todo el cuerpo. Si la aplicación no está segura de que una persona es una mujer, también la cubre.';
+
+  @override
+  String get blurTargetTitle => 'A quién desenfocar';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'A quién desenfocar: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Mujeres';
+
+  @override
+  String get blurTargetMen => 'Hombres';
+
+  @override
+  String get blurTargetHelp =>
+      'Tu propia elección, sin importar lo que respondiste sobre ti al principio.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Cuánta certeza antes de mostrar a una mujer';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Cuánta certeza antes de mostrar a una mujer: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Estricto: solo las personas que la aplicación casi seguro identifica como mujeres';
+
+  @override
+  String get blurStrict1Men => 'Equilibrado: más mujeres quedan sin cubrir';
+
+  @override
+  String get blurStrict2Men => 'Flexible: algunas mujeres más que equilibrado';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Una persona solo se muestra cuando la aplicación está segura de que es una mujer; todas las demás se desenfocan. Aun así se escapan algunos hombres, unos pocos más con cada paso menos estricto.';
+
+  @override
+  String get blurStrengthTitle => 'Intensidad del desenfoque';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Intensidad del desenfoque: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Completa: no se ve nada';
+
+  @override
+  String get blurStrength1 => 'Fuerte';
+
+  @override
+  String get blurStrength2 => 'Media';
+
+  @override
+  String get blurStrength3 => 'Ligera: las formas se ven un poco';
+
+  @override
+  String get blurStrength0Short => 'completa';
+
+  @override
+  String get blurStrength1Short => 'fuerte';
+
+  @override
+  String get blurStrength2Short => 'media';
+
+  @override
+  String get blurStrength3Short => 'ligera';
+
+  @override
+  String get blurStrengthHelp =>
+      'Solo para personas: las imágenes indecentes y las zonas que cubres tú mismo siempre quedan totalmente ocultas. En algunos teléfonos la cubierta queda totalmente oculta elijas lo que elijas.';
+
+  @override
   String get stateOnNotMuted =>
       'El sonido original aún no está silenciado, así que oye la música junto con el sonido filtrado. Termine la configuración inicial en la página «Configuración».';
 
@@ -1886,6 +1970,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Cambiar quién usa Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Cambiar a quién se desenfoca';
+
+  @override
+  String get protectWhatStrength => 'Hacer el desenfoque más ligero';
 
   @override
   String protectWhatDelay(Object value) {

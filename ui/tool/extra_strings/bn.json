@@ -204,6 +204,8 @@
   "protect_what_apps": "অ্যাপ যোগ করা: {name}",
   "protect_what_strictness": "ব্লার কম কড়া করা",
   "protect_what_gender": "Waaiya কে ব্যবহার করেন তা বদলানো",
+  "protect_what_target": "কাকে ব্লার করা হবে তা বদলানো",
+  "protect_what_strength": "ব্লার হালকা করা",
   "protect_what_delay": "বন্ধ করার আগে অপেক্ষা বদলে করুন: {value}",
   "protect_what_pin_change": "পিন বদলানো",
   "protect_what_pin_clear": "পিন মুছে ফেলা",

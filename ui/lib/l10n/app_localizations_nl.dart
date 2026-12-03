@@ -833,6 +833,89 @@ class AppLocalizationsNl extends AppLocalizations {
       'Iemand wordt alleen getoond als de app zeker weet dat het een man is; alle anderen worden vervaagd. Streng toont ongeveer 7 op de 100 mannen, evenwichtig ongeveer 14, soepel ongeveer 16. Sommige vrouwen worden toch gemist; elke stap minder streng mist er ongeveer 1 op de 100 meer.';
 
   @override
+  String get blurMenTitle => 'Afbeeldingen van mannen vervagen';
+
+  @override
+  String get blurMenBody =>
+      'Bedekt het hele lichaam. Als de app niet zeker weet dat iemand een vrouw is, wordt die persoon ook bedekt.';
+
+  @override
+  String get blurTargetTitle => 'Wie vervagen';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Wie vervagen: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Vrouwen';
+
+  @override
+  String get blurTargetMen => 'Mannen';
+
+  @override
+  String get blurTargetHelp =>
+      'Je eigen keuze, wat je aan het begin ook over jezelf hebt geantwoord.';
+
+  @override
+  String get blurStrictTitleMen => 'Hoe zeker voordat een vrouw getoond wordt';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Hoe zeker voordat een vrouw getoond wordt: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Streng: alleen mensen van wie de app bijna zeker weet dat het vrouwen zijn';
+
+  @override
+  String get blurStrict1Men => 'Evenwichtig: meer vrouwen blijven onbedekt';
+
+  @override
+  String get blurStrict2Men => 'Soepel: een paar vrouwen meer dan evenwichtig';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Iemand wordt alleen getoond als de app zeker weet dat het een vrouw is; alle anderen worden vervaagd. Toch worden enkele mannen gemist, bij elke minder strenge stap een paar meer.';
+
+  @override
+  String get blurStrengthTitle => 'Sterkte van de vervaging';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Sterkte van de vervaging: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Volledig: niets schijnt door';
+
+  @override
+  String get blurStrength1 => 'Sterk';
+
+  @override
+  String get blurStrength2 => 'Gemiddeld';
+
+  @override
+  String get blurStrength3 => 'Licht: vormen zijn een beetje te zien';
+
+  @override
+  String get blurStrength0Short => 'volledig';
+
+  @override
+  String get blurStrength1Short => 'sterk';
+
+  @override
+  String get blurStrength2Short => 'gemiddeld';
+
+  @override
+  String get blurStrength3Short => 'licht';
+
+  @override
+  String get blurStrengthHelp =>
+      'Alleen voor personen: onzedige afbeeldingen en de plekken die je zelf bedekt blijven altijd volledig verborgen. Op sommige telefoons blijft de bedekking volledig verborgen, wat je ook kiest.';
+
+  @override
   String get stateOnNotMuted =>
       'Het originele geluid is nog niet gedempt, dus je hoort de muziek samen met het gefilterde geluid. Maak de eenmalige installatie af op de pagina “Installatie”.';
 
@@ -1882,6 +1965,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Wijzigen wie Waaiya gebruikt';
+
+  @override
+  String get protectWhatTarget => 'Wijzigen wie vervaagd wordt';
+
+  @override
+  String get protectWhatStrength => 'De vervaging lichter maken';
 
   @override
   String protectWhatDelay(Object value) {

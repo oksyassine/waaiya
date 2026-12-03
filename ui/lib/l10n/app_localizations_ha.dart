@@ -832,6 +832,90 @@ class AppLocalizationsHa extends AppLocalizations {
       'Ana nuna mutum ne kawai idan manhajar ta tabbatar namiji ne; duk sauran ana dusashe su. Tsantsan yana nuna kusan maza 7 cikin 100; tsaka-tsaki kusan 14, sassauci kusan 16. Har yanzu wasu mata suna tsallakewa; kowane mataki na rage tsantsan yana barin kusan ƙarin 1 cikin 100 su tsallake.';
 
   @override
+  String get blurMenTitle => 'Dusashe hotunan maza';
+
+  @override
+  String get blurMenBody =>
+      'Ana rufe dukkan jiki. Idan manhajar ba ta tabbata cewa mutum mace ce ba, ana rufe ta ita ma.';
+
+  @override
+  String get blurTargetTitle => 'Wa za a dusashe';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Wa za a dusashe: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Mata';
+
+  @override
+  String get blurTargetMen => 'Maza';
+
+  @override
+  String get blurTargetHelp =>
+      'Zaɓinka na kanka, ko da me ka amsa game da kanka a farko.';
+
+  @override
+  String get blurStrictTitleMen => 'Yawan tabbaci kafin a nuna mace';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Yawan tabbaci kafin a nuna mace: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Tsantsan: sai mutanen da manhajar ta kusan tabbatar mata ne kawai';
+
+  @override
+  String get blurStrict1Men =>
+      'Tsaka-tsaki: ƙarin mata za su kasance ba a rufe ba';
+
+  @override
+  String get blurStrict2Men => 'Sassauci: ɗan ƙarin mata fiye da tsaka-tsaki';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Ana nuna mutum ne kawai idan manhajar ta tabbata mace ce; ana dusashe kowa da kowa. Duk da haka wasu maza na tsallakewa, kaɗan fiye da haka a kowane mataki mara tsauri.';
+
+  @override
+  String get blurStrengthTitle => 'Ƙarfin dusashewa';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Ƙarfin dusashewa: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Cikakke: babu abin da ke bayyana';
+
+  @override
+  String get blurStrength1 => 'Mai ƙarfi';
+
+  @override
+  String get blurStrength2 => 'Matsakaici';
+
+  @override
+  String get blurStrength3 => 'Mara nauyi: siffofi na ɗan bayyana';
+
+  @override
+  String get blurStrength0Short => 'cikakke';
+
+  @override
+  String get blurStrength1Short => 'mai ƙarfi';
+
+  @override
+  String get blurStrength2Short => 'matsakaici';
+
+  @override
+  String get blurStrength3Short => 'mara nauyi';
+
+  @override
+  String get blurStrengthHelp =>
+      'Don mutane kawai: hotuna marasa kunya da wuraren da ka rufe da kanka koyaushe suna kasancewa a ɓoye gaba ɗaya. A wasu wayoyi murfin yana kasancewa a ɓoye gaba ɗaya ko me ka zaɓa.';
+
+  @override
   String get stateOnNotMuted =>
       'Ba a yi wa ainihin sauti shiru ba tukuna, don haka kuna jin kiɗan tare da sautin da aka tace. Ku kammala saitin sau ɗaya a shafin “Saiti”.';
 
@@ -1880,6 +1964,12 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Canza wanda ke amfani da Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Canza wanda ake dusashewa';
+
+  @override
+  String get protectWhatStrength => 'Sassauta dusashewa';
 
   @override
   String protectWhatDelay(Object value) {

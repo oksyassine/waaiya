@@ -40,7 +40,8 @@ object ProtectionRules {
     private val APPS = setOf("filter_off_apps", "blur_off_apps")
 
     /** The settings a pending request may hold (every one that can weaken protection). */
-    val KEYS = ON_TO_OFF + APPS + setOf("keep_singing", "blur_strictness", "gender", "protect_delay_minutes")
+    val KEYS = ON_TO_OFF + APPS + setOf("keep_singing", "blur_strictness", "blur_target", "blur_strength", "gender",
+        "protect_delay_minutes")
 
     fun csv(s: String?): Set<String> = s.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
 
@@ -53,6 +54,9 @@ object ProtectionRules {
         in ON_TO_OFF -> old == true && new == false
         "keep_singing" -> old != true && new == true
         "blur_strictness" -> new is Int && old is Int && new > old
+        "blur_strength" -> new is Int && old is Int && new > old
+        // either way: who is covered changes
+        "blur_target" -> new is String && old is String && new != old
         in APPS -> new is String && (csv(new) - csv(old as? String)).isNotEmpty()
         // the first answer (onboarding) is not a change
         "gender" -> new is String && old is String && old.isNotEmpty() && new != old
@@ -78,6 +82,8 @@ object ProtectionRules {
     fun normalize(key: String, value: Any?): Any? = when (key) {
         in ON_TO_OFF, "keep_singing" -> value as? Boolean
         "blur_strictness" -> (value as? Number)?.toInt()?.takeIf { it in 0..2 && value !is Double }
+        "blur_strength" -> (value as? Number)?.toInt()?.takeIf { it in 0..3 && value !is Double }
+        "blur_target" -> (value as? String)?.takeIf { it in listOf("women", "men") }
         in APPS -> (value as? String)?.let { csv(it).sorted().joinToString(",") }
         "gender" -> (value as? String)?.takeIf { it in listOf("", "man", "woman") }
         "protect_delay_minutes" -> (value as? Number)?.toInt()?.takeIf { it in 0..1440 && value !is Double }

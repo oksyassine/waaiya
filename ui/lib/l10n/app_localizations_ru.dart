@@ -835,6 +835,92 @@ class AppLocalizationsRu extends AppLocalizations {
       'Человек показывается, только когда приложение уверено, что это мужчина; все остальные размываются. «Строго» показывает около 7 мужчин из 100, «сбалансированно» — около 14, «мягко» — около 16. Некоторые женщины всё равно пропускаются; каждый шаг в сторону меньшей строгости пропускает ещё примерно 1 из 100.';
 
   @override
+  String get blurMenTitle => 'Размывать изображения мужчин';
+
+  @override
+  String get blurMenBody =>
+      'Закрывает всё тело. Если приложение не уверено, что человек — женщина, оно закрывает и его.';
+
+  @override
+  String get blurTargetTitle => 'Кого размывать';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Кого размывать: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Женщин';
+
+  @override
+  String get blurTargetMen => 'Мужчин';
+
+  @override
+  String get blurTargetHelp =>
+      'Ваш собственный выбор, что бы вы ни ответили о себе в начале.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Какая уверенность нужна, чтобы показать женщину';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Какая уверенность нужна, чтобы показать женщину: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Строго: только те, кого приложение почти наверняка считает женщинами';
+
+  @override
+  String get blurStrict1Men =>
+      'Сбалансированно: больше женщин остаются открытыми';
+
+  @override
+  String get blurStrict2Men =>
+      'Мягко: чуть больше женщин, чем при сбалансированном';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Человек показывается, только если приложение уверено, что это женщина; все остальные размываются. Некоторые мужчины всё же пропускаются, с каждой менее строгой ступенью — ещё несколько.';
+
+  @override
+  String get blurStrengthTitle => 'Сила размытия';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Сила размытия: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Полная: ничего не видно';
+
+  @override
+  String get blurStrength1 => 'Сильная';
+
+  @override
+  String get blurStrength2 => 'Средняя';
+
+  @override
+  String get blurStrength3 => 'Лёгкая: очертания немного видны';
+
+  @override
+  String get blurStrength0Short => 'полная';
+
+  @override
+  String get blurStrength1Short => 'сильная';
+
+  @override
+  String get blurStrength2Short => 'средняя';
+
+  @override
+  String get blurStrength3Short => 'лёгкая';
+
+  @override
+  String get blurStrengthHelp =>
+      'Только для людей: непристойные изображения и места, которые вы закрыли сами, всегда закрыты полностью. На некоторых телефонах покрытие остаётся полностью закрытым, что бы вы ни выбрали.';
+
+  @override
   String get stateOnNotMuted =>
       'Исходный звук ещё не отключён, поэтому вы слышите музыку вместе с отфильтрованным звуком. Завершите однократную настройку на странице «Настройка».';
 
@@ -1878,6 +1964,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Изменить, кто пользуется Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Изменить, кого размывать';
+
+  @override
+  String get protectWhatStrength => 'Сделать размытие слабее';
 
   @override
   String protectWhatDelay(Object value) {

@@ -12,7 +12,7 @@ import os
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WOMEN, NSFW = 1, 2
+WOMEN, NSFW, MEN = 1, 2, 4
 KINDS = {0: "clear", 1: "woman", 2: "unsure", 3: "nsfw", 4: "full"}
 SHAPE_ROWS = 16
 PART = 16  # IM_VK_PART: a strip of an outline or a bridge
@@ -21,10 +21,10 @@ OUT_MAX = 256  # rects per frame, as the app's buffers (vision_jni.c)
 
 class VRect(C.Structure):
     _fields_ = [("x0", C.c_float), ("y0", C.c_float), ("x1", C.c_float), ("y1", C.c_float), ("kind", C.c_int),
-                ("score", C.c_float), ("p_male", C.c_float)]
+                ("score", C.c_float), ("p_clear", C.c_float)]
 
     def as_tuple(self):
-        return (self.x0, self.y0, self.x1, self.y1, KINDS[self.kind & ~PART], self.score, self.p_male, bool(self.kind & PART))
+        return (self.x0, self.y0, self.x1, self.y1, KINDS[self.kind & ~PART], self.score, self.p_clear, bool(self.kind & PART))
 
 
 class VShape(C.Structure):
@@ -43,7 +43,7 @@ class Params(C.Structure):
                 ("tiles_per_frame", C.c_int), ("nest", C.c_float),
                 ("tile_score", C.c_float), ("seg", C.c_int), ("seg_threshold", C.c_float),
                 ("seg_min_fill", C.c_float), ("seg_max_people", C.c_int),
-                ("seg_min_px", C.c_int)]
+                ("seg_min_px", C.c_int), ("reuse_frames", C.c_int)]  # append only: matches im_vision.h
 
 
 class CoverParams(C.Structure):
@@ -79,6 +79,11 @@ def _lib(path=None):
                                     C.POINTER(VRect), C.c_int, C.POINTER(VRect), C.c_int]
     lib.im_cover_update_shapes.argtypes = [C.c_void_p, C.c_double, C.c_void_p, C.c_int, C.c_int, C.c_int,
                                            C.POINTER(VRect), C.POINTER(VShape), C.c_int, C.POINTER(VRect), C.c_int]
+    if hasattr(lib, "im_cover_scroll"):  # older builds (comparisons) do not have it
+        lib.im_cover_scroll.argtypes = [C.c_void_p]
+        lib.im_cover_scroll.restype = C.c_float
+        lib.im_cover_update_late.argtypes = [C.c_void_p, C.c_double, C.POINTER(VRect), C.POINTER(VShape), C.c_int,
+                                             C.c_float, C.POINTER(VRect), C.c_int]
     return lib
 
 
@@ -159,15 +164,31 @@ class Cover:
 
     def update(self, t_ms, rgba, dets, shapes=None, max_out=OUT_MAX):
         """dets: list of VRect from Vision.detect_raw, or None when the models were not run on this frame.
-        shapes: optional list of VShape, one per detection (Vision.detect_shapes)."""
-        rgba = np.ascontiguousarray(rgba, dtype=np.uint8)
-        h, w = rgba.shape[:2]
+        shapes: optional list of VShape, one per detection (Vision.detect_shapes).
+        rgba None: no new frame (detections from an older frame, already moved by the scroll since then)."""
+        if rgba is None:
+            rgba, h, w = np.zeros(1, np.uint8), 0, 0
+        else:
+            rgba = np.ascontiguousarray(rgba, dtype=np.uint8)
+            h, w = rgba.shape[:2]
         n = -1 if dets is None else len(dets)
         arr = (VRect * max(1, n))(*(dets or []))
         sh = (VShape * max(1, n))(*shapes) if shapes is not None and n > 0 else None
         m = self.lib.im_cover_update_shapes(self.h, t_ms, rgba.ctypes.data, w, h, w * 4, arr, sh, n, self.out,
                                             min(max_out, OUT_MAX))
         return [r.as_tuple() for r in self.out[:m]]
+
+    def update_late(self, t_ms, dets, scroll_at, shapes=None, max_out=OUT_MAX):
+        """Detections from an older frame; scroll_at = scroll() when that frame was passed to update()."""
+        n = len(dets)
+        arr = (VRect * max(1, n))(*dets)
+        sh = (VShape * max(1, n))(*shapes) if shapes is not None and n > 0 else None
+        m = self.lib.im_cover_update_late(self.h, t_ms, arr, sh, n, scroll_at, self.out, min(max_out, OUT_MAX))
+        return [r.as_tuple() for r in self.out[:m]]
+
+    def scroll(self):
+        """How far the content has scrolled in total (frame heights), covers not in the capture (im_cover_scroll)."""
+        return self.lib.im_cover_scroll(self.h)
 
     def __del__(self):
         if getattr(self, "h", None):

@@ -204,6 +204,8 @@
   "protect_what_apps": "افزودن برنامه به: {name}",
   "protect_what_strictness": "کم‌سخت‌گیرتر کردن تار کردن",
   "protect_what_gender": "تغییر کسی که از واعية استفاده می‌کند",
+  "protect_what_target": "تغییر اینکه چه کسانی تار شوند",
+  "protect_what_strength": "ملایم‌تر کردن تاری",
   "protect_what_delay": "تغییر انتظار پیش از خاموش کردن به: {value}",
   "protect_what_pin_change": "تغییر رمز",
   "protect_what_pin_clear": "حذف رمز",

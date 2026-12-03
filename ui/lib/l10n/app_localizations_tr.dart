@@ -834,6 +834,89 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir kişi yalnızca uygulama onun erkek olduğundan emin olduğunda gösterilir; diğer herkes bulanıklaştırılır. Sıkı ayar 100 erkekten yaklaşık 7\'sini gösterir, dengeli yaklaşık 14\'ünü, rahat yaklaşık 16\'sını. Bazı kadınlar yine de gözden kaçar; daha gevşek her adım 100\'de yaklaşık 1 tane daha kaçırır.';
 
   @override
+  String get blurMenTitle => 'Erkek görüntülerini bulanıklaştır';
+
+  @override
+  String get blurMenBody =>
+      'Tüm vücudu örter. Uygulama bir kişinin kadın olduğundan emin değilse, onu da örter.';
+
+  @override
+  String get blurTargetTitle => 'Kim bulanıklaştırılsın';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Kim bulanıklaştırılsın: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Kadınlar';
+
+  @override
+  String get blurTargetMen => 'Erkekler';
+
+  @override
+  String get blurTargetHelp =>
+      'Başta kendiniz hakkında ne cevap verdiyseniz verin, kendi seçiminiz.';
+
+  @override
+  String get blurStrictTitleMen => 'Bir kadını göstermek için gereken kesinlik';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Bir kadını göstermek için gereken kesinlik: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Sıkı: yalnızca uygulamanın neredeyse kesin kadın dediği kişiler';
+
+  @override
+  String get blurStrict1Men => 'Dengeli: daha fazla kadın örtülmeden kalır';
+
+  @override
+  String get blurStrict2Men => 'Rahat: dengeliden birkaç kadın daha fazla';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Bir kişi yalnızca uygulama onun kadın olduğundan eminse gösterilir; diğer herkes bulanıklaştırılır. Yine de bazı erkekler kaçar, daha az sıkı her adımda birkaç tane daha.';
+
+  @override
+  String get blurStrengthTitle => 'Bulanıklık gücü';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Bulanıklık gücü: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Tam: hiçbir şey görünmez';
+
+  @override
+  String get blurStrength1 => 'Güçlü';
+
+  @override
+  String get blurStrength2 => 'Orta';
+
+  @override
+  String get blurStrength3 => 'Hafif: şekiller biraz görünür';
+
+  @override
+  String get blurStrength0Short => 'tam';
+
+  @override
+  String get blurStrength1Short => 'güçlü';
+
+  @override
+  String get blurStrength2Short => 'orta';
+
+  @override
+  String get blurStrength3Short => 'hafif';
+
+  @override
+  String get blurStrengthHelp =>
+      'Yalnızca kişiler için: uygunsuz görüntüler ve kendi örttüğünüz alanlar her zaman tamamen gizli kalır. Bazı telefonlarda, ne seçerseniz seçin örtü tamamen gizli kalır.';
+
+  @override
   String get stateOnNotMuted =>
       'Orijinal ses henüz susturulmadı, bu yüzden müziği filtrelenmiş sesle birlikte duyarsınız. “Kurulum” sayfasındaki tek seferlik kurulumu tamamlayın.';
 
@@ -1875,6 +1958,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Waaiya\'yı kimin kullandığını değiştir';
+
+  @override
+  String get protectWhatTarget => 'Kimin bulanıklaştırılacağını değiştir';
+
+  @override
+  String get protectWhatStrength => 'Bulanıklığı hafiflet';
 
   @override
   String protectWhatDelay(Object value) {

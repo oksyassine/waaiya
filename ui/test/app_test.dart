@@ -277,6 +277,53 @@ void main() {
     expect(find.text('مدى التأكد قبل إظهار رجل: متوازن'), findsOneWidget);
   });
 
+  testWidgets('blur card: who to blur, whatever the user is; texts follow; strength row', (tester) async {
+    final backend = MemoryBackend(
+      initial: const AppState(
+        settings: WaaiyaSettings(gender: 'woman'),
+        capabilities: Capabilities.android,
+        blur: BlurInfo(touchPassThrough: true),
+      ),
+    );
+    await tester.pumpWidget(WaaiyaApp(backend: backend));
+    await tester.pumpAndSettle();
+    await goTo(tester, 'screen');
+    expect(find.text('تمويه صور النساء'), findsOneWidget);
+    final row = find.byKey(const Key('blur_target'));
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    expect(find.text('من يُموَّه: النساء'), findsOneWidget);
+    await tester.tap(find.descendant(of: row, matching: find.text('تغيير')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الرجال'));
+    await tester.pumpAndSettle();
+    expect(backend.state.settings.blurTarget, 'men');
+    expect(find.text('تمويه صور الرجال'), findsOneWidget);
+    expect(find.text('من يُموَّه: الرجال'), findsOneWidget);
+    expect(find.text('مدى التأكد قبل إظهار امرأة: صارم'), findsOneWidget);
+    final strength = find.byKey(const Key('blur_strength'));
+    await tester.ensureVisible(strength);
+    await tester.pumpAndSettle();
+    expect(find.text('قوة التمويه: كاملة'), findsOneWidget);
+    await tester.tap(find.descendant(of: strength, matching: find.text('تغيير')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('خفيفة: تظهر الأشكال قليلًا'));
+    await tester.pumpAndSettle();
+    expect(backend.state.settings.blurStrength, 3);
+  });
+
+  testWidgets('desktop blur card: no strength row (its covers are always fully hidden)', (tester) async {
+    final backend = MemoryBackend(
+      initial: const AppState(
+          settings: WaaiyaSettings(gender: 'man'), capabilities: Capabilities(screenBlur: true, blurStandalone: true)),
+    );
+    await tester.pumpWidget(WaaiyaApp(backend: backend));
+    await tester.pumpAndSettle();
+    await goTo(tester, 'screen');
+    expect(find.byKey(const Key('blur_target')), findsOneWidget);
+    expect(find.byKey(const Key('blur_strength')), findsNothing);
+  });
+
   testWidgets('desktop engine: error text in Arabic, no delay figure, start-at-login switch', (tester) async {
     final backend = MemoryBackend(
       initial: const AppState(
@@ -369,6 +416,11 @@ void main() {
     expect(() => b.setSetting(SettingKeys.blurStrictness, 3), throwsA(isA<BackendException>()));
     await b.setSetting(SettingKeys.blurStrictness, 2);
     expect(b.state.settings.blurStrictness, 2);
+    expect(() => b.setSetting(SettingKeys.blurTarget, 'children'), throwsA(isA<BackendException>()));
+    expect(() => b.setSetting(SettingKeys.blurStrength, 4), throwsA(isA<BackendException>()));
+    await b.setSetting(SettingKeys.blurTarget, 'men');
+    await b.setSetting(SettingKeys.blurStrength, 2);
+    expect((b.state.settings.blurTarget, b.state.settings.blurStrength), ('men', 2));
   });
 
   test('ChannelBackend speaks the contract', () async {

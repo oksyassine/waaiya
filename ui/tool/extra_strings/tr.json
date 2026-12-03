@@ -204,6 +204,8 @@
   "protect_what_apps": "Şuraya uygulama ekle: {name}",
   "protect_what_strictness": "Bulanıklığı daha az sıkı yap",
   "protect_what_gender": "Waaiya'yı kimin kullandığını değiştir",
+  "protect_what_target": "Kimin bulanıklaştırılacağını değiştir",
+  "protect_what_strength": "Bulanıklığı hafiflet",
   "protect_what_delay": "Kapatmadan önceki beklemeyi şuna değiştir: {value}",
   "protect_what_pin_change": "PIN'i değiştir",
   "protect_what_pin_clear": "PIN'i kaldır",

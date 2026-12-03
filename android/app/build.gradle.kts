@@ -47,8 +47,8 @@ android {
         applicationId = if (moveBuild) OLD_ID else NEW_ID
         minSdk = 29          // AudioPlaybackCapture
         targetSdk = 36       // Google Play: new apps and updates target Android 16 from 2026-08-31
-        versionCode = 24
-        versionName = "0.2.20"
+        versionCode = 25
+        versionName = "0.2.21"
         // Tests of the in-app update only (AppUpdate.kt): -PimTestVersionCode=N builds a "newer" app. Never for releases.
         providers.gradleProperty("imTestVersionCode").orNull?.let { versionCode = it.toInt(); versionNameSuffix = "-t$it" }
         buildConfigField("String", "YTDLP_VERSION", "\"$ytDlpVersion\"")
@@ -163,7 +163,7 @@ val requiredModels = linkedMapOf(
     // -PimBlurPerson / -PimBlurGender / -PimBlurNsfw override; in a debug build a missing file just leaves that part out
     // (no gender model = every person covered; no nudity model = the nudity option reports "not available").
     "blur_person.onnx" to modelFile("imBlurPerson", modelVision.resolve("person_yolox_nano.onnx")),
-    "blur_gender.onnx" to modelFile("imBlurGender", modelVision.resolve("gender_v2.onnx")),
+    "blur_gender.onnx" to modelFile("imBlurGender", modelVision.resolve("gender_v3.onnx")),
     "blur_nsfw.onnx" to modelFile("imBlurNsfw", modelVision.resolve("nsfw_marqo_int8.onnx")),
     // Person segmenter (-PimBlurSeg): covers follow each person's outline; without it, whole rectangles.
     "blur_seg.onnx" to modelFile("imBlurSeg", modelVision.resolve("seg.onnx")),

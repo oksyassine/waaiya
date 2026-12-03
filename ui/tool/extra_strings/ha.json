@@ -204,6 +204,8 @@
   "protect_what_apps": "Ƙara manhaja zuwa: {name}",
   "protect_what_strictness": "Sassauta dusashewa",
   "protect_what_gender": "Canza wanda ke amfani da Waaiya",
+  "protect_what_target": "Canza wanda ake dusashewa",
+  "protect_what_strength": "Sassauta dusashewa",
   "protect_what_delay": "Canja jira kafin kashewa zuwa: {value}",
   "protect_what_pin_change": "Canza PIN",
   "protect_what_pin_clear": "Cire PIN",

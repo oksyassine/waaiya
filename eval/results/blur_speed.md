@@ -37,3 +37,43 @@ per crop, about 90% Conv.
 
   The int8 detector misses women; the int8 classifier loses the extreme confidence male_clear 0.999 needs.
   Quantization-aware training could fix the classifier, but the speed gain does not justify it now.
+
+- **Smaller detector input** (2026-11-30): the official `yolox_nano.onnx` resized to 352 and 320 (no fixed sizes
+  inside; re-exported with `export_vision.py yolox`, the 416 re-export is identical to the shipped model). Report
+  half, gender_v3, male_clear 0.999, this PC (4 threads):
+
+| detector input | women covered | men covered (`--men`) | small men | ms per photo |
+|---|---|---|---|---|
+| 416 (shipped) | 95.7% | 94.6% | 79.8% | 147 |
+| 352 | 95.2% | 93.6% | 73.4% | 132 |
+| 320 | 94.4% | 93.5% | 74.2% | 123 |
+
+  10-16% faster for a coverage loss below the 95.7% bar: not kept.
+- **NNAPI execution provider** (2026-11-30, ORT 1.20.0, the MT6769 phone, detector only, tiles taking turns,
+  2 threads): CPU 241 ms, NNAPI 920 ms, NNAPI fp16 921 ms. The chip has no accelerator NNAPI can use: about 4x
+  slower. Not kept.
+- **Threads** (same run): detector 387 / 240 / 230 / 245 / 236 ms with 1 / 2 / 3 / 4 / 6 threads; detector +
+  gender_v3 (reuse 3) 383 ms with 2 threads, 423 ms with 4. Two big cores: 2 threads (the app's setting) is best.
+
+## Kept: covered people keep their verdict for a few frames (2026-11-27)
+
+`im_vision_params.reuse_frames` (engine default 0; the Android app sets 3 in `vision_jni.c`): a person covered on
+the previous frame (woman or unsure) whose box overlaps by IoU >= 0.6 keeps that p(man) instead of running the
+classifier again, for up to 3 frames; then they are classified again. People left clear are classified on every
+frame, and a reused p(man) that would now mean "clear" (male_clear raised) is classified again: reuse can only
+keep someone covered a little longer, never uncover anyone. A man who turns clear can wait up to 3 frames longer.
+The evaluation tools keep 0 (unrelated photos must not share verdicts). `models/vision/test_reuse.py` checks it
+through the C library (200 photos: 853 covered people reused, then classified again; 66 clear people never reused).
+
+This PC, 1 thread, the same 30 frames, each run 4 times in a row (a screen that stays still for a moment;
+`bench_vision ... TILES_PER_FRAME REUSE_FRAMES 4`), mean ms per call over 3 interleaved rounds:
+
+| pipeline | reuse 0 | reuse 3 |
+|---|---|---|
+| detector only, tiles take turns | 50 | |
+| + gender_v2, tiles take turns (slow phones) | 72 | 58 (-19%) |
+| + gender_v2, 3 tiles every frame | 127 | 108 (-15%) |
+
+The classifier's share drops from ~23 to ~9 ms. Not measured on the phone; on the MT6769 (gender ~190 ms of
+~450 ms with tiles taking turns) the same share would be ~450 -> ~330 ms on a still screen, less while scrolling
+(boxes move and match less). The detector is now most of the frame.

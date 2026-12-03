@@ -840,6 +840,90 @@ class AppLocalizationsSw extends AppLocalizations {
       'Mtu huonyeshwa tu programu inapokuwa na uhakika kuwa ni mwanamume; wengine wote hufifishwa. Kali huonyesha takriban wanaume 7 kati ya 100, wastani takriban 14, legevu takriban 16. Baadhi ya wanawake bado hukoswa; kila hatua ya ukali mdogo hukosa takriban 1 zaidi kati ya 100.';
 
   @override
+  String get blurMenTitle => 'Fifisha picha za wanaume';
+
+  @override
+  String get blurMenBody =>
+      'Hufunika mwili mzima. Ikiwa programu haina uhakika kuwa mtu ni mwanamke, humfunika pia.';
+
+  @override
+  String get blurTargetTitle => 'Nani wa kufifishwa';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Nani wa kufifishwa: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Wanawake';
+
+  @override
+  String get blurTargetMen => 'Wanaume';
+
+  @override
+  String get blurTargetHelp =>
+      'Chaguo lako mwenyewe, bila kujali ulijibu nini kuhusu wewe mwanzoni.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Uhakika unaohitajika kabla mwanamke hajaonyeshwa';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Uhakika unaohitajika kabla mwanamke hajaonyeshwa: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Kali: watu ambao programu ina uhakika karibu kamili kuwa ni wanawake pekee';
+
+  @override
+  String get blurStrict1Men => 'Wastani: wanawake zaidi huachwa bila kufunikwa';
+
+  @override
+  String get blurStrict2Men => 'Legevu: wanawake wachache zaidi kuliko wastani';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Mtu huonyeshwa tu programu ikiwa na uhakika kuwa ni mwanamke; wengine wote hufifishwa. Hata hivyo baadhi ya wanaume hupitwa, wachache zaidi kwa kila hatua isiyo kali.';
+
+  @override
+  String get blurStrengthTitle => 'Nguvu ya kufifisha';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Nguvu ya kufifisha: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Kamili: hakuna kinachoonekana';
+
+  @override
+  String get blurStrength1 => 'Kali';
+
+  @override
+  String get blurStrength2 => 'Wastani';
+
+  @override
+  String get blurStrength3 => 'Nyepesi: maumbo huonekana kidogo';
+
+  @override
+  String get blurStrength0Short => 'kamili';
+
+  @override
+  String get blurStrength1Short => 'kali';
+
+  @override
+  String get blurStrength2Short => 'wastani';
+
+  @override
+  String get blurStrength3Short => 'nyepesi';
+
+  @override
+  String get blurStrengthHelp =>
+      'Kwa watu pekee: picha zisizo za heshima na sehemu unazofunika mwenyewe hubaki zimefichwa kabisa daima. Kwenye baadhi ya simu kifuniko hubaki kimefichwa kabisa chochote utakachochagua.';
+
+  @override
   String get stateOnNotMuted =>
       'Sauti asili bado haijanyamazishwa, kwa hiyo unasikia muziki pamoja na sauti iliyochujwa. Kamilisha usanidi wa mara moja kwenye ukurasa wa “Usanidi”.';
 
@@ -1892,6 +1976,12 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Kubadilisha anayetumia Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Kubadilisha nani anafifishwa';
+
+  @override
+  String get protectWhatStrength => 'Kufanya ufifishaji kuwa mwepesi';
 
   @override
   String protectWhatDelay(Object value) {

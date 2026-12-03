@@ -829,6 +829,89 @@ class AppLocalizationsEn extends AppLocalizations {
       'A person is shown only when the app is sure he is a man; everyone else is blurred. Strict shows about 7 men in 100, balanced about 14, relaxed about 16. Some women are still missed; each less strict step misses about 1 more in 100.';
 
   @override
+  String get blurMenTitle => 'Blur images of men';
+
+  @override
+  String get blurMenBody =>
+      'Covers the whole body. If the app is not sure that a person is a woman, it covers them too.';
+
+  @override
+  String get blurTargetTitle => 'Who to blur';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Who to blur: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Women';
+
+  @override
+  String get blurTargetMen => 'Men';
+
+  @override
+  String get blurTargetHelp =>
+      'Your own choice, whatever you answered about yourself at the start.';
+
+  @override
+  String get blurStrictTitleMen => 'How sure before a woman is shown';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'How sure before a woman is shown: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Strict: only people the app is almost certain are women';
+
+  @override
+  String get blurStrict1Men => 'Balanced: more women left uncovered';
+
+  @override
+  String get blurStrict2Men => 'Relaxed: a few more women than balanced';
+
+  @override
+  String get blurStrictHelpMen =>
+      'A person is shown only when the app is sure she is a woman; everyone else is blurred. Some men are still missed, a few more with each less strict step.';
+
+  @override
+  String get blurStrengthTitle => 'Blur strength';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Blur strength: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Full: nothing shows through';
+
+  @override
+  String get blurStrength1 => 'Strong';
+
+  @override
+  String get blurStrength2 => 'Medium';
+
+  @override
+  String get blurStrength3 => 'Light: shapes show a little';
+
+  @override
+  String get blurStrength0Short => 'full';
+
+  @override
+  String get blurStrength1Short => 'strong';
+
+  @override
+  String get blurStrength2Short => 'medium';
+
+  @override
+  String get blurStrength3Short => 'light';
+
+  @override
+  String get blurStrengthHelp =>
+      'For people only: immodest images and the areas you cover yourself always stay fully hidden. On some phones the cover stays fully hidden whatever you choose.';
+
+  @override
   String get stateOnNotMuted =>
       'The original sound is not silenced yet, so you hear the music together with the filtered sound. Finish the one-time setup on the Setup page.';
 
@@ -1871,6 +1954,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Change who uses Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Change who is blurred';
+
+  @override
+  String get protectWhatStrength => 'Make the blur lighter';
 
   @override
   String protectWhatDelay(Object value) {

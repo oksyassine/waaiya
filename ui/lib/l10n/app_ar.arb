@@ -983,6 +983,117 @@
   "@blurStrictHelp": {
     "description": "Android string blur_strict_help"
   },
+  "blurMenTitle": "تمويه صور الرجال",
+  "@blurMenTitle": {
+    "description": "Android string blur_men_title"
+  },
+  "blurMenBody": "يغطّي الجسم كله. وإن لم يتأكّد التطبيق أن الشخص امرأة، غطّاه أيضًا.",
+  "@blurMenBody": {
+    "description": "Android string blur_men_body"
+  },
+  "blurTargetTitle": "من يُموَّه",
+  "@blurTargetTitle": {
+    "description": "Android string blur_target_title"
+  },
+  "blurTargetValue": "من يُموَّه: {who}",
+  "@blurTargetValue": {
+    "description": "Android string blur_target_value",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "blurTargetWomen": "النساء",
+  "@blurTargetWomen": {
+    "description": "Android string blur_target_women"
+  },
+  "blurTargetMen": "الرجال",
+  "@blurTargetMen": {
+    "description": "Android string blur_target_men"
+  },
+  "blurTargetHelp": "اختيارك أنت، أيًّا كان جوابك عن نفسك في البداية.",
+  "@blurTargetHelp": {
+    "description": "Android string blur_target_help"
+  },
+  "blurStrictTitleMen": "مدى التأكد قبل إظهار امرأة",
+  "@blurStrictTitleMen": {
+    "description": "Android string blur_strict_title_men"
+  },
+  "blurStrictValueMen": "مدى التأكد قبل إظهار امرأة: {level}",
+  "@blurStrictValueMen": {
+    "description": "Android string blur_strict_value_men",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "blurStrict0Men": "صارم: فقط من يكاد التطبيق يجزم أنها امرأة",
+  "@blurStrict0Men": {
+    "description": "Android string blur_strict_0_men"
+  },
+  "blurStrict1Men": "متوازن: تظهر نساء أكثر دون تغطية",
+  "@blurStrict1Men": {
+    "description": "Android string blur_strict_1_men"
+  },
+  "blurStrict2Men": "متساهل: نساء أكثر بقليل من المتوازن",
+  "@blurStrict2Men": {
+    "description": "Android string blur_strict_2_men"
+  },
+  "blurStrictHelpMen": "لا يظهر الشخص إلا إذا تأكد التطبيق أنها امرأة، ويُموَّه كل من سواها. ومع ذلك يفوت بعض الرجال، ويزدادون قليلًا مع كل درجة أقل صرامة.",
+  "@blurStrictHelpMen": {
+    "description": "Android string blur_strict_help_men"
+  },
+  "blurStrengthTitle": "قوة التمويه",
+  "@blurStrengthTitle": {
+    "description": "Android string blur_strength_title"
+  },
+  "blurStrengthValue": "قوة التمويه: {level}",
+  "@blurStrengthValue": {
+    "description": "Android string blur_strength_value",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "blurStrength0": "كاملة: لا يظهر شيء",
+  "@blurStrength0": {
+    "description": "Android string blur_strength_0"
+  },
+  "blurStrength1": "قوية",
+  "@blurStrength1": {
+    "description": "Android string blur_strength_1"
+  },
+  "blurStrength2": "متوسطة",
+  "@blurStrength2": {
+    "description": "Android string blur_strength_2"
+  },
+  "blurStrength3": "خفيفة: تظهر الأشكال قليلًا",
+  "@blurStrength3": {
+    "description": "Android string blur_strength_3"
+  },
+  "blurStrength0Short": "كاملة",
+  "@blurStrength0Short": {
+    "description": "Android string blur_strength_0_short"
+  },
+  "blurStrength1Short": "قوية",
+  "@blurStrength1Short": {
+    "description": "Android string blur_strength_1_short"
+  },
+  "blurStrength2Short": "متوسطة",
+  "@blurStrength2Short": {
+    "description": "Android string blur_strength_2_short"
+  },
+  "blurStrength3Short": "خفيفة",
+  "@blurStrength3Short": {
+    "description": "Android string blur_strength_3_short"
+  },
+  "blurStrengthHelp": "للأشخاص فقط: الصور غير المحتشمة والمناطق التي تغطيها بنفسك تبقى مخفية تمامًا دائمًا. وفي بعض الهواتف يبقى الغطاء مخفيًا تمامًا مهما اخترت.",
+  "@blurStrengthHelp": {
+    "description": "Android string blur_strength_help"
+  },
   "stateOnNotMuted": "الصوت الأصلي لم يُكتم بعد، ولذلك تسمع الموسيقى مع الصوت المُصفّى. أكمل الإعداد لمرة واحدة في صفحة «الإعداد».",
   "@stateOnNotMuted": {
     "description": "Android string state_on_not_muted"
@@ -2209,6 +2320,14 @@
   },
   "protectWhatGender": "تغيير من يستعمل واعية",
   "@protectWhatGender": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "protectWhatTarget": "تغيير من يُموَّه",
+  "@protectWhatTarget": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "protectWhatStrength": "جعل التمويه أخف",
+  "@protectWhatStrength": {
     "description": "Flutter only. Not reviewed yet except in English."
   },
   "protectWhatDelay": "تغيير الانتظار قبل الإيقاف إلى: {value}",

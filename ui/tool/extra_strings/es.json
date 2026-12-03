@@ -204,6 +204,8 @@
   "protect_what_apps": "Añadir una aplicación a: {name}",
   "protect_what_strictness": "Hacer el desenfoque menos estricto",
   "protect_what_gender": "Cambiar quién usa Waaiya",
+  "protect_what_target": "Cambiar a quién se desenfoca",
+  "protect_what_strength": "Hacer el desenfoque más ligero",
   "protect_what_delay": "Cambiar la espera antes de apagar a: {value}",
   "protect_what_pin_change": "Cambiar el PIN",
   "protect_what_pin_clear": "Quitar el PIN",
