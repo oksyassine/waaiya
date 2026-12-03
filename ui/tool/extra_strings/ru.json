@@ -204,6 +204,8 @@
   "protect_what_apps": "Добавить приложение в: {name}",
   "protect_what_strictness": "Сделать размытие менее строгим",
   "protect_what_gender": "Изменить, кто пользуется Waaiya",
+  "protect_what_target": "Изменить, кого размывать",
+  "protect_what_strength": "Сделать размытие слабее",
   "protect_what_delay": "Изменить ожидание перед выключением на: {value}",
   "protect_what_pin_change": "Изменить PIN-код",
   "protect_what_pin_clear": "Удалить PIN-код",

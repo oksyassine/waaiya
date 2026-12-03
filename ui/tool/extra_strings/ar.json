@@ -204,6 +204,8 @@
   "protect_what_apps": "إضافة تطبيق إلى: {name}",
   "protect_what_strictness": "جعل التغطية أقل صرامة",
   "protect_what_gender": "تغيير من يستعمل واعية",
+  "protect_what_target": "تغيير من يُموَّه",
+  "protect_what_strength": "جعل التمويه أخف",
   "protect_what_delay": "تغيير الانتظار قبل الإيقاف إلى: {value}",
   "protect_what_pin_change": "تغيير الرقم السري",
   "protect_what_pin_clear": "حذف الرقم السري",

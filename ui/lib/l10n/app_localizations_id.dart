@@ -833,6 +833,92 @@ class AppLocalizationsId extends AppLocalizations {
       'Seseorang hanya ditampilkan jika aplikasi yakin dia laki-laki; semua yang lain diburamkan. Ketat menampilkan sekitar 7 dari 100 laki-laki, seimbang sekitar 14, longgar sekitar 16. Sebagian perempuan tetap terlewat; setiap tingkat yang kurang ketat melewatkan sekitar 1 lagi dari 100.';
 
   @override
+  String get blurMenTitle => 'Buramkan gambar laki-laki';
+
+  @override
+  String get blurMenBody =>
+      'Menutup seluruh tubuh. Jika aplikasi tidak yakin seseorang itu perempuan, orang itu juga ditutup.';
+
+  @override
+  String get blurTargetTitle => 'Siapa yang diburamkan';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Siapa yang diburamkan: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Perempuan';
+
+  @override
+  String get blurTargetMen => 'Laki-laki';
+
+  @override
+  String get blurTargetHelp =>
+      'Pilihan Anda sendiri, apa pun jawaban Anda tentang diri sendiri di awal.';
+
+  @override
+  String get blurStrictTitleMen =>
+      'Seberapa yakin sebelum perempuan ditampilkan';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Seberapa yakin sebelum perempuan ditampilkan: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Ketat: hanya orang yang hampir pasti perempuan menurut aplikasi';
+
+  @override
+  String get blurStrict1Men =>
+      'Seimbang: lebih banyak perempuan dibiarkan terbuka';
+
+  @override
+  String get blurStrict2Men =>
+      'Longgar: sedikit lebih banyak perempuan daripada seimbang';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Seseorang hanya ditampilkan jika aplikasi yakin dia perempuan; yang lain diburamkan. Beberapa laki-laki tetap terlewat, sedikit lebih banyak di setiap langkah yang kurang ketat.';
+
+  @override
+  String get blurStrengthTitle => 'Kekuatan buram';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Kekuatan buram: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Penuh: tidak ada yang terlihat';
+
+  @override
+  String get blurStrength1 => 'Kuat';
+
+  @override
+  String get blurStrength2 => 'Sedang';
+
+  @override
+  String get blurStrength3 => 'Ringan: bentuk sedikit terlihat';
+
+  @override
+  String get blurStrength0Short => 'penuh';
+
+  @override
+  String get blurStrength1Short => 'kuat';
+
+  @override
+  String get blurStrength2Short => 'sedang';
+
+  @override
+  String get blurStrength3Short => 'ringan';
+
+  @override
+  String get blurStrengthHelp =>
+      'Hanya untuk orang: gambar tidak sopan dan area yang Anda tutup sendiri selalu tertutup penuh. Di beberapa ponsel penutup tetap tertutup penuh apa pun pilihan Anda.';
+
+  @override
   String get stateOnNotMuted =>
       'Suara aslinya belum dibisukan, jadi Anda mendengar musik bersama suara yang difilter. Selesaikan penyiapan satu kali di halaman “Penyiapan”.';
 
@@ -1866,6 +1952,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Ubah siapa yang memakai Waaiya';
+
+  @override
+  String get protectWhatTarget => 'Ubah siapa yang diburamkan';
+
+  @override
+  String get protectWhatStrength => 'Membuat buram lebih ringan';
 
   @override
   String protectWhatDelay(Object value) {

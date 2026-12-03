@@ -204,6 +204,8 @@
   "protect_what_apps": "ایپ شامل کرنا: {name}",
   "protect_what_strictness": "دھندلاہٹ کو کم سخت کرنا",
   "protect_what_gender": "واعية کون استعمال کرتا ہے، بدلنا",
+  "protect_what_target": "یہ بدلنا کہ کسے دھندلا کیا جائے",
+  "protect_what_strength": "دھندلاہٹ ہلکی کرنا",
   "protect_what_delay": "بند کرنے سے پہلے انتظار بدل کر یہ کریں: {value}",
   "protect_what_pin_change": "PIN بدلنا",
   "protect_what_pin_clear": "PIN ہٹانا",

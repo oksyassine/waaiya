@@ -833,6 +833,89 @@ class AppLocalizationsUr extends AppLocalizations {
       'کسی شخص کو صرف تب دکھایا جاتا ہے جب ایپ کو یقین ہو کہ وہ مرد ہے؛ باقی سب کو دھندلا کر دیا جاتا ہے۔ سخت میں ہر 100 میں سے تقریباً 7 مرد دکھائے جاتے ہیں، متوازن میں تقریباً 14، نرم میں تقریباً 16۔ کچھ عورتیں پھر بھی چھوٹ جاتی ہیں؛ ہر کم سخت درجہ ہر 100 میں سے تقریباً 1 مزید چھوڑ دیتا ہے۔';
 
   @override
+  String get blurMenTitle => 'مردوں کی تصاویر دھندلا کریں';
+
+  @override
+  String get blurMenBody =>
+      'پورا جسم ڈھانپا جاتا ہے۔ اگر ایپ کو یقین نہ ہو کہ کوئی شخص عورت ہے، تو اسے بھی ڈھانپ دیا جاتا ہے۔';
+
+  @override
+  String get blurTargetTitle => 'کسے دھندلا کیا جائے';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'کسے دھندلا کیا جائے: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'خواتین';
+
+  @override
+  String get blurTargetMen => 'مرد';
+
+  @override
+  String get blurTargetHelp =>
+      'آپ کا اپنا انتخاب، شروع میں آپ نے اپنے بارے میں جو بھی جواب دیا ہو۔';
+
+  @override
+  String get blurStrictTitleMen => 'عورت کو دکھانے سے پہلے کتنا یقین';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'عورت کو دکھانے سے پہلے کتنا یقین: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'سخت: صرف وہ لوگ جن کے عورت ہونے کا ایپ کو تقریباً یقین ہو';
+
+  @override
+  String get blurStrict1Men => 'متوازن: زیادہ خواتین بغیر ڈھانپے رہتی ہیں';
+
+  @override
+  String get blurStrict2Men => 'نرم: متوازن سے کچھ زیادہ خواتین';
+
+  @override
+  String get blurStrictHelpMen =>
+      'کسی شخص کو تبھی دکھایا جاتا ہے جب ایپ کو یقین ہو کہ وہ عورت ہے؛ باقی سب دھندلا دیے جاتے ہیں۔ پھر بھی کچھ مرد رہ جاتے ہیں، ہر کم سخت درجے پر کچھ اور۔';
+
+  @override
+  String get blurStrengthTitle => 'دھندلاہٹ کی شدت';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'دھندلاہٹ کی شدت: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'مکمل: کچھ نظر نہیں آتا';
+
+  @override
+  String get blurStrength1 => 'تیز';
+
+  @override
+  String get blurStrength2 => 'درمیانی';
+
+  @override
+  String get blurStrength3 => 'ہلکی: شکلیں تھوڑی نظر آتی ہیں';
+
+  @override
+  String get blurStrength0Short => 'مکمل';
+
+  @override
+  String get blurStrength1Short => 'تیز';
+
+  @override
+  String get blurStrength2Short => 'درمیانی';
+
+  @override
+  String get blurStrength3Short => 'ہلکی';
+
+  @override
+  String get blurStrengthHelp =>
+      'صرف لوگوں کے لیے: نازیبا تصاویر اور وہ جگہیں جو آپ خود ڈھانپتے ہیں ہمیشہ پوری طرح چھپی رہتی ہیں۔ کچھ فونز پر آپ جو بھی چنیں، ڈھکن پوری طرح چھپا رہتا ہے۔';
+
+  @override
   String get stateOnNotMuted =>
       'اصل آواز ابھی خاموش نہیں ہوئی، اس لیے آپ کو فلٹر شدہ آواز کے ساتھ موسیقی بھی سنائی دے رہی ہے۔ “سیٹ اپ” صفحے پر ایک بار کا سیٹ اپ مکمل کریں۔';
 
@@ -1862,6 +1945,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'واعية کون استعمال کرتا ہے، بدلنا';
+
+  @override
+  String get protectWhatTarget => 'یہ بدلنا کہ کسے دھندلا کیا جائے';
+
+  @override
+  String get protectWhatStrength => 'دھندلاہٹ ہلکی کرنا';
 
   @override
   String protectWhatDelay(Object value) {

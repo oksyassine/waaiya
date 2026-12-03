@@ -39,7 +39,7 @@ void main() {
     Directory('${engine.path}/models/vision').createSync(recursive: true);
     final exe = File('${engine.path}/build/im-blur')..writeAsStringSync(fakeHelper);
     Process.runSync('chmod', ['+x', exe.path]);
-    for (final m in ['person_yolox_nano.onnx', 'gender_v2.onnx', 'nsfw_marqo_int8.onnx']) {
+    for (final m in ['person_yolox_nano.onnx', 'gender_v3.onnx', 'nsfw_marqo_int8.onnx']) {
       File('${engine.path}/models/vision/$m').writeAsStringSync('x');
     }
     log = '${dir.path}/helper';
@@ -104,12 +104,15 @@ void main() {
     expect(const BlurConfig(women: true, nudity: true, strictness: 0, failCover: true).policy, 3);
     expect(const BlurConfig(women: false, nudity: true, strictness: 0, failCover: true).policy, 2);
     expect(const BlurConfig(women: false, nudity: false, strictness: 0, failCover: true).on, isFalse);
+    expect(const BlurConfig(women: false, men: true, nudity: true, strictness: 0, failCover: true).policy, 6);
+    const men = WaaiyaSettings(gender: 'woman', blurWomen: true, blurTarget: 'men');
+    expect((BlurConfig.of(men).women, BlurConfig.of(men).men, BlurConfig.of(men).policy), (false, true, 4));
   });
 
   test('found with the helper; a missing model keeps the blur (the helper says models_missing), not hidden', () {
     expect(LinuxBlur.find(engineDir: engine)!.missingModels, isEmpty);
-    File('${engine.path}/models/vision/gender_v2.onnx').deleteSync();
-    expect(LinuxBlur.find(engineDir: engine)!.missingModels, ['gender_v2.onnx']);
+    File('${engine.path}/models/vision/gender_v3.onnx').deleteSync();
+    expect(LinuxBlur.find(engineDir: engine)!.missingModels, ['gender_v3.onnx']);
     expect(LinuxBlur.find(engineDir: Directory('${dir.path}/nowhere')), isNull);
     expect(BlurReport.parse('{"state":"on","error":"","uncovered":2}')!.uncovered, 2);
     expect(BlurReport.parse('{"state":"on","error":""}')!.uncovered, 0);

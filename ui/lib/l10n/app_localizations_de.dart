@@ -839,6 +839,89 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Person wird nur gezeigt, wenn die App sicher ist, dass es ein Mann ist; alle anderen werden unscharf gemacht. Streng zeigt etwa 7 von 100 Männern, Ausgewogen etwa 14, Locker etwa 16. Manche Frauen werden trotzdem übersehen; jede weniger strenge Stufe übersieht etwa 1 von 100 mehr.';
 
   @override
+  String get blurMenTitle => 'Bilder von Männern unscharf machen';
+
+  @override
+  String get blurMenBody =>
+      'Verdeckt den ganzen Körper. Wenn die App nicht sicher ist, dass eine Person eine Frau ist, verdeckt sie diese Person auch.';
+
+  @override
+  String get blurTargetTitle => 'Wen unscharf machen';
+
+  @override
+  String blurTargetValue(String who) {
+    return 'Wen unscharf machen: $who';
+  }
+
+  @override
+  String get blurTargetWomen => 'Frauen';
+
+  @override
+  String get blurTargetMen => 'Männer';
+
+  @override
+  String get blurTargetHelp =>
+      'Deine eigene Wahl, ganz gleich, was du am Anfang über dich angegeben hast.';
+
+  @override
+  String get blurStrictTitleMen => 'Wie sicher, bevor eine Frau gezeigt wird';
+
+  @override
+  String blurStrictValueMen(String level) {
+    return 'Wie sicher, bevor eine Frau gezeigt wird: $level';
+  }
+
+  @override
+  String get blurStrict0Men =>
+      'Streng: nur Menschen, bei denen die App fast sicher ist, dass es Frauen sind';
+
+  @override
+  String get blurStrict1Men => 'Ausgewogen: mehr Frauen bleiben unverdeckt';
+
+  @override
+  String get blurStrict2Men => 'Locker: ein paar Frauen mehr als ausgewogen';
+
+  @override
+  String get blurStrictHelpMen =>
+      'Eine Person wird nur gezeigt, wenn die App sicher ist, dass sie eine Frau ist; alle anderen werden unscharf. Einige Männer werden trotzdem übersehen, mit jeder lockereren Stufe ein paar mehr.';
+
+  @override
+  String get blurStrengthTitle => 'Stärke der Unschärfe';
+
+  @override
+  String blurStrengthValue(String level) {
+    return 'Stärke der Unschärfe: $level';
+  }
+
+  @override
+  String get blurStrength0 => 'Voll: nichts scheint durch';
+
+  @override
+  String get blurStrength1 => 'Stark';
+
+  @override
+  String get blurStrength2 => 'Mittel';
+
+  @override
+  String get blurStrength3 => 'Leicht: Umrisse sind etwas zu sehen';
+
+  @override
+  String get blurStrength0Short => 'voll';
+
+  @override
+  String get blurStrength1Short => 'stark';
+
+  @override
+  String get blurStrength2Short => 'mittel';
+
+  @override
+  String get blurStrength3Short => 'leicht';
+
+  @override
+  String get blurStrengthHelp =>
+      'Nur für Personen: unanständige Bilder und Bereiche, die du selbst abdeckst, bleiben immer ganz verdeckt. Auf manchen Handys bleibt die Abdeckung ganz verdeckt, egal was du wählst.';
+
+  @override
   String get stateOnNotMuted =>
       'Der Originalton ist noch nicht stummgeschaltet, deshalb hören Sie die Musik zusammen mit dem gefilterten Ton. Schließen Sie die einmalige Einrichtung auf der Seite „Einrichtung“ ab.';
 
@@ -1879,6 +1962,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get protectWhatGender => 'Ändern, wer Waaiya nutzt';
+
+  @override
+  String get protectWhatTarget => 'Ändern, wer unscharf gemacht wird';
+
+  @override
+  String get protectWhatStrength => 'Die Unschärfe abschwächen';
 
   @override
   String protectWhatDelay(Object value) {

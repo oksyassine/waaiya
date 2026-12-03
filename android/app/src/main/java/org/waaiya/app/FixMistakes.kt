@@ -218,8 +218,8 @@ object FixMistakes : Feature {
             (if (settings.muteWomenSinging) ", women's singing muted" else "") +
             (if (pkg != null && pkg in settings.filterOffApps) ", this app is left unfiltered" else "")
         val blur = (ScreenBlur.state?.name ?: "off") +
-            (if (settings.blurWomen) ", women" else "") + (if (settings.blurNudity) ", nudity" else "") +
-            ", strictness ${settings.blurStrictness}" +
+            (if (settings.blurWomen) ", ${settings.blurTarget}" else "") + (if (settings.blurNudity) ", nudity" else "") +
+            ", strictness ${settings.blurStrictness}, strength ${settings.blurStrength}" +
             (if (pkg != null && pkg in settings.blurOffApps) ", this app is left uncovered" else "") +
             (if (handCoverCount > 0) ", $handCoverCount hand cover(s)" else "")
         val models = listOfNotNull(

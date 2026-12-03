@@ -204,6 +204,8 @@
   "protect_what_apps": "Ilova qoʻshish: {name}",
   "protect_what_strictness": "Xiralashtirishni kamroq qatʼiy qilish",
   "protect_what_gender": "Waaiyadan kim foydalanishini oʻzgartirish",
+  "protect_what_target": "Kim xiralashtirilishini oʻzgartirish",
+  "protect_what_strength": "Xiralikni yengillashtirish",
   "protect_what_delay": "Oʻchirishdan oldingi kutishni oʻzgartirish: {value}",
   "protect_what_pin_change": "PIN-kodni oʻzgartirish",
   "protect_what_pin_clear": "PIN-kodni olib tashlash",
