@@ -498,4 +498,6 @@
     <string name="captions_failed">Altyazı bu telefonda başlatılamadı.</string>
     <string name="captions_slow">Bu telefon canlı altyazı için yavaş, metin gecikebilir.</string>
     <string name="captions_note">Telefon tarafından yazılır: bazı kelimeler yanlış olabilir.</string>
+    <string name="player_captions">Arapça altyazı</string>
+    <string name="player_captions_preparing">Altyazı hazırlanıyor…</string>
 </resources>

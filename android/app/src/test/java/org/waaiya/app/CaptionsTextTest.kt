@@ -14,6 +14,16 @@ class CaptionsTextTest {
         assertEquals(listOf("سطر 3", "سطر 4", "سطر 5"), shown)
     }
 
+    @Test fun overVideoShowsTheLastLines() {
+        val lines = listOf("أ", "ب", "ج")
+        assertEquals(listOf("ب", "ج"), CaptionsText.overlay(lines, ""))
+        // a line being heard takes one of the two places
+        assertEquals(listOf("ج"), CaptionsText.overlay(lines, "د"))
+        assertEquals(emptyList<String>(), CaptionsText.overlay(emptyList(), "د"))
+        assertEquals(emptyList<String>(), CaptionsText.overlay(lines, "د", max = 1))
+        assertEquals(listOf("ج"), CaptionsText.overlay(lines, "  ", max = 1))
+    }
+
     @Test fun sizesStayInRange() {
         var sp = CaptionsText.DEFAULT_SP
         repeat(20) { sp = CaptionsText.bigger(sp) }

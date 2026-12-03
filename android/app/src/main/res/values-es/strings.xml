@@ -497,4 +497,6 @@
     <string name="captions_failed">Los subtítulos no pudieron empezar en este teléfono.</string>
     <string name="captions_slow">Este teléfono es lento para los subtítulos en directo, así que el texto puede llegar tarde.</string>
     <string name="captions_note">Lo escribe el teléfono: algunas palabras pueden estar mal.</string>
+    <string name="player_captions">Subtítulos en árabe</string>
+    <string name="player_captions_preparing">Preparando los subtítulos…</string>
 </resources>

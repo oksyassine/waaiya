@@ -498,4 +498,6 @@
     <string name="captions_failed">زیرنویس روی این گوشی شروع نشد.</string>
     <string name="captions_slow">این گوشی برای زیرنویس زنده کند است، پس متن ممکن است دیر برسد.</string>
     <string name="captions_note">نوشتهٔ گوشی: بعضی کلمه‌ها ممکن است اشتباه باشند.</string>
+    <string name="player_captions">زیرنویس عربی</string>
+    <string name="player_captions_preparing">در حال آماده‌سازی زیرنویس…</string>
 </resources>

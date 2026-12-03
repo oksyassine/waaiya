@@ -497,4 +497,6 @@
     <string name="captions_failed">تعذّر بدء الكتابة المباشرة على هذا الهاتف.</string>
     <string name="captions_slow">هذا الهاتف بطيء على الكتابة المباشرة، فقد يتأخر النص.</string>
     <string name="captions_note">يكتبه الهاتف آليًا، وقد يخطئ في بعض الكلمات.</string>
+    <string name="player_captions">الكتابة بالعربية</string>
+    <string name="player_captions_preparing">جارٍ تجهيز الكتابة…</string>
 </resources>

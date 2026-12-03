@@ -497,4 +497,6 @@
     <string name="captions_failed">Manukuu hayakuweza kuanza kwenye simu hii.</string>
     <string name="captions_slow">Simu hii ni ya polepole kwa manukuu ya moja kwa moja, kwa hiyo maandishi yanaweza kuchelewa.</string>
     <string name="captions_note">Imeandikwa na simu: baadhi ya maneno yanaweza kuwa na makosa.</string>
+    <string name="player_captions">Manukuu ya Kiarabu</string>
+    <string name="player_captions_preparing">Inaandaa manukuu…</string>
 </resources>

@@ -498,4 +498,6 @@
     <string name="captions_failed">এই ফোনে ক্যাপশন চালু করা যায়নি।</string>
     <string name="captions_slow">সরাসরি ক্যাপশনের জন্য এই ফোন ধীর, তাই লেখা দেরিতে আসতে পারে।</string>
     <string name="captions_note">ফোন লিখেছে: কিছু শব্দ ভুল হতে পারে।</string>
+    <string name="player_captions">আরবি ক্যাপশন</string>
+    <string name="player_captions_preparing">ক্যাপশন তৈরি হচ্ছে…</string>
 </resources>

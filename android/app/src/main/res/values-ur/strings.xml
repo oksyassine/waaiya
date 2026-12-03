@@ -498,4 +498,6 @@
     <string name="captions_failed">اس فون پر کیپشن شروع نہیں ہو سکے۔</string>
     <string name="captions_slow">یہ فون براہِ راست کیپشن کے لیے سست ہے، اس لیے متن دیر سے آ سکتا ہے۔</string>
     <string name="captions_note">فون نے لکھا ہے: کچھ الفاظ غلط ہو سکتے ہیں۔</string>
+    <string name="player_captions">عربی کیپشن</string>
+    <string name="player_captions_preparing">کیپشن تیار ہو رہے ہیں…</string>
 </resources>

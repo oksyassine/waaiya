@@ -179,10 +179,14 @@ val detectorModel = modelFile("imDetector", rootProject.file("../models/detector
 // (models-v1 release, scripts/fetch_deps.sh models; made by models/music/export_tagger.py). Without it the check
 // says this version cannot check for music.
 val musicTagger = modelFile("imMusicTagger", rootProject.file("../models/music/tagger_mn04.onnx"))
-// Live captions (docs/CAPTIONS.md): the Arabic speech model, -PimCaptionsModel=/path or
-// models/asr/fastconformer_ar_int8.onnx (made by models/asr/export_fastconformer.py). Without it the captions card
-// says this version has no Arabic speech model.
-val captionsModel = modelFile("imCaptionsModel", rootProject.file("../models/asr/fastconformer_ar_int8.onnx"))
+// Live captions (docs/CAPTIONS.md): the Arabic speech model, -PimCaptionsModel=/path, else
+// models/asr/omnilingual_300m_ctc_int8.onnx (made by models/asr/convert_omnilingual.py, ~365 MB), else
+// models/asr/fastconformer_ar_int8.onnx (models/asr/export_fastconformer.py). Without one the captions card says this
+// version has no Arabic speech model, and the player has no captions switch.
+val captionsModel = modelFile("imCaptionsModel",
+    listOf("omnilingual_300m_ctc_int8.onnx", "fastconformer_ar_int8.onnx")
+        .map { rootProject.file("../models/asr/$it") }.firstOrNull { it.isFile }
+        ?: rootProject.file("../models/asr/omnilingual_300m_ctc_int8.onnx"))
 // Sync, not Copy: build/modelAssets ends up holding exactly the files found now, so a model whose source is gone
 // cannot ship from a stale copy left there by an older build.
 val copyModel by tasks.registering(Sync::class) {

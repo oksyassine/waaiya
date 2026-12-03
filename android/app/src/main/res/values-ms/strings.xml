@@ -498,4 +498,6 @@
     <string name="captions_failed">Sari kata tidak dapat dimulakan pada telefon ini.</string>
     <string name="captions_slow">Telefon ini perlahan untuk sari kata langsung, jadi teks mungkin lewat.</string>
     <string name="captions_note">Ditulis oleh telefon: sesetengah perkataan mungkin salah.</string>
+    <string name="player_captions">Sari kata Arab</string>
+    <string name="player_captions_preparing">Menyediakan sari kata…</string>
 </resources>

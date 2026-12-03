@@ -55,7 +55,7 @@ typedef struct {
     float gate_above_floor_db;/* ... and this much louder than the background level */
 } im_captions_config;
 
-/* The defaults: 48 kHz in, partial every 0.8 s, 0.7 s pause, 12 s line, 0.3 s speech, -50 dBFS, 9 dB. */
+/* The defaults: 48 kHz in, partial every 1.5 s, 0.7 s pause, 12 s line, 0.3 s speech, -50 dBFS, 9 dB. */
 void im_captions_default_config(im_captions_config *c);
 
 typedef struct im_captions im_captions;

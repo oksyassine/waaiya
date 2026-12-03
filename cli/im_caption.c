@@ -1,10 +1,11 @@
 /* im-caption: live captions of a WAV file, exactly as the phone makes them from the microphone (docs/CAPTIONS.md).
- * Usage: im-caption -a asr.onnx [-m voice.onnx] [--partials] [--threads N] in.wav
+ * Usage: im-caption -a asr.onnx [-m voice.onnx] [--partials] [--threads N] [--partial-every S] [--max-line S] in.wav
  *
  * -m: first keep only the voice with the engine (as the app does; needs a 48 kHz file). Without it the file goes to
  * the captions as it is (16 kHz or a multiple). Each final line is printed as "[m:ss] text" at the time it would
  * have appeared on the screen; --partials also prints the growing line, prefixed "  ...". The last line on stderr
- * gives the time spent per second of audio (below 1.0: faster than live). */
+ * gives the time spent per second of audio (below 1.0: faster than live). --partial-every and --max-line change the
+ * captions' timing (im_captions_config) to try other settings on a slow model. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,16 +22,19 @@ static void stamp(double s) { printf("[%d:%02d] ", (int)s / 60, (int)s % 60); }
 int main(int argc, char **argv) {
     const char *asr = NULL, *voice = NULL, *in = NULL;
     int partials = 0, threads = 2;
+    double partial_every = 0, max_line = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-a") && i + 1 < argc) asr = argv[++i];
         else if (!strcmp(argv[i], "-m") && i + 1 < argc) voice = argv[++i];
         else if (!strcmp(argv[i], "--threads") && i + 1 < argc) threads = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--partials")) partials = 1;
+        else if (!strcmp(argv[i], "--partial-every") && i + 1 < argc) partial_every = atof(argv[++i]);
+        else if (!strcmp(argv[i], "--max-line") && i + 1 < argc) max_line = atof(argv[++i]);
         else if (argv[i][0] != '-' && !in) in = argv[i];
         else { fprintf(stderr, "unknown argument: %s\n", argv[i]); return 2; }
     }
     if (!asr || !in) {
-        fprintf(stderr, "usage: im-caption -a asr.onnx [-m voice.onnx] [--partials] [--threads N] in.wav\n");
+        fprintf(stderr, "usage: im-caption -a asr.onnx [-m voice.onnx] [--partials] [--threads N] [--partial-every S] [--max-line S] in.wav\n");
         return 2;
     }
     char err[512] = {0};
@@ -53,6 +57,8 @@ int main(int argc, char **argv) {
     im_captions_config cc;
     im_captions_default_config(&cc);
     cc.in_rate = w.rate;
+    if (partial_every > 0) cc.partial_every_s = partial_every;
+    if (max_line > 0) cc.max_line_s = max_line;
     im_captions *k = im_captions_create_asr(&cc, asr, threads, err, sizeof err);
     if (!k) {
         fprintf(stderr, "%s%s\n", err[0] ? err : "captions: cannot start",

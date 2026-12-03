@@ -498,4 +498,6 @@
     <string name="captions_failed">Не удалось запустить субтитры на этом телефоне.</string>
     <string name="captions_slow">Этот телефон медленный для субтитров в реальном времени, текст может запаздывать.</string>
     <string name="captions_note">Пишет телефон: некоторые слова могут быть неверными.</string>
+    <string name="player_captions">Арабские субтитры</string>
+    <string name="player_captions_preparing">Готовлю субтитры…</string>
 </resources>
