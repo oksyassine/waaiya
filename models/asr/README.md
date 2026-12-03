@@ -18,11 +18,13 @@ A model that lacks the contract is refused when it loads, so a wrong file gives 
 
 ## Making the default model
 
-Not run yet: this machine cannot reach Hugging Face. On one that can:
+First made 2026-12-03 (int8 176 MB; checks: front end vs NeMo 8.5e-05, ONNX vs PyTorch 4.4e-04, int8 vs float worst CER
+0.011 on three FLEURS ar_eg dev clips; `im-caption` about 0.1 s per second of audio on a desktop CPU). To make it again,
+on a machine that reaches Hugging Face (`HF_HUB_DISABLE_XET=1` when only the plain CDN host is allowed):
 
 ```
 pip install "nemo_toolkit[asr]" onnx onnxruntime soundfile
-python models/asr/export_fastconformer.py --out models/asr/fastconformer_ar --check khutba1.wav khutba2.wav
+HF_HUB_DISABLE_XET=1 python models/asr/export_fastconformer.py --out models/asr/fastconformer_ar --check khutba1.wav khutba2.wav
 make build/im-caption && build/im-caption -a models/asr/fastconformer_ar_int8.onnx --partials khutba1.wav
 ```
 

@@ -80,13 +80,16 @@ class Frontend(torch.nn.Module):
         mel = torch.matmul(self.fb, re * re + im * im)                    # [1, mels, T]
         if self.log:
             mel = torch.log(mel + self.guard)
-        # per_feature, as nemo.collections.asr.parts.preprocessing.features.normalize_batch (batch of one, no padding)
-        # the frame count as a tensor, so the export keeps it dynamic
-        length = torch._shape_as_tensor(mel)[2:3].to(torch.int64)
+        # NeMo's valid length is N // hop (FilterbankFeatures.get_seq_len: (N + n_fft - n_fft) // hop, no +1), one
+        # frame fewer than the centred STFT gives: the statistics cover those frames only and the last frame is
+        # masked to zero, as FilterbankFeatures does. The frame count is a tensor, so the export keeps it dynamic.
+        length = torch._shape_as_tensor(mel)[2:3].to(torch.int64) - 1
+        valid = mel[:, :, :-1]
         t = length.to(mel.dtype)
-        mean = mel.sum(2, keepdim=True) / t
-        std = torch.sqrt(((mel - mean) ** 2).sum(2, keepdim=True) / (t - 1)) + 1e-5
-        mel = (mel - mean) / std
+        # per_feature, as nemo.collections.asr.parts.preprocessing.features.normalize_batch (batch of one, no padding)
+        mean = valid.sum(2, keepdim=True) / t
+        std = torch.sqrt(((valid - mean) ** 2).sum(2, keepdim=True) / (t - 1)) + 1e-5
+        mel = torch.cat([(valid - mean) / std, torch.zeros_like(mel[:, :, -1:])], 2)
         return mel, length
 
 
