@@ -2149,4 +2149,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android закрыл Waaiya во время фильтрации, поэтому звук больше не фильтровался.';
+
+  @override
+  String get computerTv =>
+      'На телевизоре: включите отладку по USB в разделе «Для разработчиков» на телевизоре. На компьютере в той же сети Wi-Fi, с установленным adb, выполните «adb connect» и IP-адрес телевизора (Настройки → Сеть), подтвердите запрос на телевизоре, затем выполните:';
 }

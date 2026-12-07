@@ -254,5 +254,6 @@
   "start_no_setup_body_no_links": "Persediaan sekali sahaja belum dibuat. Tanpanya Waaiya tidak dapat menyenyapkan bunyi asal: anda akan mendengar muzik dan bunyi yang ditapis serentak.",
   "protect_delay_long_ask": "Pilih masa menunggu {value}? Mulai sekarang, mematikan penapis atau sebarang perlindungan menunggu {value}, begitu juga memendekkan masa menunggu ini.",
   "blur_strict1": "Seimbang: kira-kira dua kali ganda lelaki ditunjukkan",
-  "keep_running_killed": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis."
+  "keep_running_killed": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.",
+  "computer_tv": "Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:"
 }

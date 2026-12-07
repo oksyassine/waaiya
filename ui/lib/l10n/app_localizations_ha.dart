@@ -2148,4 +2148,8 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba.';
+
+  @override
+  String get computerTv =>
+      'A kan TV: kunna gyaran kuskuren USB a cikin Zaɓuɓɓukan masu haɓakawa na TV. A kan kwamfuta da ke kan Wi-Fi ɗaya, wadda ke da adb, gudanar da “adb connect” sannan adireshin IP na TV (Saituna → Hanyar sadarwa), karɓi tambayar a kan TV, sannan gudanar da:';
 }

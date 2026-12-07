@@ -262,3 +262,21 @@ on vibrate and in Do Not Disturb; Bluetooth earbuds with absolute volume may go 
 may pause when they see media muted. An accessibility service would give a clean channel of its own
 (FLAG_ENABLE_ACCESSIBILITY_VOLUME) but is kept out of the main APK (Play Protect's fraud protection blocks such
 sideloaded apps in several countries).
+
+## Android TV / Google TV (the same APK)
+
+The app declares a TV launcher entry (`LEANBACK_LAUNCHER` on the `.MainActivity` alias, banner
+`res/drawable-xhdpi/tv_banner.png`, made by `docs/brand/make_tv_banner.py`), and touchscreen, leanback and microphone
+as not required (RECORD_AUDIO would otherwise imply a microphone, which most TVs lack): Google Play then offers it on
+TVs once the Android TV form factor is added in Play Console. The snapshot capability `tv` (UiModeManager:
+television) makes the UI remote-friendly: the focus starts on the first answer and on the power button, focus is
+always drawn (FocusHighlightStrategy.alwaysTraditional: a thick ring on buttons), and the setup card puts the
+computer route first and open, with "adb connect <the TV's IP>" instead of the cable page. The on-device steps
+(Route 1) stay folded under "Other ways": they end with a code typed into a notification, which TVs do not offer.
+
+Checked on the Android TV 16 emulator (`im_tv36`, port 5582, debug `-PimX86` build): the banner in the Apps row,
+opened and driven with the remote's keys only (answer, start, Android's recording question), the original sound of
+another app silenced ("muter: original of session … silenced") and the filter keeping up (hop 1.5 ms, no underruns).
+Not known yet: speed on real TV chips (often Cortex-A55; the emulator runs x86 code natively); sound sent to a
+soundbar as passthrough (HDMI ARC, optical) bypasses the capture; apps that refuse capture (some streaming apps)
+cannot be filtered. Samsung (Tizen) and LG (webOS) TVs cannot run it: a Google TV stick in the HDMI port can.

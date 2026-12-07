@@ -2142,4 +2142,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.';
+
+  @override
+  String get computerTv =>
+      'Bir televizyonda: televizyonun Geliştirici seçeneklerinde USB hata ayıklamayı açın. Aynı Wi-Fi ağındaki, adb yüklü bir bilgisayarda “adb connect” ve ardından televizyonun IP adresini çalıştırın (Ayarlar → Ağ), televizyondaki soruyu onaylayın, sonra şunu çalıştırın:';
 }

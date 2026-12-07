@@ -596,5 +596,6 @@
   "stateTooSlowNoLinks": "Telefon ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.",
   "startNoSetupBodyNoLinks": "Persediaan sekali sahaja belum dibuat. Tanpanya Waaiya tidak dapat menyenyapkan bunyi asal: anda akan mendengar muzik dan bunyi yang ditapis serentak.",
   "protectDelayLongAsk": "Pilih masa menunggu {value}? Mulai sekarang, mematikan penapis atau sebarang perlindungan menunggu {value}, begitu juga memendekkan masa menunggu ini.",
-  "keepRunningKilled": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis."
+  "keepRunningKilled": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.",
+  "computerTv": "Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:"
 }

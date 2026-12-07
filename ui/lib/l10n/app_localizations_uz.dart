@@ -2153,4 +2153,8 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi.';
+
+  @override
+  String get computerTv =>
+      'Televizorda: televizorning Dasturchilar uchun sozlamalarida USB orqali nosozliklarni tuzatishni yoqing. Xuddi shu Wi-Fi tarmog‘idagi, adb o‘rnatilgan kompyuterda “adb connect” va televizorning IP manzilini ishga tushiring (Sozlamalar → Tarmoq), televizordagi so‘rovni qabul qiling, so‘ng buni ishga tushiring:';
 }

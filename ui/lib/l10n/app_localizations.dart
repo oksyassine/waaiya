@@ -3711,6 +3711,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.'**
   String get keepRunningKilled;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:'**
+  String get computerTv;
 }
 
 class _AppLocalizationsDelegate

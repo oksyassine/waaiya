@@ -254,5 +254,6 @@
   "start_no_setup_body_no_links": "Ba a yi saitin sau ɗaya ba tukuna. Ba tare da shi ba Waaiya ba zai iya yi wa ainihin sauti shiru ba: za ku ji kiɗan da sautin da aka tace tare.",
   "protect_delay_long_ask": "Za ka zaɓi jira na {value}? Daga yanzu, kashe tacewa ko kowace kariya zai jira {value}, haka ma rage wannan jiran.",
   "blur_strict1": "Tsaka-tsaki: ana nuna kusan ninki biyu na maza",
-  "keep_running_killed": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba."
+  "keep_running_killed": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba.",
+  "computer_tv": "A kan TV: kunna gyaran kuskuren USB a cikin Zaɓuɓɓukan masu haɓakawa na TV. A kan kwamfuta da ke kan Wi-Fi ɗaya, wadda ke da adb, gudanar da “adb connect” sannan adireshin IP na TV (Saituna → Hanyar sadarwa), karɓi tambayar a kan TV, sannan gudanar da:"
 }

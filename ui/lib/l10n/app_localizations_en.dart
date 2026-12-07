@@ -2138,4 +2138,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android closed Waaiya while it was filtering, so the sound was no longer filtered.';
+
+  @override
+  String get computerTv =>
+      'On a TV: turn on USB debugging in the TV\'s Developer options. On a computer on the same Wi-Fi, with adb installed, run “adb connect” followed by the TV\'s IP address (Settings → Network), accept the question on the TV, then run:';
 }

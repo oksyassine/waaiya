@@ -82,4 +82,23 @@ void main() {
     final theme = Theme.of(tester.element(find.byKey(const Key('power'))));
     expect(theme.filledButtonTheme.style!.side!.resolve({WidgetState.focused}), isNull, reason: 'no ring after a touch');
   });
+
+  testWidgets('on a TV the focus starts on the first answer, then on the power button: OK alone works', (tester) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    addTearDown(() => FocusManager.instance.highlightStrategy = FocusHighlightStrategy.automatic);
+    final tv = Capabilities.fromMap({...Capabilities.android.toMap(), 'tv': true});
+    final backend = MemoryBackend(initial: AppState(language: 'en', capabilities: tv));
+    await tester.pumpWidget(WaaiyaApp(backend: backend));
+    await tester.pumpAndSettle();
+    expect(FocusManager.instance.highlightMode, FocusHighlightMode.traditional);
+    expect(focusedKey(), 'choose_man');
+    await press(tester, LogicalKeyboardKey.select);
+    expect(backend.state.settings.gender, 'man');
+    expect(focusedKey(), 'power');
+    expect(find.byKey(const Key('power_focus_ring')), findsOneWidget);
+    await press(tester, LogicalKeyboardKey.select);
+    expect(backend.state.filter.running, isTrue);
+  });
 }

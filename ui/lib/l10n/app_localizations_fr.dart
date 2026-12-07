@@ -2159,4 +2159,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android a fermé Waaiya pendant le filtrage : le son n\'était donc plus filtré.';
+
+  @override
+  String get computerTv =>
+      'Sur une TV : activez le débogage USB dans les Options pour les développeurs de la TV. Sur un ordinateur connecté au même Wi-Fi, avec adb installé, lancez « adb connect » suivi de l\'adresse IP de la TV (Paramètres → Réseau), acceptez la question sur la TV, puis lancez :';
 }

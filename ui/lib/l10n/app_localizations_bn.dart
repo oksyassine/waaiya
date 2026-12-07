@@ -2139,4 +2139,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'ফিল্টারিং চলার সময় Android Waaiya বন্ধ করে দিয়েছে, তাই শব্দ আর ফিল্টার হচ্ছিল না।';
+
+  @override
+  String get computerTv =>
+      'টিভিতে: টিভির ডেভেলপার অপশনে USB ডিবাগিং চালু করুন। একই Wi-Fi-তে থাকা, adb ইনস্টল করা একটি কম্পিউটারে “adb connect” এবং তারপর টিভির IP ঠিকানা চালান (সেটিংস → নেটওয়ার্ক), টিভিতে প্রশ্নটি মেনে নিন, তারপর চালান:';
 }

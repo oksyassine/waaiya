@@ -2139,4 +2139,8 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android نے فلٹرنگ کے دوران واعية کو بند کر دیا، اس لیے آواز فلٹر ہونا بند ہو گئی۔';
+
+  @override
+  String get computerTv =>
+      'ٹی وی پر: ٹی وی کے ڈویلپر آپشنز میں USB ڈیبگنگ آن کریں۔ اسی Wi-Fi پر موجود کمپیوٹر پر، جس میں adb انسٹال ہو، «adb connect» کے بعد ٹی وی کا IP پتہ چلائیں (ترتیبات ← نیٹ ورک)، ٹی وی پر سوال قبول کریں، پھر یہ چلائیں:';
 }

@@ -596,5 +596,6 @@
   "stateTooSlowNoLinks": "Deze telefoon is te traag om live geluid te filteren, dus het geluid valt weg.",
   "startNoSetupBodyNoLinks": "De eenmalige installatie is nog niet gedaan. Zonder die installatie kan Waaiya het originele geluid niet dempen: je hoort de muziek en het gefilterde geluid tegelijk.",
   "protectDelayLongAsk": "Een wachttijd van {value} kiezen? Vanaf nu wacht het uitzetten van het filter of een bescherming {value}, en ook het korter maken van deze wachttijd.",
-  "keepRunningKilled": "Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd."
+  "keepRunningKilled": "Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd.",
+  "computerTv": "Op een tv: zet USB-foutopsporing aan in de Ontwikkelaarsopties van de tv. Voer op een computer in hetzelfde wifi-netwerk, met adb geïnstalleerd, „adb connect” uit gevolgd door het IP-adres van de tv (Instellingen → Netwerk), accepteer de vraag op de tv en voer daarna uit:"
 }

@@ -39,7 +39,11 @@ class OnboardingScreen extends StatelessWidget {
             Text(l.onboardQuestion, style: text.titleMedium),
             const SizedBox(height: 12),
             TestId('choose_man',
-                child: FilledButton(key: const Key('choose_man'), onPressed: () => choose('man'), child: Text(l.genderMan))),
+                child: FilledButton(
+                    key: const Key('choose_man'),
+                    autofocus: state.capabilities.tv, // a TV remote: the focus starts on the first answer
+                    onPressed: () => choose('man'),
+                    child: Text(l.genderMan))),
             const SizedBox(height: 12),
             FilledButton(key: const Key('choose_woman'), onPressed: () => choose('woman'), child: Text(l.genderWoman)),
             const SizedBox(height: 16),

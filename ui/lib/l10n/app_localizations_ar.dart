@@ -2121,4 +2121,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.';
+
+  @override
+  String get computerTv =>
+      'على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:';
 }

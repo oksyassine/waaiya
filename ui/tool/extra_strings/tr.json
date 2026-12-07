@@ -254,5 +254,6 @@
   "start_no_setup_body_no_links": "Tek seferlik kurulum henüz yapılmadı. Kurulum olmadan Waaiya orijinal sesi susturamaz: müziği ve filtrelenmiş sesi birlikte duyarsınız.",
   "protect_delay_long_ask": "{value} bekleme seçilsin mi? Bundan sonra filtreyi veya herhangi bir korumayı kapatmak {value} bekler; bu beklemeyi kısaltmak da öyle.",
   "blur_strict1": "Dengeli: yaklaşık iki kat daha fazla erkek gösterilir",
-  "keep_running_killed": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi."
+  "keep_running_killed": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.",
+  "computer_tv": "Bir televizyonda: televizyonun Geliştirici seçeneklerinde USB hata ayıklamayı açın. Aynı Wi-Fi ağındaki, adb yüklü bir bilgisayarda “adb connect” ve ardından televizyonun IP adresini çalıştırın (Ayarlar → Ağ), televizyondaki soruyu onaylayın, sonra şunu çalıştırın:"
 }

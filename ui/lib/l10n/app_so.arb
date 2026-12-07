@@ -596,5 +596,6 @@
   "stateTooSlowNoLinks": "Taleefankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go'aa.",
   "startNoSetupBodyNoLinks": "Habaynta hal mar ah weli lama samayn. La'aanteed Waaiya ma aamusiin karto codka asalka ah: waxaad wada maqli doontaa muusigga iyo codka la shaandheeyay.",
   "protectDelayLongAsk": "Ma doorataa sugitaan {value} ah? Hadda kadib, damidda shaandhada ama ilaalin kasta waxay sugaysaa {value}, sidoo kale gaabinta sugitaankan.",
-  "keepRunningKilled": "Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn."
+  "keepRunningKilled": "Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.",
+  "computerTv": "TV-ga: daar USB debugging gudaha Developer options ee TV-ga. Kombiyuutar ku jirta isla Wi-Fi-ga oo adb ku rakiban, ku orod “adb connect” oo ay ku xigto cinwaanka IP ee TV-ga (Settings → Network), aqbal su'aasha TV-ga, kadibna orod:"
 }

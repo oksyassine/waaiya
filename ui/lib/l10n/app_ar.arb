@@ -2526,5 +2526,9 @@
   "keepRunningKilled": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.",
   "@keepRunningKilled": {
     "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "computerTv": "على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:",
+  "@computerTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
   }
 }

@@ -2156,4 +2156,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.';
+
+  @override
+  String get computerTv =>
+      'Auf einem Fernseher: Aktiviere USB-Debugging in den Entwickleroptionen des Fernsehers. Führe auf einem Computer im selben WLAN mit installiertem adb „adb connect“ und die IP-Adresse des Fernsehers aus (Einstellungen → Netzwerk), bestätige die Frage auf dem Fernseher und führe dann aus:';
 }

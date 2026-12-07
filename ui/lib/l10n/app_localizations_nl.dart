@@ -2149,4 +2149,8 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd.';
+
+  @override
+  String get computerTv =>
+      'Op een tv: zet USB-foutopsporing aan in de Ontwikkelaarsopties van de tv. Voer op een computer in hetzelfde wifi-netwerk, met adb geïnstalleerd, „adb connect” uit gevolgd door het IP-adres van de tv (Instellingen → Netwerk), accepteer de vraag op de tv en voer daarna uit:';
 }

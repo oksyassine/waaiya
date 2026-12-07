@@ -685,6 +685,7 @@ class PowerSection extends StatelessWidget {
           child: PowerButton(
             on: on,
             starting: f.state == FilterState.starting,
+            autofocus: s.capabilities.tv, // a TV remote: the focus starts here, so OK starts filtering
             onTap: () {
               HapticFeedback.mediumImpact();
               on ? runAction(context, (b) => b.stopFilter()) : startFiltering(context);
@@ -788,11 +789,15 @@ class _PageIn extends StatelessWidget {
 /// The on/off control: its fill, ring and icon blend between off, starting (half) and on; it shrinks a little under
 /// the finger; a soft halo breathes twice when it turns on, then stays (never an endless animation).
 class PowerButton extends StatefulWidget {
-  const PowerButton({super.key, required this.on, required this.starting, required this.onTap});
+  const PowerButton(
+      {super.key, required this.on, required this.starting, required this.onTap, this.autofocus = false});
 
   final bool on;
   final bool starting;
   final VoidCallback onTap;
+
+  /// Take the focus when shown (a TV: driven by a remote).
+  final bool autofocus;
 
   @override
   State<PowerButton> createState() => _PowerButtonState();
@@ -882,6 +887,7 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: widget.onTap,
+                    autofocus: widget.autofocus,
                     onFocusChange: (f) => setState(() =>
                         _keyFocus = f && FocusManager.instance.highlightMode == FocusHighlightMode.traditional),
                     child: Icon(Icons.power_settings_new_rounded,

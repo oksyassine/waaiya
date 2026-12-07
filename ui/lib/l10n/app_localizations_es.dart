@@ -2155,4 +2155,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse.';
+
+  @override
+  String get computerTv =>
+      'En un televisor: activa la depuración por USB en las Opciones para desarrolladores del televisor. En un ordenador conectado a la misma red wifi y con adb instalado, ejecuta «adb connect» seguido de la dirección IP del televisor (Ajustes → Red), acepta la pregunta en el televisor y luego ejecuta:';
 }

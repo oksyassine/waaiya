@@ -2141,4 +2141,8 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'اندروید واعية را هنگام پالایش بست، پس صدا دیگر پالایش نمی‌شد.';
+
+  @override
+  String get computerTv =>
+      'روی تلویزیون: «اشکال‌زدایی USB» را در «گزینه‌های برنامه‌نویس» تلویزیون روشن کنید. روی رایانه‌ای در همان شبکهٔ Wi-Fi که adb روی آن نصب است، «adb connect» را همراه نشانی IP تلویزیون (تنظیمات ← شبکه) اجرا کنید، پرسش روی تلویزیون را بپذیرید، سپس اجرا کنید:';
 }

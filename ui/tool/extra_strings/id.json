@@ -254,5 +254,6 @@
   "start_no_setup_body_no_links": "Penyiapan satu kali belum dilakukan. Tanpanya Waaiya tidak bisa membisukan suara aslinya: Anda akan mendengar musik dan suara yang difilter secara bersamaan.",
   "protect_delay_long_ask": "Pilih waktu tunggu {value}? Mulai sekarang, mematikan filter atau perlindungan apa pun menunggu {value}, begitu juga memperpendek waktu tunggu ini.",
   "blur_strict1": "Seimbang: sekitar dua kali lebih banyak laki-laki ditampilkan",
-  "keep_running_killed": "Android menutup Waaiya saat sedang memfilter, sehingga suara tidak lagi difilter."
+  "keep_running_killed": "Android menutup Waaiya saat sedang memfilter, sehingga suara tidak lagi difilter.",
+  "computer_tv": "Di TV: aktifkan Debugging USB di Opsi developer TV. Di komputer yang terhubung ke Wi-Fi yang sama dan sudah terpasang adb, jalankan “adb connect” diikuti alamat IP TV (Setelan → Jaringan), terima pertanyaan di TV, lalu jalankan:"
 }

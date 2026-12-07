@@ -2146,4 +2146,8 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.';
+
+  @override
+  String get computerTv =>
+      'Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:';
 }

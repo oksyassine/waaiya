@@ -2160,4 +2160,8 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena.';
+
+  @override
+  String get computerTv =>
+      'Kwenye TV: washa utatuzi wa USB katika Chaguo za wasanidi programu za TV. Kwenye kompyuta iliyo kwenye Wi-Fi ileile, yenye adb, endesha “adb connect” ikifuatiwa na anwani ya IP ya TV (Mipangilio → Mtandao), kubali swali kwenye TV, kisha endesha:';
 }

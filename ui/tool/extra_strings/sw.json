@@ -254,5 +254,6 @@
   "start_no_setup_body_no_links": "Usanidi wa mara moja bado haujafanywa. Bila huo Waaiya haiwezi kunyamazisha sauti asili: utasikia muziki na sauti iliyochujwa kwa pamoja.",
   "protect_delay_long_ask": "Uchague kusubiri {value}? Kuanzia sasa, kuzima kichujio au ulinzi wowote kutasubiri {value}, na pia kufupisha muda huu wa kusubiri.",
   "blur_strict1": "Wastani: takriban mara mbili ya wanaume wanaonyeshwa",
-  "keep_running_killed": "Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena."
+  "keep_running_killed": "Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena.",
+  "computer_tv": "Kwenye TV: washa utatuzi wa USB katika Chaguo za wasanidi programu za TV. Kwenye kompyuta iliyo kwenye Wi-Fi ileile, yenye adb, endesha “adb connect” ikifuatiwa na anwani ya IP ya TV (Mipangilio → Mtandao), kubali swali kwenye TV, kisha endesha:"
 }

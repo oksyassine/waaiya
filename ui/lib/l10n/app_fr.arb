@@ -596,5 +596,6 @@
   "stateTooSlowNoLinks": "Ce téléphone est trop lent pour filtrer le son en direct, donc le son se coupe.",
   "startNoSetupBodyNoLinks": "La configuration initiale n'est pas encore faite. Sans elle, Waaiya ne peut pas couper le son d'origine : vous entendrez la musique et le son filtré en même temps.",
   "protectDelayLongAsk": "Choisir une attente de {value} ? Désormais, désactiver le filtre ou une protection attendra {value}, de même que raccourcir cette attente.",
-  "keepRunningKilled": "Android a fermé Waaiya pendant le filtrage : le son n'était donc plus filtré."
+  "keepRunningKilled": "Android a fermé Waaiya pendant le filtrage : le son n'était donc plus filtré.",
+  "computerTv": "Sur une TV : activez le débogage USB dans les Options pour les développeurs de la TV. Sur un ordinateur connecté au même Wi-Fi, avec adb installé, lancez « adb connect » suivi de l'adresse IP de la TV (Paramètres → Réseau), acceptez la question sur la TV, puis lancez :"
 }

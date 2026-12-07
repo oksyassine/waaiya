@@ -596,5 +596,6 @@
   "stateTooSlowNoLinks": "Este teléfono es demasiado lento para filtrar el sonido en directo, así que el sonido se corta.",
   "startNoSetupBodyNoLinks": "La configuración inicial aún no está hecha. Sin ella, Waaiya no puede silenciar el sonido original: oirá la música y el sonido filtrado a la vez.",
   "protectDelayLongAsk": "¿Elegir una espera de {value}? A partir de ahora, desactivar el filtro o cualquier protección esperará {value}, y también acortar esta espera.",
-  "keepRunningKilled": "Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse."
+  "keepRunningKilled": "Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse.",
+  "computerTv": "En un televisor: activa la depuración por USB en las Opciones para desarrolladores del televisor. En un ordenador conectado a la misma red wifi y con adb instalado, ejecuta «adb connect» seguido de la dirección IP del televisor (Ajustes → Red), acepta la pregunta en el televisor y luego ejecuta:"
 }

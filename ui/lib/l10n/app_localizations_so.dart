@@ -2162,4 +2162,8 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.';
+
+  @override
+  String get computerTv =>
+      'TV-ga: daar USB debugging gudaha Developer options ee TV-ga. Kombiyuutar ku jirta isla Wi-Fi-ga oo adb ku rakiban, ku orod “adb connect” oo ay ku xigto cinwaanka IP ee TV-ga (Settings → Network), aqbal su\'aasha TV-ga, kadibna orod:';
 }
