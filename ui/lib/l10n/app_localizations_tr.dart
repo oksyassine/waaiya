@@ -1984,6 +1984,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Waaiya, bu bilgisayardaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
+
+  @override
   String get worshipUseLocation => 'Konumumu kullan';
 
   @override
@@ -2129,6 +2133,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Bu telefon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
 
   @override
   String get startNoSetupBodyNoLinks =>

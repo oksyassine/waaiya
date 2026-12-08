@@ -1991,6 +1991,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Waaiya haalt muziekinstrumenten uit het geluid van de apps op deze computer. Spraak en Koranrecitatie blijven behouden. Zangstemmen worden ook verwijderd.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya haalt muziekinstrumenten uit het geluid van de apps op deze tv. Spraak en Koranrecitatie blijven behouden. Zangstemmen worden ook verwijderd.';
+
+  @override
   String get worshipUseLocation => 'Mijn locatie gebruiken';
 
   @override
@@ -2136,6 +2140,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Deze telefoon is te traag om live geluid te filteren, dus het geluid valt weg.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Deze tv is te traag om live geluid te filteren, dus het geluid valt weg.';
 
   @override
   String get startNoSetupBodyNoLinks =>

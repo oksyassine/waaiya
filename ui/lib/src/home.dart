@@ -301,7 +301,8 @@ class KeepRunningCard extends StatelessWidget {
     final s = WaaiyaScope.of(context).state;
     final body = [
       if (s.setup.killedWhileFiltering) l.keepRunningKilled,
-      if (s.setup.batteryRestricted || s.setup.killedWhileFiltering) l.keepRunningBattery,
+      // a TV has no battery settings: only the "Android closed Waaiya" line there
+      if (!s.tv && (s.setup.batteryRestricted || s.setup.killedWhileFiltering)) l.keepRunningBattery,
       if (s.setup.notificationsOff) l.keepRunningNotifications,
     ].join('\n\n');
     return SectionCard(
@@ -597,7 +598,7 @@ Future<void> startFiltering(BuildContext context) async {
 (String, bool) filteringDetail(AppLocalizations l, AppState s) {
   final f = s.filter;
   final problem = switch (f.problem) {
-    FilterProblem.tooSlow => s.capabilities.links ? l.stateTooSlow : l.stateTooSlowNoLinks,
+    FilterProblem.tooSlow => s.tv ? l.stateTooSlowTv : s.capabilities.links ? l.stateTooSlow : l.stateTooSlowNoLinks,
     FilterProblem.notMuted => l.stateOnNotMuted,
     FilterProblem.helperMissing => l.stateOnHelperMissing,
     FilterProblem.muteFailing => l.stateOnMuteFailing,

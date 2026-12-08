@@ -1990,6 +1990,10 @@ class AppLocalizationsHa extends AppLocalizations {
       'Waaiya yana cire kayan kiɗa daga sautin manhajojin da ke wannan kwamfuta. Ana barin magana da karatun Alƙur\'ani. Ana cire muryoyin waƙa ma.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya yana cire kayan kiɗa daga sautin manhajojin da ke wannan talabijin. Ana barin magana da karatun Alƙur\'ani. Ana cire muryoyin waƙa ma.';
+
+  @override
   String get worshipUseLocation => 'Yi amfani da wurina';
 
   @override
@@ -2135,6 +2139,10 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Wannan waya tana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Wannan talabijin yana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.';
 
   @override
   String get startNoSetupBodyNoLinks =>

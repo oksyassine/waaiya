@@ -1998,6 +1998,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Waaiya supprime les instruments de musique du son des applications de cet ordinateur. La parole et la récitation du Coran sont conservées. Les voix chantées sont aussi supprimées.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya supprime les instruments de musique du son des applications de ce téléviseur. La parole et la récitation du Coran sont conservées. Les voix chantées sont aussi supprimées.';
+
+  @override
   String get worshipUseLocation => 'Utiliser ma position';
 
   @override
@@ -2146,6 +2150,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Ce téléphone est trop lent pour filtrer le son en direct, donc le son se coupe.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Ce téléviseur est trop lent pour filtrer le son en direct, donc le son se coupe.';
 
   @override
   String get startNoSetupBodyNoLinks =>

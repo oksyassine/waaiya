@@ -2002,6 +2002,10 @@ class AppLocalizationsSw extends AppLocalizations {
       'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika kompyuta hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika televisheni hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
+
+  @override
   String get worshipUseLocation => 'Tumia mahali nilipo';
 
   @override
@@ -2147,6 +2151,10 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Simu hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Televisheni hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
 
   @override
   String get startNoSetupBodyNoLinks =>

@@ -394,11 +394,32 @@ class FilterService : Service() {
     private fun loop(mp: MediaProjection, my: Int) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
         val ch = 2
-        val hop = 480  // 10 ms at 48 kHz
+        val settings = Settings(this)
+        // Always created with one model instance per channel, then switched to mono: only such an engine can go
+        // back to stereo, so the user's mono / stereo choice applies live in both directions.
+        // Keep singing (setting keep_singing, a test): the voice_v1 model instead of the default one; a change while
+        // filtering loads the other model on a helper thread while this one keeps filtering, then swaps (no gap
+        // beyond the new model's own delay). A model that does not load runs silent (MODEL_FAILED), never unfiltered.
+        // The engine opens first: its model sets the hop the whole loop runs on (480 frames = 10 ms; a TV model
+        // runs several hops in one go, which slow 32-bit TV chips need to keep up).
+        var singing = settings.keepSinging
+        var engine = try { Engine.open(this, ch, singing = singing) } catch (e: Exception) {
+            Log.e(TAG, "engine did not open", e)
+            StopLog.record(this, "engine did not open: ${e.javaClass.simpleName}")
+            endedBySystem(State.MODEL_FAILED, my); return
+        }
+        val hop = engine.hop
         val frameBytes = ch * 4
-        val fmt = AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+        // TVs capture in 16-bit: on some (Amlogic t5d, Android 13) any float recording format aborts the whole app
+        // inside libaudioclient (AudioRecord.getMinBufferSize, which Android itself calls while building a playback
+        // capture). The capture is the mixer output, so 16-bit loses nothing that can be heard.
+        val shortCapture = packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+        val inFrameBytes = if (shortCapture) ch * 2 else frameBytes
+        val fmt = AudioFormat.Builder()
+            .setEncoding(if (shortCapture) AudioFormat.ENCODING_PCM_16BIT else AudioFormat.ENCODING_PCM_FLOAT)
             .setSampleRate(Engine.SAMPLE_RATE).setChannelMask(AudioFormat.CHANNEL_IN_STEREO).build()
-        val minIn = AudioRecord.getMinBufferSize(Engine.SAMPLE_RATE, AudioFormat.CHANNEL_IN_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
+        // No AudioRecord.getMinBufferSize here: it asks the default input (the microphone), which a playback capture
+        // does not use, and on some TVs (Amlogic t5d, Android 13) it aborts the whole app inside libaudioclient.
         // Apps the user chose to hear unfiltered (FixMistakes, setting filter_off_apps) are left out of the capture
         // (SessionMuter leaves their original alone too). Android fixes a capture's excluded uids when it is built.
         fun openRecord(excluded: Set<Int>): AudioRecord {
@@ -411,15 +432,16 @@ class FilterService : Service() {
                 .build()
             return AudioRecord.Builder().setAudioFormat(fmt).setAudioPlaybackCaptureConfig(cap)
                 // room for clock drift to gather while LoadMonitor gives it back (no delay unless it is used)
-                .setBufferSizeInBytes(maxOf(minIn, hop * frameBytes * CAPTURE_HOPS)).build()
+                .setBufferSizeInBytes(hop * inFrameBytes * CAPTURE_HOPS).build()
         }
         var excluded = FixMistakes.filterOffUids(this, Settings(this))
         var excludeFailed: Set<Int>? = null
         captureExcluded = excluded; captureExcludeFailed = null
         var record = try {
             openRecord(excluded)
-        } catch (e: SecurityException) { publish(State.NO_CAPTURE_PERMISSION); stopSelf(); return
+        } catch (e: SecurityException) { engine.close(); publish(State.NO_CAPTURE_PERMISSION); stopSelf(); return
         } catch (e: Exception) {
+            engine.close()
             Log.e(TAG, "capture did not open", e)
             StopLog.record(this, "capture did not open: ${e.javaClass.simpleName}")
             // Android before 16 (or a phone like it): no sound from a one-app share. Ask for the entire screen next time.
@@ -447,24 +469,11 @@ class FilterService : Service() {
         var track = try { makeTrack() } catch (e: Exception) {
             Log.e(TAG, "output did not open", e)
             StopLog.record(this, "output did not open: ${e.javaClass.simpleName}")
-            runCatching { record.release() }
+            runCatching { record.release() }; engine.close()
             endedBySystem(State.CAPTURE_FAILED, my); return
         }
         var trackRebuilds = 0      // the output died and was made again (audio server restart, route change)
         var lastRebuild = 0L
-        val settings = Settings(this)
-        // Always created with one model instance per channel, then switched to mono: only such an engine can go
-        // back to stereo, so the user's mono / stereo choice applies live in both directions.
-        // Keep singing (setting keep_singing, a test): the voice_v1 model instead of the default one; a change while
-        // filtering loads the other model on a helper thread while this one keeps filtering, then swaps (no gap
-        // beyond the new model's own delay). A model that does not load runs silent (MODEL_FAILED), never unfiltered.
-        var singing = settings.keepSinging
-        var engine = try { Engine.open(this, ch, singing = singing) } catch (e: Exception) {
-            Log.e(TAG, "engine did not open", e)
-            StopLog.record(this, "engine did not open: ${e.javaClass.simpleName}")
-            runCatching { track.release() }; runCatching { record.release() }
-            endedBySystem(State.MODEL_FAILED, my); return
-        }
         val swapLock = Object()
         var loaded: Pair<Engine, Boolean>? = null  // swapLock: the engine the helper thread made, and its model choice
         var loopDone = false                       // swapLock: the loop has ended, a late engine closes itself
@@ -502,6 +511,7 @@ class FilterService : Service() {
         var peak = 0f             // capture level over the report interval
         var captureDb = -120
         val inBuf = FloatArray(hop * ch)
+        val inShorts = if (shortCapture) ShortArray(hop * ch) else null
         val outBuf = FloatArray(hop * ch)
         val spliceFrom = FloatArray(hop * ch)  // a skipped hop with sound, faded out into the next (LoadMonitor)
         var splice = false
@@ -539,6 +549,7 @@ class FilterService : Service() {
         muter?.ownSessions = setOf(track.audioSessionId)
         var pausedForFault = false   // debug: the track was paused to make writing wait (ACTION_DEBUG_FAULT)
         var lastModelReload = -MODEL_RELOAD_MS
+        var refusedSinging: Boolean? = null  // a keep-singing choice whose model has another hop (not loaded again)
         fun startLoad(ks: Boolean) {
             loading = true
             Thread({
@@ -609,7 +620,10 @@ class FilterService : Service() {
                         while (debugFault == "readblock" && probe.request.get() == 0 && !stop) Thread.sleep(20)
                         if (probe.request.get() != 0) break
                     }
-                    val n = record.read(inBuf, got, inBuf.size - got, AudioRecord.READ_BLOCKING)
+                    val n = if (inShorts == null) record.read(inBuf, got, inBuf.size - got, AudioRecord.READ_BLOCKING)
+                    else record.read(inShorts, got, inBuf.size - got, AudioRecord.READ_BLOCKING).also {
+                        for (i in got until got + maxOf(it, 0)) inBuf[i] = inShorts[i] / 32768f
+                    }
                     // the watchdog stopped this capture to unblock the read: the next hop rebuilds it
                     if (n <= 0 && probe.request.get() != 0) break
                     // a capture that is no longer recording gives nothing at once: rebuild it, do not spin
@@ -687,7 +701,7 @@ class FilterService : Service() {
                     }
                     if (policy != 0) { gateSamples++; if (engine.detectorStatus() == 1) gateOn++ }
                     val ks = settings.keepSinging
-                    if (ks != singing && !loading) {
+                    if (ks != singing && ks != refusedSinging && !loading) {
                         Log.i(TAG, "filter: keep singing ${if (ks) "on" else "off"}, loading the model")
                         startLoad(ks)
                     }
@@ -714,7 +728,13 @@ class FilterService : Service() {
                     }
                 }
                 if (loading) synchronized(swapLock) { loaded.also { loaded = null } }?.let { (e, ks) ->
-                    // hop boundary: the new engine takes over; the old one is closed on this thread, which used it
+                    // a model with another hop cannot take over a loop built on this one (TV multi-hop model vs the
+                    // single-hop keep-singing model): keep the running one, do not ask again for this choice
+                    if (e.hop != hop) {
+                        Log.w(TAG, "filter: model ${e.modelName} runs ${e.hop} frames, this loop $hop: not swapped")
+                        e.close(); loading = false; refusedSinging = ks
+                        return@let
+                    }
                     val old = engine
                     engine = e; singing = ks; loading = false
                     if (monitor.mono) engine.setMono(true)

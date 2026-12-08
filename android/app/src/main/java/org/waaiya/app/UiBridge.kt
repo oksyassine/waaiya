@@ -304,6 +304,7 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
     /** The contract's snapshot (docs/UI_CONTRACT.md). */
     private fun snapshot(): Map<String, Any?> = mapOf(
         "platform" to "android",
+        "tv" to activity.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK),
         // a page to show once (the tiles' "Open Waaiya", a notification): {page, id}; Flutter calls pageShown
         "navigate" to pageRequest?.let { (page, id) -> mapOf("page" to page, "id" to id) },
         "version" to BuildConfig.VERSION_NAME,
@@ -372,8 +373,11 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
             },
             "consentSkipped" to activity.hasProjectMediaAppOp(),
             // the phone may close Waaiya after a while (battery saver, OEM cleaners): the Filter page asks to lift it
+            // A TV has no battery: its "battery optimisation" is on with no page to turn it off, so only a real
+            // background restriction counts there
             "batteryRestricted" to runCatching {
-                !activity.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(activity.packageName) ||
+                (!activity.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK) &&
+                    !activity.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(activity.packageName)) ||
                     (Build.VERSION.SDK_INT >= 28 &&
                         activity.getSystemService(android.app.ActivityManager::class.java).isBackgroundRestricted)
             }.getOrDefault(false),

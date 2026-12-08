@@ -104,8 +104,12 @@ class SessionMuter(private val context: Context, private val settings: Settings)
     private fun begin() {
         status = Status.OK
         context.getSystemService(AudioManager::class.java).registerAudioPlaybackCallback(playbackCallback, null)
+        // A TV's chip is slow and each poll reads the system's whole session list (~0.1 s of CPU there): at audio
+        // priority every 0.5 s it took the filter's time. New players still wake the poll at once (playbackCallback).
+        val tv = context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+        val pollMs = if (tv) 2000L else 500L
         thread(name = "im-muter", isDaemon = true) {
-            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+            Process.setThreadPriority(if (tv) Process.THREAD_PRIORITY_DEFAULT else Process.THREAD_PRIORITY_URGENT_AUDIO)
             while (running) {
                 val before = status to blockedUids
                 if (!context.canListSessions()) {
@@ -129,7 +133,7 @@ class SessionMuter(private val context: Context, private val settings: Settings)
                     Log.w("IslamicMute", "muter: $it")
                 }
                 if (before != status to blockedUids) onChange?.invoke()
-                wake.tryAcquire(500, TimeUnit.MILLISECONDS)
+                wake.tryAcquire(pollMs, TimeUnit.MILLISECONDS)
                 wake.drainPermits()
             }
         }

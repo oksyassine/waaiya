@@ -1964,6 +1964,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا الحاسوب، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.';
 
   @override
+  String get onboardBodyTv =>
+      'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.';
+
+  @override
   String get worshipUseLocation => 'استخدم موقعي';
 
   @override
@@ -2108,6 +2112,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'هذا الهاتف أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.';
+
+  @override
+  String get stateTooSlowTv =>
+      'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.';
 
   @override
   String get startNoSetupBodyNoLinks =>

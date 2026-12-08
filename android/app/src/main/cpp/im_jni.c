@@ -9,12 +9,12 @@
 
 JNIEXPORT jlong JNICALL Java_org_waaiya_app_Engine_nativeCreate(JNIEnv *env, jclass cls, jstring path,
                                                                        jstring detector, jint channels, jint rate,
-                                                                       jboolean mono, jint policy) {
+                                                                       jboolean mono, jint policy, jint threads) {
     (void)cls;
     const char *p = (*env)->GetStringUTFChars(env, path, NULL);
     const char *d = detector ? (*env)->GetStringUTFChars(env, detector, NULL) : NULL;
     char err[512] = {0};
-    im_config cfg = {p, channels, rate, 1, mono ? 1 : 0, d};
+    im_config cfg = {p, channels, rate, threads > 0 ? threads : 1, mono ? 1 : 0, d};
     im_engine *e = NULL;
     if (im_engine_create(&cfg, &e, err, sizeof err) != IM_OK)
         __android_log_print(ANDROID_LOG_ERROR, TAG, "engine: %s -> output muted (fail-closed)", err);
@@ -70,6 +70,11 @@ JNIEXPORT jint JNICALL Java_org_waaiya_app_Engine_nativeProcessHops(JNIEnv *env,
     if (r == 0) (*env)->SetFloatArrayRegion(env, out, 0, n, buf);
     if (buf != stack) free(buf);
     return r;
+}
+
+JNIEXPORT jint JNICALL Java_org_waaiya_app_Engine_nativeHop(JNIEnv *env, jclass cls, jlong h) {
+    (void)env; (void)cls;
+    return im_engine_hop((im_engine *)(intptr_t)h);
 }
 
 JNIEXPORT jint JNICALL Java_org_waaiya_app_Engine_nativeAlignedLatency(JNIEnv *env, jclass cls, jlong h) {

@@ -1998,6 +1998,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Waaiya rimuove gli strumenti musicali dal suono delle app di questo computer. La voce parlata e la recitazione del Corano vengono mantenute. Vengono rimosse anche le voci che cantano.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya rimuove gli strumenti musicali dal suono delle app di questo televisore. La voce parlata e la recitazione del Corano vengono mantenute. Vengono rimosse anche le voci che cantano.';
+
+  @override
   String get worshipUseLocation => 'Usa la mia posizione';
 
   @override
@@ -2145,6 +2149,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Questo telefono è troppo lento per filtrare l\'audio in tempo reale, quindi l\'audio si interrompe.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Questo televisore è troppo lento per filtrare l\'audio in tempo reale, quindi l\'audio si interrompe.';
 
   @override
   String get startNoSetupBodyNoLinks =>

@@ -1990,6 +1990,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Waaiya убирает музыкальные инструменты из звука приложений на этом компьютере. Речь и чтение Корана сохраняются. Пение тоже убирается.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya убирает музыкальные инструменты из звука приложений на этом телевизоре. Речь и чтение Корана сохраняются. Пение тоже убирается.';
+
+  @override
   String get worshipUseLocation => 'Моё местоположение';
 
   @override
@@ -2136,6 +2140,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Этот телефон слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Этот телевизор слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
 
   @override
   String get startNoSetupBodyNoLinks =>

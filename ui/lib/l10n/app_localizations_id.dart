@@ -1988,6 +1988,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Waaiya menghapus alat musik dari suara aplikasi di komputer ini. Suara bicara dan tilawah Al-Quran tetap terdengar. Suara nyanyian juga dihapus.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya menghapus alat musik dari suara aplikasi di TV ini. Suara bicara dan tilawah Al-Quran tetap terdengar. Suara nyanyian juga dihapus.';
+
+  @override
   String get worshipUseLocation => 'Gunakan lokasi saya';
 
   @override
@@ -2133,6 +2137,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'Ponsel ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.';
+
+  @override
+  String get stateTooSlowTv =>
+      'TV ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.';
 
   @override
   String get startNoSetupBodyNoLinks =>

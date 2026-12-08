@@ -1984,6 +1984,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'واعية سازهای موسیقی را از صدای برنامه‌های این رایانه حذف می‌کند. گفتار و تلاوت قرآن حفظ می‌شود. صدای آواز هم حذف می‌شود.';
 
   @override
+  String get onboardBodyTv =>
+      'واعية سازهای موسیقی را از صدای برنامه‌های این تلویزیون حذف می‌کند. گفتار و تلاوت قرآن حفظ می‌شود. صدای آواز هم حذف می‌شود.';
+
+  @override
   String get worshipUseLocation => 'استفاده از مکان من';
 
   @override
@@ -2128,6 +2132,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stateTooSlowNoLinks =>
       'این تلفن برای پالایش زندهٔ صدا خیلی کند است، برای همین صدا قطع‌ووصل می‌شود.';
+
+  @override
+  String get stateTooSlowTv =>
+      'این تلویزیون برای پالایش زندهٔ صدا خیلی کند است، برای همین صدا قطع‌ووصل می‌شود.';
 
   @override
   String get startNoSetupBodyNoLinks =>

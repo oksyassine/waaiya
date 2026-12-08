@@ -3457,6 +3457,12 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
+  /// **'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.'**
+  String get onboardBodyTv;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
   /// **'استخدم موقعي'**
   String get worshipUseLocation;
 
@@ -3693,6 +3699,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذا الهاتف أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.'**
   String get stateTooSlowNoLinks;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.'**
+  String get stateTooSlowTv;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
