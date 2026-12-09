@@ -11,7 +11,7 @@ import kotlin.math.max
  * for [Plan.wake].
  *
  * Rules:
- * - A window starts at a prayer time and lasts the chosen minutes, counted from the prayer time (an alarm that
+ * - A window starts at a prayer time and lasts the minutes chosen for that prayer, counted from the prayer time (an alarm that
  *   comes late shortens the window, it never moves it). A prayer whose window is already over is skipped.
  * - A window that is still open at the next prayer (a long silence between Maghrib and Isha) is extended: Waaiya
  *   keeps the state it found before the first one and restores it once, at the end of the last one.
@@ -29,7 +29,8 @@ object WorshipSchedule {
         override fun toString() = "$prayer@$at"
     }
 
-    data class Options(val silent: Boolean, val silentMinutes: Int, val mute: Boolean, val muteMinutes: Int) {
+    /** [silentMinutes] by prayer key (Settings.prayerSilentMinutes); a prayer missing from it is never silenced. */
+    data class Options(val silent: Boolean, val silentMinutes: Map<String, Int>, val mute: Boolean, val muteMinutes: Int) {
         val any get() = silent || mute
     }
 
@@ -73,11 +74,12 @@ object WorshipSchedule {
         var startSilent = false; var startMute = false; var extendedSilent = false; var extendedMute = false
         var acted: PrayerTime? = null
         fun until(minutes: Int) = due!!.at + minutes * 60_000L
+        val silentMinutes = due?.let { o.silentMinutes[it.prayer] } ?: 0
 
-        if (due != null && o.silent && until(o.silentMinutes) > now + SLACK_MS) {
+        if (due != null && o.silent && until(silentMinutes) > now + SLACK_MS) {
             acted = due
-            if (silentEnd != 0L) { silentEnd = max(silentEnd, until(o.silentMinutes)); extendedSilent = true }
-            else { silentEnd = until(o.silentMinutes); startSilent = true }
+            if (silentEnd != 0L) { silentEnd = max(silentEnd, until(silentMinutes)); extendedSilent = true }
+            else { silentEnd = until(silentMinutes); startSilent = true }
         }
         if (due != null && o.mute && until(o.muteMinutes) > now + SLACK_MS) {
             acted = due

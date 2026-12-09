@@ -15,14 +15,23 @@ class WorshipSmsRulesTest {
         WorshipSchedule.PrayerTime("dhuhr", dhuhr),
         WorshipSchedule.PrayerTime("asr", dhuhr + 3 * 60 * min),
     )
+    private val twenty = WorshipTimes.FIVE.associate { it.key to 20 }
 
     @Test
     fun theWindowIsTheSilentMinutesFromEachPrayerTime() {
-        assertEquals(dhuhr, WorshipSmsRules.window(dhuhr, prayers, 20))
-        assertEquals(dhuhr, WorshipSmsRules.window(dhuhr + 19 * min, prayers, 20))
-        assertNull(WorshipSmsRules.window(dhuhr + 20 * min, prayers, 20))
-        assertNull(WorshipSmsRules.window(dhuhr - 1, prayers, 20))
-        assertEquals(dhuhr + 3 * 60 * min, WorshipSmsRules.window(dhuhr + 3 * 60 * min + 5 * min, prayers, 20))
+        assertEquals(dhuhr, WorshipSmsRules.window(dhuhr, prayers, twenty))
+        assertEquals(dhuhr, WorshipSmsRules.window(dhuhr + 19 * min, prayers, twenty))
+        assertNull(WorshipSmsRules.window(dhuhr + 20 * min, prayers, twenty))
+        assertNull(WorshipSmsRules.window(dhuhr - 1, prayers, twenty))
+        assertEquals(dhuhr + 3 * 60 * min, WorshipSmsRules.window(dhuhr + 3 * 60 * min + 5 * min, prayers, twenty))
+    }
+
+    @Test
+    fun eachPrayerHasItsOwnWindow() {
+        val minutes = twenty + mapOf("dhuhr" to 45, "asr" to 10)
+        assertEquals(dhuhr, WorshipSmsRules.window(dhuhr + 44 * min, prayers, minutes))
+        assertNull(WorshipSmsRules.window(dhuhr + 45 * min, prayers, minutes))
+        assertNull(WorshipSmsRules.window(dhuhr + 3 * 60 * min + 10 * min, prayers, minutes))
     }
 
     @Test
