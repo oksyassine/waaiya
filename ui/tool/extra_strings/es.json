@@ -211,6 +211,7 @@
   "protect_what_pin_clear": "Quitar el PIN",
   "protect_what_setting": "Cambiar un ajuste",
   "onboard_body_desktop": "Waaiya quita los instrumentos musicales del sonido de las aplicaciones de este ordenador. Se conservan el habla y la recitación del Corán. También se quitan las voces que cantan.",
+  "onboard_body_tv": "Waaiya quita los instrumentos musicales del sonido de las aplicaciones de este televisor. Se conservan el habla y la recitación del Corán. También se quitan las voces que cantan.",
   "worship_use_location": "Usar mi ubicación",
   "worship_why_location": "Para conocer los horarios de oración donde está, Waaiya lee una sola vez, ahora, la ubicación aproximada de este teléfono. Se guarda en el teléfono como su lugar y no se envía a ninguna parte.",
   "worship_locating": "Buscando dónde está…",
@@ -251,8 +252,10 @@
   "lock_no": "Detener en cada bloqueo",
   "send_to_support": "Enviar a Waaiya",
   "state_too_slow_no_links": "Este teléfono es demasiado lento para filtrar el sonido en directo, así que el sonido se corta.",
+  "state_too_slow_tv": "Este televisor es demasiado lento para filtrar el sonido en directo, así que el sonido se corta.",
   "start_no_setup_body_no_links": "La configuración inicial aún no está hecha. Sin ella, Waaiya no puede silenciar el sonido original: oirá la música y el sonido filtrado a la vez.",
   "protect_delay_long_ask": "¿Elegir una espera de {value}? A partir de ahora, desactivar el filtro o cualquier protección esperará {value}, y también acortar esta espera.",
   "blur_strict1": "Equilibrado: se muestra aproximadamente el doble de hombres",
-  "keep_running_killed": "Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse."
+  "keep_running_killed": "Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse.",
+  "computer_tv": "En un televisor: activa la depuración por USB en las Opciones para desarrolladores del televisor. En un ordenador conectado a la misma red wifi y con adb instalado, ejecuta «adb connect» seguido de la dirección IP del televisor (Ajustes → Red), acepta la pregunta en el televisor y luego ejecuta:"
 }

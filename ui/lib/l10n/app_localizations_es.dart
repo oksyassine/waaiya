@@ -1996,6 +1996,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Waaiya quita los instrumentos musicales del sonido de las aplicaciones de este ordenador. Se conservan el habla y la recitación del Corán. También se quitan las voces que cantan.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya quita los instrumentos musicales del sonido de las aplicaciones de este televisor. Se conservan el habla y la recitación del Corán. También se quitan las voces que cantan.';
+
+  @override
   String get worshipUseLocation => 'Usar mi ubicación';
 
   @override
@@ -2144,6 +2148,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este teléfono es demasiado lento para filtrar el sonido en directo, así que el sonido se corta.';
 
   @override
+  String get stateTooSlowTv =>
+      'Este televisor es demasiado lento para filtrar el sonido en directo, así que el sonido se corta.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'La configuración inicial aún no está hecha. Sin ella, Waaiya no puede silenciar el sonido original: oirá la música y el sonido filtrado a la vez.';
 
@@ -2155,4 +2163,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android cerró Waaiya mientras filtraba, así que el sonido dejó de filtrarse.';
+
+  @override
+  String get computerTv =>
+      'En un televisor: activa la depuración por USB en las Opciones para desarrolladores del televisor. En un ordenador conectado a la misma red wifi y con adb instalado, ejecuta «adb connect» seguido de la dirección IP del televisor (Ajustes → Red), acepta la pregunta en el televisor y luego ejecuta:';
 }

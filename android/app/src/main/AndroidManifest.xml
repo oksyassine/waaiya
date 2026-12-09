@@ -32,6 +32,11 @@
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.network" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <!-- Android TV / Google TV (a stick in the TV): no touchscreen, often no microphone (RECORD_AUDIO would imply
+         one; Waaiya only uses it to receive other apps' sound, never the microphone itself). -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <!-- The move from org.islamicmute.app to org.waaiya.app (AppMove.kt, docs/MOVE.md): the old app's last version
          hands its settings to the new one through a provider that only apps signed like Waaiya may call. Only the old
@@ -64,6 +69,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
         android:supportsRtl="true"
         android:theme="@style/Theme.IslamicMute">
 
@@ -79,6 +85,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- the TV home screen's app row (Android TV / Google TV), with android:banner -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
             <!-- Start / Stop filtering from the icon (long press) or the home screen -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />

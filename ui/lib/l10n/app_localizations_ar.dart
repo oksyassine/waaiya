@@ -1964,6 +1964,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا الحاسوب، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.';
 
   @override
+  String get onboardBodyTv =>
+      'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.';
+
+  @override
   String get worshipUseLocation => 'استخدم موقعي';
 
   @override
@@ -2110,6 +2114,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا الهاتف أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.';
 
   @override
+  String get stateTooSlowTv =>
+      'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'الإعداد لمرة واحدة لم يكتمل بعد. بدونه لا تستطيع واعية كتم الصوت الأصلي، فتسمع الموسيقى والصوت المُصفّى معًا.';
 
@@ -2121,4 +2129,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.';
+
+  @override
+  String get computerTv =>
+      'على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:';
 }

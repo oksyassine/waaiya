@@ -1981,6 +1981,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'واعية اس کمپیوٹر کی ایپس کی آواز سے موسیقی کے آلات ہٹاتی ہے۔ بات چیت اور قرآن کی تلاوت باقی رہتی ہے۔ گانے کی آوازیں بھی ہٹا دی جاتی ہیں۔';
 
   @override
+  String get onboardBodyTv =>
+      'واعية اس ٹی وی کی ایپس کی آواز سے موسیقی کے آلات ہٹاتی ہے۔ بات چیت اور قرآن کی تلاوت باقی رہتی ہے۔ گانے کی آوازیں بھی ہٹا دی جاتی ہیں۔';
+
+  @override
   String get worshipUseLocation => 'میرا مقام استعمال کریں';
 
   @override
@@ -2128,6 +2132,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ فون براہ راست آواز فلٹر کرنے کے لیے بہت سست ہے، اس لیے آواز ٹوٹتی ہے۔';
 
   @override
+  String get stateTooSlowTv =>
+      'یہ ٹی وی براہ راست آواز فلٹر کرنے کے لیے بہت سست ہے، اس لیے آواز ٹوٹتی ہے۔';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'ایک بار کا سیٹ اپ ابھی نہیں ہوا۔ اس کے بغیر واعية اصل آواز خاموش نہیں کر سکتی: آپ کو موسیقی اور فلٹر شدہ آواز ایک ساتھ سنائی دے گی۔';
 
@@ -2139,4 +2147,8 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android نے فلٹرنگ کے دوران واعية کو بند کر دیا، اس لیے آواز فلٹر ہونا بند ہو گئی۔';
+
+  @override
+  String get computerTv =>
+      'ٹی وی پر: ٹی وی کے ڈویلپر آپشنز میں USB ڈیبگنگ آن کریں۔ اسی Wi-Fi پر موجود کمپیوٹر پر، جس میں adb انسٹال ہو، «adb connect» کے بعد ٹی وی کا IP پتہ چلائیں (ترتیبات ← نیٹ ورک)، ٹی وی پر سوال قبول کریں، پھر یہ چلائیں:';
 }

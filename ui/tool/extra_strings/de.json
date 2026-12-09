@@ -211,6 +211,7 @@
   "protect_what_pin_clear": "PIN entfernen",
   "protect_what_setting": "Eine Einstellung ändern",
   "onboard_body_desktop": "Waaiya entfernt Musikinstrumente aus dem Ton der Apps auf diesem Computer. Sprache und Koranrezitation bleiben erhalten. Auch Gesangsstimmen werden entfernt.",
+  "onboard_body_tv": "Waaiya entfernt Musikinstrumente aus dem Ton der Apps auf diesem Fernseher. Sprache und Koranrezitation bleiben erhalten. Auch Gesangsstimmen werden entfernt.",
   "worship_use_location": "Meinen Standort verwenden",
   "worship_why_location": "Um die Gebetszeiten an Ihrem Ort zu finden, liest Waaiya jetzt einmalig den ungefähren Standort dieses Telefons. Er bleibt als Ihr Ort auf dem Telefon und wird nirgendwohin gesendet.",
   "worship_locating": "Standort wird ermittelt…",
@@ -251,8 +252,10 @@
   "lock_no": "Bei jeder Sperre stoppen",
   "send_to_support": "An Waaiya senden",
   "state_too_slow_no_links": "Dieses Telefon ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.",
+  "state_too_slow_tv": "Dieser Fernseher ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.",
   "start_no_setup_body_no_links": "Die einmalige Einrichtung ist noch nicht erledigt. Ohne sie kann Waaiya den Originalton nicht stummschalten: Sie hören die Musik und den gefilterten Ton zusammen.",
   "protect_delay_long_ask": "Eine Wartezeit von {value} wählen? Ab jetzt wartet das Ausschalten des Filters oder eines Schutzes {value}, ebenso das Verkürzen dieser Wartezeit.",
   "blur_strict1": "Ausgewogen: etwa doppelt so viele Männer werden gezeigt",
-  "keep_running_killed": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert."
+  "keep_running_killed": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.",
+  "computer_tv": "Auf einem Fernseher: Aktiviere USB-Debugging in den Entwickleroptionen des Fernsehers. Führe auf einem Computer im selben WLAN mit installiertem adb „adb connect“ und die IP-Adresse des Fernsehers aus (Einstellungen → Netzwerk), bestätige die Frage auf dem Fernseher und führe dann aus:"
 }

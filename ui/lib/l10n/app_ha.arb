@@ -554,6 +554,7 @@
   "protectWhatPinClear": "Cire PIN",
   "protectWhatSetting": "Canza saiti",
   "onboardBodyDesktop": "Waaiya yana cire kayan kiɗa daga sautin manhajojin da ke wannan kwamfuta. Ana barin magana da karatun Alƙur'ani. Ana cire muryoyin waƙa ma.",
+  "onboardBodyTv": "Waaiya yana cire kayan kiɗa daga sautin manhajojin da ke wannan talabijin. Ana barin magana da karatun Alƙur'ani. Ana cire muryoyin waƙa ma.",
   "worshipUseLocation": "Yi amfani da wurina",
   "worshipWhyLocation": "Don gano lokutan sallah a inda kake, Waaiya na karanta kimanin wurin wannan waya sau ɗaya, yanzu. Ana ajiye shi a waya a matsayin wurinka, ba a aika shi ko'ina.",
   "worshipLocating": "Ana neman inda kake…",
@@ -594,7 +595,9 @@
   "lockNo": "Tsaya a kowane kulle",
   "sendToSupport": "Aika wa Waaiya",
   "stateTooSlowNoLinks": "Wannan waya tana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.",
+  "stateTooSlowTv": "Wannan talabijin yana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.",
   "startNoSetupBodyNoLinks": "Ba a yi saitin sau ɗaya ba tukuna. Ba tare da shi ba Waaiya ba zai iya yi wa ainihin sauti shiru ba: za ku ji kiɗan da sautin da aka tace tare.",
   "protectDelayLongAsk": "Za ka zaɓi jira na {value}? Daga yanzu, kashe tacewa ko kowace kariya zai jira {value}, haka ma rage wannan jiran.",
-  "keepRunningKilled": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba."
+  "keepRunningKilled": "Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba.",
+  "computerTv": "A kan TV: kunna gyaran kuskuren USB a cikin Zaɓuɓɓukan masu haɓakawa na TV. A kan kwamfuta da ke kan Wi-Fi ɗaya, wadda ke da adb, gudanar da “adb connect” sannan adireshin IP na TV (Saituna → Hanyar sadarwa), karɓi tambayar a kan TV, sannan gudanar da:"
 }

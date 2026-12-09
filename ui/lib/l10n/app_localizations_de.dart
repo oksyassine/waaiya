@@ -1998,6 +1998,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Waaiya entfernt Musikinstrumente aus dem Ton der Apps auf diesem Computer. Sprache und Koranrezitation bleiben erhalten. Auch Gesangsstimmen werden entfernt.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya entfernt Musikinstrumente aus dem Ton der Apps auf diesem Fernseher. Sprache und Koranrezitation bleiben erhalten. Auch Gesangsstimmen werden entfernt.';
+
+  @override
   String get worshipUseLocation => 'Meinen Standort verwenden';
 
   @override
@@ -2145,6 +2149,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Telefon ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.';
 
   @override
+  String get stateTooSlowTv =>
+      'Dieser Fernseher ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'Die einmalige Einrichtung ist noch nicht erledigt. Ohne sie kann Waaiya den Originalton nicht stummschalten: Sie hören die Musik und den gefilterten Ton zusammen.';
 
@@ -2156,4 +2164,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.';
+
+  @override
+  String get computerTv =>
+      'Auf einem Fernseher: Aktiviere USB-Debugging in den Entwickleroptionen des Fernsehers. Führe auf einem Computer im selben WLAN mit installiertem adb „adb connect“ und die IP-Adresse des Fernsehers aus (Einstellungen → Netzwerk), bestätige die Frage auf dem Fernseher und führe dann aus:';
 }

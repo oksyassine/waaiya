@@ -1990,6 +1990,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Waaiya убирает музыкальные инструменты из звука приложений на этом компьютере. Речь и чтение Корана сохраняются. Пение тоже убирается.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya убирает музыкальные инструменты из звука приложений на этом телевизоре. Речь и чтение Корана сохраняются. Пение тоже убирается.';
+
+  @override
   String get worshipUseLocation => 'Моё местоположение';
 
   @override
@@ -2138,6 +2142,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот телефон слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
 
   @override
+  String get stateTooSlowTv =>
+      'Этот телевизор слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'Однократная настройка ещё не выполнена. Без неё Waaiya не может отключить исходный звук: вы будете слышать музыку и отфильтрованный звук вместе.';
 
@@ -2149,4 +2157,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android закрыл Waaiya во время фильтрации, поэтому звук больше не фильтровался.';
+
+  @override
+  String get computerTv =>
+      'На телевизоре: включите отладку по USB в разделе «Для разработчиков» на телевизоре. На компьютере в той же сети Wi-Fi, с установленным adb, выполните «adb connect» и IP-адрес телевизора (Настройки → Сеть), подтвердите запрос на телевизоре, затем выполните:';
 }

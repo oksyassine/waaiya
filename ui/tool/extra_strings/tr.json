@@ -211,6 +211,7 @@
   "protect_what_pin_clear": "PIN'i kaldır",
   "protect_what_setting": "Bir ayarı değiştir",
   "onboard_body_desktop": "Waaiya, bu bilgisayardaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.",
+  "onboard_body_tv": "Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.",
   "worship_use_location": "Konumumu kullan",
   "worship_why_location": "Bulunduğunuz yerin namaz vakitlerini bulmak için Waaiya bu telefonun yaklaşık konumunu şimdi bir kez okur. Konum telefonda yeriniz olarak kalır ve hiçbir yere gönderilmez.",
   "worship_locating": "Konumunuz bulunuyor…",
@@ -251,8 +252,10 @@
   "lock_no": "Her kilitte durdur",
   "send_to_support": "Waaiya'ya gönder",
   "state_too_slow_no_links": "Bu telefon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.",
+  "state_too_slow_tv": "Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.",
   "start_no_setup_body_no_links": "Tek seferlik kurulum henüz yapılmadı. Kurulum olmadan Waaiya orijinal sesi susturamaz: müziği ve filtrelenmiş sesi birlikte duyarsınız.",
   "protect_delay_long_ask": "{value} bekleme seçilsin mi? Bundan sonra filtreyi veya herhangi bir korumayı kapatmak {value} bekler; bu beklemeyi kısaltmak da öyle.",
   "blur_strict1": "Dengeli: yaklaşık iki kat daha fazla erkek gösterilir",
-  "keep_running_killed": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi."
+  "keep_running_killed": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.",
+  "computer_tv": "Bir televizyonda: televizyonun Geliştirici seçeneklerinde USB hata ayıklamayı açın. Aynı Wi-Fi ağındaki, adb yüklü bir bilgisayarda “adb connect” ve ardından televizyonun IP adresini çalıştırın (Ayarlar → Ağ), televizyondaki soruyu onaylayın, sonra şunu çalıştırın:"
 }

@@ -1988,6 +1988,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Waaiya menghapus alat musik dari suara aplikasi di komputer ini. Suara bicara dan tilawah Al-Quran tetap terdengar. Suara nyanyian juga dihapus.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya menghapus alat musik dari suara aplikasi di TV ini. Suara bicara dan tilawah Al-Quran tetap terdengar. Suara nyanyian juga dihapus.';
+
+  @override
   String get worshipUseLocation => 'Gunakan lokasi saya';
 
   @override
@@ -2135,6 +2139,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ponsel ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.';
 
   @override
+  String get stateTooSlowTv =>
+      'TV ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'Penyiapan satu kali belum dilakukan. Tanpanya Waaiya tidak bisa membisukan suara aslinya: Anda akan mendengar musik dan suara yang difilter secara bersamaan.';
 
@@ -2146,4 +2154,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android menutup Waaiya saat sedang memfilter, sehingga suara tidak lagi difilter.';
+
+  @override
+  String get computerTv =>
+      'Di TV: aktifkan Debugging USB di Opsi developer TV. Di komputer yang terhubung ke Wi-Fi yang sama dan sudah terpasang adb, jalankan “adb connect” diikuti alamat IP TV (Setelan → Jaringan), terima pertanyaan di TV, lalu jalankan:';
 }

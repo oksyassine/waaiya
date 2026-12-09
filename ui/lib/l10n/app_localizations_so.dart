@@ -2003,6 +2003,10 @@ class AppLocalizationsSo extends AppLocalizations {
       'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada kombiyuutarkan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada telefishankan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
+
+  @override
   String get worshipUseLocation => 'Isticmaal goobtayda';
 
   @override
@@ -2151,6 +2155,10 @@ class AppLocalizationsSo extends AppLocalizations {
       'Taleefankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
 
   @override
+  String get stateTooSlowTv =>
+      'Telefishankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'Habaynta hal mar ah weli lama samayn. La\'aanteed Waaiya ma aamusiin karto codka asalka ah: waxaad wada maqli doontaa muusigga iyo codka la shaandheeyay.';
 
@@ -2162,4 +2170,8 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.';
+
+  @override
+  String get computerTv =>
+      'TV-ga: daar USB debugging gudaha Developer options ee TV-ga. Kombiyuutar ku jirta isla Wi-Fi-ga oo adb ku rakiban, ku orod “adb connect” oo ay ku xigto cinwaanka IP ee TV-ga (Settings → Network), aqbal su\'aasha TV-ga, kadibna orod:';
 }

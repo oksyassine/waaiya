@@ -1988,6 +1988,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Waaiya membuang alat muzik daripada bunyi apl pada komputer ini. Percakapan dan bacaan al-Quran dikekalkan. Suara nyanyian turut dibuang.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya membuang alat muzik daripada bunyi apl pada TV ini. Percakapan dan bacaan al-Quran dikekalkan. Suara nyanyian turut dibuang.';
+
+  @override
   String get worshipUseLocation => 'Guna lokasi saya';
 
   @override
@@ -2135,6 +2139,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Telefon ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.';
 
   @override
+  String get stateTooSlowTv =>
+      'TV ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'Persediaan sekali sahaja belum dibuat. Tanpanya Waaiya tidak dapat menyenyapkan bunyi asal: anda akan mendengar muzik dan bunyi yang ditapis serentak.';
 
@@ -2146,4 +2154,8 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.';
+
+  @override
+  String get computerTv =>
+      'Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:';
 }

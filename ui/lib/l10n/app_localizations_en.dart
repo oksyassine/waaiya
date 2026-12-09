@@ -1980,6 +1980,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Waaiya removes musical instruments from the sound of the apps on this computer. Speech and Quran recitation are kept. Singing voices are removed too.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya removes musical instruments from the sound of the apps on this TV. Speech and Quran recitation are kept. Singing voices are removed too.';
+
+  @override
   String get worshipUseLocation => 'Use my location';
 
   @override
@@ -2127,6 +2131,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone is too slow to filter live sound, so the sound cuts.';
 
   @override
+  String get stateTooSlowTv =>
+      'This TV is too slow to filter live sound, so the sound cuts.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'The one-time setup is not done yet. Without it Waaiya cannot silence the original sound: you will hear the music and the filtered sound together.';
 
@@ -2138,4 +2146,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android closed Waaiya while it was filtering, so the sound was no longer filtered.';
+
+  @override
+  String get computerTv =>
+      'On a TV: turn on USB debugging in the TV\'s Developer options. On a computer on the same Wi-Fi, with adb installed, run “adb connect” followed by the TV\'s IP address (Settings → Network), accept the question on the TV, then run:';
 }

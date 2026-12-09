@@ -554,6 +554,7 @@
   "protectWhatPinClear": "PIN-kodni olib tashlash",
   "protectWhatSetting": "Sozlamani oʻzgartirish",
   "onboardBodyDesktop": "Waaiya bu kompyuterdagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.",
+  "onboardBodyTv": "Waaiya bu televizordagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.",
   "worshipUseLocation": "Joylashuvimdan foydalanish",
   "worshipWhyLocation": "Siz turgan joydagi namoz vaqtlarini topish uchun Waaiya bu telefonning taxminiy joylashuvini hozir bir marta o'qiydi. U telefonda joyingiz sifatida saqlanadi va hech qayerga yuborilmaydi.",
   "worshipLocating": "Joylashuvingiz aniqlanmoqda…",
@@ -594,7 +595,9 @@
   "lockNo": "Har qulflashda to‘xtatish",
   "sendToSupport": "Waaiyaga yuborish",
   "stateTooSlowNoLinks": "Bu telefon jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.",
+  "stateTooSlowTv": "Bu televizor jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.",
   "startNoSetupBodyNoLinks": "Bir martalik sozlash hali bajarilmagan. Usiz Waaiya asl ovozni oʻchira olmaydi: musiqa va filtrlangan ovozni birga eshitasiz.",
   "protectDelayLongAsk": "{value} kutishni tanlaysizmi? Endi filtr yoki istalgan himoyani o‘chirish {value} kutadi, bu kutishni qisqartirish ham shunday.",
-  "keepRunningKilled": "Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi."
+  "keepRunningKilled": "Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi.",
+  "computerTv": "Televizorda: televizorning Dasturchilar uchun sozlamalarida USB orqali nosozliklarni tuzatishni yoqing. Xuddi shu Wi-Fi tarmog‘idagi, adb o‘rnatilgan kompyuterda “adb connect” va televizorning IP manzilini ishga tushiring (Sozlamalar → Tarmoq), televizordagi so‘rovni qabul qiling, so‘ng buni ishga tushiring:"
 }

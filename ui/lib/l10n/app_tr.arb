@@ -554,6 +554,7 @@
   "protectWhatPinClear": "PIN'i kaldır",
   "protectWhatSetting": "Bir ayarı değiştir",
   "onboardBodyDesktop": "Waaiya, bu bilgisayardaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.",
+  "onboardBodyTv": "Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.",
   "worshipUseLocation": "Konumumu kullan",
   "worshipWhyLocation": "Bulunduğunuz yerin namaz vakitlerini bulmak için Waaiya bu telefonun yaklaşık konumunu şimdi bir kez okur. Konum telefonda yeriniz olarak kalır ve hiçbir yere gönderilmez.",
   "worshipLocating": "Konumunuz bulunuyor…",
@@ -594,7 +595,9 @@
   "lockNo": "Her kilitte durdur",
   "sendToSupport": "Waaiya'ya gönder",
   "stateTooSlowNoLinks": "Bu telefon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.",
+  "stateTooSlowTv": "Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.",
   "startNoSetupBodyNoLinks": "Tek seferlik kurulum henüz yapılmadı. Kurulum olmadan Waaiya orijinal sesi susturamaz: müziği ve filtrelenmiş sesi birlikte duyarsınız.",
   "protectDelayLongAsk": "{value} bekleme seçilsin mi? Bundan sonra filtreyi veya herhangi bir korumayı kapatmak {value} bekler; bu beklemeyi kısaltmak da öyle.",
-  "keepRunningKilled": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi."
+  "keepRunningKilled": "Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.",
+  "computerTv": "Bir televizyonda: televizyonun Geliştirici seçeneklerinde USB hata ayıklamayı açın. Aynı Wi-Fi ağındaki, adb yüklü bir bilgisayarda “adb connect” ve ardından televizyonun IP adresini çalıştırın (Ayarlar → Ağ), televizyondaki soruyu onaylayın, sonra şunu çalıştırın:"
 }

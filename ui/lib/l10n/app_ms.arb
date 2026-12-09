@@ -554,6 +554,7 @@
   "protectWhatPinClear": "Buang PIN",
   "protectWhatSetting": "Tukar tetapan",
   "onboardBodyDesktop": "Waaiya membuang alat muzik daripada bunyi apl pada komputer ini. Percakapan dan bacaan al-Quran dikekalkan. Suara nyanyian turut dibuang.",
+  "onboardBodyTv": "Waaiya membuang alat muzik daripada bunyi apl pada TV ini. Percakapan dan bacaan al-Quran dikekalkan. Suara nyanyian turut dibuang.",
   "worshipUseLocation": "Guna lokasi saya",
   "worshipWhyLocation": "Untuk mencari waktu solat di tempat anda, Waaiya membaca anggaran lokasi telefon ini sekali, sekarang. Ia disimpan dalam telefon sebagai tempat anda dan tidak dihantar ke mana-mana.",
   "worshipLocating": "Mencari lokasi anda…",
@@ -594,7 +595,9 @@
   "lockNo": "Henti setiap kali dikunci",
   "sendToSupport": "Hantar kepada Waaiya",
   "stateTooSlowNoLinks": "Telefon ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.",
+  "stateTooSlowTv": "TV ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.",
   "startNoSetupBodyNoLinks": "Persediaan sekali sahaja belum dibuat. Tanpanya Waaiya tidak dapat menyenyapkan bunyi asal: anda akan mendengar muzik dan bunyi yang ditapis serentak.",
   "protectDelayLongAsk": "Pilih masa menunggu {value}? Mulai sekarang, mematikan penapis atau sebarang perlindungan menunggu {value}, begitu juga memendekkan masa menunggu ini.",
-  "keepRunningKilled": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis."
+  "keepRunningKilled": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.",
+  "computerTv": "Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:"
 }

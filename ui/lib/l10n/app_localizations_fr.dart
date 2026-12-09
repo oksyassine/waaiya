@@ -1998,6 +1998,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Waaiya supprime les instruments de musique du son des applications de cet ordinateur. La parole et la récitation du Coran sont conservées. Les voix chantées sont aussi supprimées.';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya supprime les instruments de musique du son des applications de ce téléviseur. La parole et la récitation du Coran sont conservées. Les voix chantées sont aussi supprimées.';
+
+  @override
   String get worshipUseLocation => 'Utiliser ma position';
 
   @override
@@ -2148,6 +2152,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce téléphone est trop lent pour filtrer le son en direct, donc le son se coupe.';
 
   @override
+  String get stateTooSlowTv =>
+      'Ce téléviseur est trop lent pour filtrer le son en direct, donc le son se coupe.';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'La configuration initiale n\'est pas encore faite. Sans elle, Waaiya ne peut pas couper le son d\'origine : vous entendrez la musique et le son filtré en même temps.';
 
@@ -2159,4 +2167,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android a fermé Waaiya pendant le filtrage : le son n\'était donc plus filtré.';
+
+  @override
+  String get computerTv =>
+      'Sur une TV : activez le débogage USB dans les Options pour les développeurs de la TV. Sur un ordinateur connecté au même Wi-Fi, avec adb installé, lancez « adb connect » suivi de l\'adresse IP de la TV (Paramètres → Réseau), acceptez la question sur la TV, puis lancez :';
 }

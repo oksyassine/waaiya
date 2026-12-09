@@ -2350,6 +2350,10 @@
   "@onboardBodyDesktop": {
     "description": "Flutter only. Not reviewed yet except in English."
   },
+  "onboardBodyTv": "تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.",
+  "@onboardBodyTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
   "worshipUseLocation": "استخدم موقعي",
   "@worshipUseLocation": {
     "description": "Flutter only. Not reviewed yet except in English."
@@ -2510,6 +2514,10 @@
   "@stateTooSlowNoLinks": {
     "description": "Flutter only. Not reviewed yet except in English."
   },
+  "stateTooSlowTv": "هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.",
+  "@stateTooSlowTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
   "startNoSetupBodyNoLinks": "الإعداد لمرة واحدة لم يكتمل بعد. بدونه لا تستطيع واعية كتم الصوت الأصلي، فتسمع الموسيقى والصوت المُصفّى معًا.",
   "@startNoSetupBodyNoLinks": {
     "description": "Flutter only. Not reviewed yet except in English."
@@ -2525,6 +2533,10 @@
   },
   "keepRunningKilled": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.",
   "@keepRunningKilled": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "computerTv": "على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:",
+  "@computerTv": {
     "description": "Flutter only. Not reviewed yet except in English."
   }
 }

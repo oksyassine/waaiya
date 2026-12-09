@@ -638,6 +638,7 @@ class Capabilities {
     this.linkPage = false,
     this.linkSave = false,
     this.tray = false,
+    this.tv = false,
   });
 
   factory Capabilities.fromMap(Map<Object?, Object?> m) => Capabilities(
@@ -652,6 +653,7 @@ class Capabilities {
         linkPage: _bool(m['linkPage'], false),
         linkSave: _bool(m['linkSave'], false),
         tray: _bool(m['tray'], false),
+        tv: _bool(m['tv'], false),
       );
 
   static const android = Capabilities(
@@ -682,6 +684,8 @@ class Capabilities {
   /// An icon next to the clock (Windows' notification area) with Open, Start / Stop filtering and Quit: closing the
   /// window hides it there (desktop/windows/runner/tray.cpp, ui/lib/src/tray.dart).
   final bool tray;
+  /// A TV (Android TV / Google TV): used with a remote's arrows and watched from a distance.
+  final bool tv;
 
   Map<String, bool> toMap() => {
         'shizukuSetup': shizukuSetup,
@@ -695,6 +699,7 @@ class Capabilities {
         'linkPage': linkPage,
         'linkSave': linkSave,
         'tray': tray,
+        'tv': tv,
       };
 }
 
@@ -1028,6 +1033,7 @@ String? appLanguageOf(String? localeName) {
 class AppState {
   const AppState({
     this.platform = 'android',
+    this.tv = false,
     this.version = '',
     this.language = 'ar',
     this.settings = const WaaiyaSettings(),
@@ -1044,6 +1050,7 @@ class AppState {
   /// Tolerant: a missing or unknown key takes its default (keys are added, never renamed).
   factory AppState.fromMap(Map<Object?, Object?> m) => AppState(
         platform: _str(m['platform']) ?? 'android',
+        tv: _bool(m['tv'], false),
         version: _str(m['version']) ?? '',
         language: appLanguages.containsKey(_str(m['language'])) ? _str(m['language'])! : 'ar',
         settings: WaaiyaSettings.fromMap(_map(m['settings'])),
@@ -1058,6 +1065,9 @@ class AppState {
       );
 
   final String platform;
+
+  /// A TV (Android TV / Google TV): texts say "this TV", not "this phone".
+  final bool tv;
   final String version;
 
   /// One of [appLanguages]' tags ("ar" by default).
@@ -1094,6 +1104,7 @@ class AppState {
   }) =>
       AppState(
         platform: platform,
+        tv: tv,
         version: version,
         language: language ?? this.language,
         settings: settings ?? this.settings,

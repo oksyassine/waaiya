@@ -301,7 +301,8 @@ class KeepRunningCard extends StatelessWidget {
     final s = WaaiyaScope.of(context).state;
     final body = [
       if (s.setup.killedWhileFiltering) l.keepRunningKilled,
-      if (s.setup.batteryRestricted || s.setup.killedWhileFiltering) l.keepRunningBattery,
+      // a TV has no battery settings: only the "Android closed Waaiya" line there
+      if (!s.tv && (s.setup.batteryRestricted || s.setup.killedWhileFiltering)) l.keepRunningBattery,
       if (s.setup.notificationsOff) l.keepRunningNotifications,
     ].join('\n\n');
     return SectionCard(
@@ -597,7 +598,7 @@ Future<void> startFiltering(BuildContext context) async {
 (String, bool) filteringDetail(AppLocalizations l, AppState s) {
   final f = s.filter;
   final problem = switch (f.problem) {
-    FilterProblem.tooSlow => s.capabilities.links ? l.stateTooSlow : l.stateTooSlowNoLinks,
+    FilterProblem.tooSlow => s.tv ? l.stateTooSlowTv : s.capabilities.links ? l.stateTooSlow : l.stateTooSlowNoLinks,
     FilterProblem.notMuted => l.stateOnNotMuted,
     FilterProblem.helperMissing => l.stateOnHelperMissing,
     FilterProblem.muteFailing => l.stateOnMuteFailing,
@@ -685,6 +686,7 @@ class PowerSection extends StatelessWidget {
           child: PowerButton(
             on: on,
             starting: f.state == FilterState.starting,
+            autofocus: s.capabilities.tv, // a TV remote: the focus starts here, so OK starts filtering
             onTap: () {
               HapticFeedback.mediumImpact();
               on ? runAction(context, (b) => b.stopFilter()) : startFiltering(context);
@@ -788,11 +790,15 @@ class _PageIn extends StatelessWidget {
 /// The on/off control: its fill, ring and icon blend between off, starting (half) and on; it shrinks a little under
 /// the finger; a soft halo breathes twice when it turns on, then stays (never an endless animation).
 class PowerButton extends StatefulWidget {
-  const PowerButton({super.key, required this.on, required this.starting, required this.onTap});
+  const PowerButton(
+      {super.key, required this.on, required this.starting, required this.onTap, this.autofocus = false});
 
   final bool on;
   final bool starting;
   final VoidCallback onTap;
+
+  /// Take the focus when shown (a TV: driven by a remote).
+  final bool autofocus;
 
   @override
   State<PowerButton> createState() => _PowerButtonState();
@@ -800,6 +806,9 @@ class PowerButton extends StatefulWidget {
 
 class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStateMixin {
   late final AnimationController _glow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
+
+  /// Focused from a keyboard or a TV remote (not after a touch): a ring shows where the focus is.
+  bool _keyFocus = false;
 
   @override
   void initState() {
@@ -848,7 +857,7 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
           // a breath: the halo swells and settles; while on, a soft steady halo
           final breath = _glow.isAnimating ? math.sin(_glow.value * math.pi) : 0.0;
           final halo = (t >= 1 ? 0.22 : 0.0) + 0.28 * breath;
-          return DecoratedBox(
+          return Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
@@ -860,9 +869,14 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
                   ),
               ],
             ),
+            // a ring on the button's edge, in every state (off, starting, on), only for key focus
+            foregroundDecoration: _keyFocus
+                ? BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c.textPrimary, width: 4))
+                : null,
             child: Pressable(
               scale: 0.94,
               child: SizedBox.square(
+                key: _keyFocus ? const Key('power_focus_ring') : null,
                 dimension: 168,
                 child: Material(
                   key: const Key('power'),
@@ -874,6 +888,9 @@ class _PowerButtonState extends State<PowerButton> with SingleTickerProviderStat
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: widget.onTap,
+                    autofocus: widget.autofocus,
+                    onFocusChange: (f) => setState(() =>
+                        _keyFocus = f && FocusManager.instance.highlightMode == FocusHighlightMode.traditional),
                     child: Icon(Icons.power_settings_new_rounded,
                         size: 72, color: Color.lerp(c.textPrimary, c.onPrimary, t)),
                   ),

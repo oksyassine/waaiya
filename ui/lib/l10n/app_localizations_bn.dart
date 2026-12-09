@@ -1982,6 +1982,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'Waaiya এই কম্পিউটারের অ্যাপগুলোর শব্দ থেকে বাদ্যযন্ত্র সরিয়ে দেয়। কথা ও কুরআন তিলাওয়াত রেখে দেওয়া হয়। গানের কণ্ঠও সরিয়ে দেওয়া হয়।';
 
   @override
+  String get onboardBodyTv =>
+      'Waaiya এই টিভির অ্যাপগুলোর শব্দ থেকে বাদ্যযন্ত্র সরিয়ে দেয়। কথা ও কুরআন তিলাওয়াত রেখে দেওয়া হয়। গানের কণ্ঠও সরিয়ে দেওয়া হয়।';
+
+  @override
   String get worshipUseLocation => 'আমার অবস্থান ব্যবহার করুন';
 
   @override
@@ -2128,6 +2132,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই ফোন লাইভ শব্দ ফিল্টার করার জন্য বেশি ধীর, তাই শব্দ কেটে যায়।';
 
   @override
+  String get stateTooSlowTv =>
+      'এই টিভি লাইভ শব্দ ফিল্টার করার জন্য বেশি ধীর, তাই শব্দ কেটে যায়।';
+
+  @override
   String get startNoSetupBodyNoLinks =>
       'এককালীন সেটআপ এখনো হয়নি। এটি ছাড়া Waaiya আসল শব্দ নীরব করতে পারে না: আপনি মিউজিক ও ফিল্টার করা শব্দ একসাথে শুনবেন।';
 
@@ -2139,4 +2147,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'ফিল্টারিং চলার সময় Android Waaiya বন্ধ করে দিয়েছে, তাই শব্দ আর ফিল্টার হচ্ছিল না।';
+
+  @override
+  String get computerTv =>
+      'টিভিতে: টিভির ডেভেলপার অপশনে USB ডিবাগিং চালু করুন। একই Wi-Fi-তে থাকা, adb ইনস্টল করা একটি কম্পিউটারে “adb connect” এবং তারপর টিভির IP ঠিকানা চালান (সেটিংস → নেটওয়ার্ক), টিভিতে প্রশ্নটি মেনে নিন, তারপর চালান:';
 }

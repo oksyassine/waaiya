@@ -304,6 +304,7 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
     /** The contract's snapshot (docs/UI_CONTRACT.md). */
     private fun snapshot(): Map<String, Any?> = mapOf(
         "platform" to "android",
+        "tv" to activity.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK),
         // a page to show once (the tiles' "Open Waaiya", a notification): {page, id}; Flutter calls pageShown
         "navigate" to pageRequest?.let { (page, id) -> mapOf("page" to page, "id" to id) },
         "version" to BuildConfig.VERSION_NAME,
@@ -372,8 +373,11 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
             },
             "consentSkipped" to activity.hasProjectMediaAppOp(),
             // the phone may close Waaiya after a while (battery saver, OEM cleaners): the Filter page asks to lift it
+            // A TV has no battery: its "battery optimisation" is on with no page to turn it off, so only a real
+            // background restriction counts there
             "batteryRestricted" to runCatching {
-                !activity.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(activity.packageName) ||
+                (!activity.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK) &&
+                    !activity.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(activity.packageName)) ||
                     (Build.VERSION.SDK_INT >= 28 &&
                         activity.getSystemService(android.app.ActivityManager::class.java).isBackgroundRestricted)
             }.getOrDefault(false),
@@ -436,6 +440,9 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
         "capabilities" to mapOf(
             "shizukuSetup" to true, "adbSetup" to true, "captureConsent" to true,
             "screenBlur" to true, "links" to BuildConfig.LINKS, "womenSinging" to true,
+            // Android TV / Google TV: driven by a remote (no touch), watched from a distance
+            "tv" to ((activity.getSystemService(android.content.Context.UI_MODE_SERVICE) as? android.app.UiModeManager)
+                ?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION),
         ),
     )
 
