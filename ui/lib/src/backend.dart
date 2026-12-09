@@ -55,9 +55,21 @@ abstract final class SettingKeys {
   static const showNotificationText = 'show_notification_text';
   static const keepAtLock = 'keep_at_lock';
 
-  /// Phone silent for [prayerSilentMinutes] from each prayer time; media muted [prayerAdhanMinutes] at the adhan.
+  /// Phone silent from each prayer time for that prayer's minutes ([prayerSilentMinutes]: prayer key -> setting key);
+  /// media muted [prayerAdhanMinutes] at the adhan.
   static const prayerSilent = 'prayer_silent';
-  static const prayerSilentMinutes = 'prayer_silent_minutes';
+  static const prayerSilentMinutesFajr = 'prayer_silent_minutes_fajr';
+  static const prayerSilentMinutesDhuhr = 'prayer_silent_minutes_dhuhr';
+  static const prayerSilentMinutesAsr = 'prayer_silent_minutes_asr';
+  static const prayerSilentMinutesMaghrib = 'prayer_silent_minutes_maghrib';
+  static const prayerSilentMinutesIsha = 'prayer_silent_minutes_isha';
+  static const prayerSilentMinutes = {
+    'fajr': prayerSilentMinutesFajr,
+    'dhuhr': prayerSilentMinutesDhuhr,
+    'asr': prayerSilentMinutesAsr,
+    'maghrib': prayerSilentMinutesMaghrib,
+    'isha': prayerSilentMinutesIsha,
+  };
   static const prayerAdhanMute = 'prayer_adhan_mute';
   static const prayerAdhanMinutes = 'prayer_adhan_minutes';
 
@@ -81,7 +93,11 @@ abstract final class SettingKeys {
   static const Map<String, (int, int)> ranges = {
     blurStrictness: (0, 2),
     blurStrength: (0, 3),
-    prayerSilentMinutes: (5, 90),
+    prayerSilentMinutesFajr: (5, 90),
+    prayerSilentMinutesDhuhr: (5, 90),
+    prayerSilentMinutesAsr: (5, 90),
+    prayerSilentMinutesMaghrib: (5, 90),
+    prayerSilentMinutesIsha: (5, 90),
     prayerAdhanMinutes: (1, 30),
     prayerMethod: (0, 15),
     prayerAsr: (0, 1),
@@ -110,7 +126,11 @@ abstract final class SettingKeys {
     keepSinging: false,
     showNotificationText: false,
     prayerSilent: false,
-    prayerSilentMinutes: 20,
+    prayerSilentMinutesFajr: 20,
+    prayerSilentMinutesDhuhr: 20,
+    prayerSilentMinutesAsr: 20,
+    prayerSilentMinutesMaghrib: 20,
+    prayerSilentMinutesIsha: 20,
     prayerAdhanMute: false,
     prayerAdhanMinutes: 5,
     prayerPlace: '',
@@ -165,7 +185,7 @@ class WaaiyaSettings {
     this.blurOffApps = const [],
     this.keepSinging = false,
     this.prayerSilent = false,
-    this.prayerSilentMinutes = 20,
+    this.prayerSilentMinutes = const {},
     this.prayerAdhanMute = false,
     this.prayerAdhanMinutes = 5,
     this.prayerPlace = '',
@@ -196,7 +216,9 @@ class WaaiyaSettings {
         blurOffApps: _csv(m[SettingKeys.blurOffApps]),
         keepSinging: _bool(m[SettingKeys.keepSinging], false),
         prayerSilent: _bool(m[SettingKeys.prayerSilent], false),
-        prayerSilentMinutes: _intOr(m[SettingKeys.prayerSilentMinutes], 20).clamp(5, 90),
+        prayerSilentMinutes: {
+          for (final e in SettingKeys.prayerSilentMinutes.entries) e.key: _intOr(m[e.value], 20).clamp(5, 90),
+        },
         prayerAdhanMute: _bool(m[SettingKeys.prayerAdhanMute], false),
         prayerAdhanMinutes: _intOr(m[SettingKeys.prayerAdhanMinutes], 5).clamp(1, 30),
         prayerPlace: _str(m[SettingKeys.prayerPlace]) ?? '',
@@ -237,7 +259,9 @@ class WaaiyaSettings {
   final List<String> blurOffApps;
   final bool keepSinging;
   final bool prayerSilent;
-  final int prayerSilentMinutes;
+
+  /// By prayer key ("fajr" ... "isha"); read it with [silentMinutes].
+  final Map<String, int> prayerSilentMinutes;
   final bool prayerAdhanMute;
   final int prayerAdhanMinutes;
   final String prayerPlace;
@@ -249,6 +273,9 @@ class WaaiyaSettings {
   final int protectDelayMinutes;
 
   bool get isMan => gender == 'man';
+
+  /// Minutes silent from [prayer]'s time (20 until chosen).
+  int silentMinutes(String prayer) => prayerSilentMinutes[prayer] ?? 20;
   /// The blur runs (Android: while filtering is on): switched on, with something to cover.
   bool get blurOn => blurEnabled && (blurWomen || blurNudity);
 
@@ -271,7 +298,7 @@ class WaaiyaSettings {
         SettingKeys.blurOffApps: blurOffApps.join(','),
         SettingKeys.keepSinging: keepSinging,
         SettingKeys.prayerSilent: prayerSilent,
-        SettingKeys.prayerSilentMinutes: prayerSilentMinutes,
+        for (final e in SettingKeys.prayerSilentMinutes.entries) e.value: silentMinutes(e.key),
         SettingKeys.prayerAdhanMute: prayerAdhanMute,
         SettingKeys.prayerAdhanMinutes: prayerAdhanMinutes,
         SettingKeys.prayerPlace: prayerPlace,

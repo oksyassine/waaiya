@@ -240,7 +240,7 @@ this file, `ui/lib/src/backend.dart`, `ui/lib/src/channel_backend.dart`,
 ## 0.2.13 features (docs/FEATURES_CONTRACT.md)
 
 - Settings added: `filter_off_apps`, `blur_off_apps` (comma-separated), `keep_singing`, `prayer_silent`,
-  `prayer_silent_minutes` (5..90), `prayer_adhan_mute`, `prayer_adhan_minutes` (1..30), `prayer_place`,
+  `prayer_silent_minutes_fajr` .. `_isha` (5..90, one per prayer), `prayer_adhan_mute`, `prayer_adhan_minutes` (1..30), `prayer_place`,
   `prayer_method` (0..15), `prayer_asr` (0..1), `prayer_sms_reply`, `prayer_sms_delay_seconds` (3..60),
   `prayer_sms_text`, `protect_delay_minutes` (0..1440). `SettingKeys.ranges` holds every
   integer range.

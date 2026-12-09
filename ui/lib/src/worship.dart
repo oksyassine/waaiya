@@ -342,13 +342,15 @@ class _WorshipCardState extends State<WorshipCard> {
             value: st.prayerSilent,
             onChanged: w.placeValid || st.prayerSilent ? (v) => v ? _turnOnSilent() : set(SettingKeys.prayerSilent, v) : null,
           ),
+          // each prayer has its own minutes
           if (st.prayerSilent)
-            ValueRow(
-              key: const Key('worship_silent_minutes'),
-              label: l.worshipSilentMinutes(st.prayerSilentMinutes),
-              action: l.change,
-              onPressed: () => chooseMinutes(SettingKeys.prayerSilentMinutes, worshipSilentMinutes, st.prayerSilentMinutes),
-            ),
+            for (final MapEntry(key: prayer, value: key) in SettingKeys.prayerSilentMinutes.entries)
+              ValueRow(
+                key: Key('worship_silent_minutes_$prayer'),
+                label: '${worshipPrayerName(l, prayer)}: ${l.worshipMinutesOption(st.silentMinutes(prayer))}',
+                action: l.change,
+                onPressed: () => chooseMinutes(key, worshipSilentMinutes, st.silentMinutes(prayer)),
+              ),
           SettingSwitch(
             key: const Key('worship_mute'),
             id: 'switch_worship_mute',

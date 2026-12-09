@@ -110,7 +110,7 @@ object WorshipAlarms {
         val place = WorshipCities.place(st.prayerPlace, Worship.cities(ctx))
         val prayers = place?.let { prayersAround(Instant.ofEpochMilli(now), it, st.prayerMethod, st.prayerAsr) }
             ?: emptyList()
-        val opts = if (place == null) WorshipSchedule.Options(false, 0, false, 0) else options(st)
+        val opts = if (place == null) WorshipSchedule.Options(false, emptyMap(), false, 0) else options(st)
         val plan = WorshipSchedule.plan(now, prayers, opts, load(ctx))
         var state = plan.state
         val c = Lang.wrap(ctx)

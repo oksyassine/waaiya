@@ -4,8 +4,8 @@ package org.waaiya.app
  * When "Reply to calls by SMS during prayer" sends an SMS, without Android classes (WorshipSmsRulesTest).
  * [WorshipSms] feeds it the phone's call state and sends.
  *
- * - Only inside a prayer window: from each prayer time for Settings.prayerSilentMinutes (the silence window,
- *   whether or not the silence itself is on).
+ * - Only inside a prayer window: from each prayer time for that prayer's Settings.prayerSilentMinutes (the
+ *   silence window, whether or not the silence itself is on).
  * - Only to a call that is still ringing after the chosen seconds: a call answered, rejected or ended before that
  *   gets nothing.
  * - Never to a hidden or unknown number, a short code (fewer than 7 digits) or a name instead of a number.
@@ -14,8 +14,8 @@ package org.waaiya.app
  */
 object WorshipSmsRules {
     /** The prayer window around [now]: the prayer time it started at (its key), or null outside every window. */
-    fun window(now: Long, prayers: List<WorshipSchedule.PrayerTime>, minutes: Int): Long? =
-        prayers.lastOrNull { it.at <= now && now < it.at + minutes * 60_000L }?.at
+    fun window(now: Long, prayers: List<WorshipSchedule.PrayerTime>, minutes: Map<String, Int>): Long? =
+        prayers.lastOrNull { it.at <= now && now < it.at + (minutes[it.prayer] ?: 0) * 60_000L }?.at
 
     /** The number in a comparable form (`+` and digits), or null when no SMS may go to it. */
     fun normalize(number: String?): String? {
