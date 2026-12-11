@@ -33,7 +33,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardWhy =>
-      'هذا يحدّد فقط الخيارات الاختيارية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.';
+      'لا يحدّد هذا إلا الخيارات الإضافية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.';
 
   @override
   String get stateOnTitle => 'التصفية تعمل';
@@ -46,7 +46,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stateOnDetail(int delayMs) {
-    return 'تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو $delayMs ميلي ثانية (1000 ميلي ثانية = ثانية واحدة).';
+    return 'تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو $delayMs ميلي ثانية (الثانية الواحدة 1000 ميلي ثانية).';
   }
 
   @override
@@ -109,7 +109,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get step2Body =>
-      'يعمل Shizuku عبر الـ Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.';
+      'يعمل Shizuku عبر شبكة Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.';
 
   @override
   String get step2Action => 'فتح Shizuku';
@@ -122,7 +122,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get step2Denied =>
-      'تم ضبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.';
+      'ضُبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.';
 
   @override
   String get step3Title => 'امنح الإذن';
@@ -190,7 +190,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get copy => 'نسخ';
 
   @override
-  String get copied => 'تم النسخ';
+  String get copied => 'نُسخ';
 
   @override
   String get computerNote =>
@@ -219,7 +219,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingStereoBody =>
-      'مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من الستيريو، يعود إلى المونو من تلقاء نفسه.';
+      'مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من أن يعالج الستيريو، يعود إلى المونو من تلقاء نفسه.';
 
   @override
   String get settingSingingTitle => 'كتم غناء النساء';
@@ -305,7 +305,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkListen => 'استماع بلا موسيقى';
 
   @override
-  String get linkAudioOnly => 'لا يمكن فتح صورة هذا المقطع بعد: صوته فقط.';
+  String get linkAudioOnly => 'لا يُفتح من هذا المقطع بعد إلا صوته.';
 
   @override
   String get linkDownloading => 'جارٍ التنزيل…';
@@ -348,7 +348,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get linkLive => 'لا يمكن حفظ البث المباشر.';
 
   @override
-  String get linkBusy => 'يجري حفظ مقطع آخر، يرجى الانتظار حتى ينتهي.';
+  String get linkBusy => 'يجري حفظ مقطع آخر. انتظر حتى ينتهي.';
 
   @override
   String get linkInvalid => 'الصق رابط ويب (يبدأ بـ https://).';
@@ -508,7 +508,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideBody =>
-      'تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (تم العثور على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بالـ Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.';
+      'تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (عُثر على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بشبكة Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.';
 
   @override
   String get wsetupRouteTitle => 'الإعداد على هذا الهاتف';
@@ -591,7 +591,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wizPairBodyPaired =>
-      'سبق إقران واعية بهذا الهاتف: لا حاجة لأي رمز. اضغط الزر وتكمل واعية وحدها.';
+      'سبق إقران واعية بهذا الهاتف: لا حاجة إلى أي رمز. اضغط الزر وتكمل واعية وحدها.';
 
   @override
   String get wizPairAction => 'متابعة';
@@ -666,7 +666,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helperModeNote =>
-      'هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات: مساعد واعية يقوم بالعمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.';
+      'هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات، لذلك يتولى مساعد واعية العمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.';
 
   @override
   String get helperTipXiaomi =>
@@ -730,7 +730,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wsetupWaitingConnect =>
-      'تم الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.';
+      'اكتمل الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.';
 
   @override
   String get wsetupNotPaired =>
@@ -742,7 +742,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wsetupGrantFailed =>
-      'تم الاتصال، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).';
+      'اتصلت واعية، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).';
 
   @override
   String get wsetupTimeout =>
@@ -933,7 +933,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stateCaptureCancelled =>
-      'أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. تحتاج واعية أن تختار «بدء» هناك لاستقبال الصوت. لا يُسجَّل شيء ولا يُرسَل.';
+      'أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. لتستقبل واعية الصوت، اختر «بدء» هناك. لا يُسجَّل شيء ولا يُرسَل.';
 
   @override
   String get startNoSetupTitle => 'ستبقى الموسيقى مسموعة';
@@ -1080,7 +1080,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worshipSmsDefault =>
-      'إنه وقت الصلاة، لا أستطيع الرد الآن. سأعاود الاتصال بك.';
+      'حان وقت الصلاة، فلا أستطيع الرد الآن. سأعاود الاتصال بك.';
 
   @override
   String get updateTitle => 'تحديثات التطبيق';
@@ -1289,7 +1289,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingStereoBodyDesktop =>
-      'مُطفأ: صوت أحادي (مونو)، يُثقل الحاسوب أقل. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الحاسوب أبطأ من الستيريو، يعود إلى المونو من تلقاء نفسه.';
+      'مُطفأ: صوت أحادي (مونو)، يُثقل الحاسوب أقل. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الحاسوب أبطأ من أن يعالج الستيريو، يعود إلى المونو من تلقاء نفسه.';
 
   @override
   String get linkEntryBodyDesktop =>
@@ -1324,7 +1324,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get singingKeepBody =>
-      'تُزال الآلات الموسيقية وتبقى أصوات الغناء، فالمحاضرة التي تحتها نشيد يبقى معها صوت النشيد أيضًا؛ وقبول ذلك من عدمه راجعٌ إليك.';
+      'تُزال الآلات الموسيقية وتبقى أصوات الغناء، فالمحاضرة التي تحتها نشيد يبقى معها صوت النشيد أيضًا؛ وقبول ذلك من عدمه راجع إليك.';
 
   @override
   String get singingKeepNoModel =>
@@ -1459,7 +1459,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worshipPlaceNoMatch =>
-      'لم توجد مدينة بهذا الاسم. يمكنك إدخال الإحداثيات بدلًا من ذلك.';
+      'لم يُعثر على مدينة بهذا الاسم. يمكنك إدخال الإحداثيات بدلًا من ذلك.';
 
   @override
   String get worshipPlaceCustom => 'إدخال الإحداثيات';
@@ -1671,7 +1671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worshipSmsBody =>
-      'في دقائق الصمت بعد وقت كل صلاة، يتلقى المتصل الذي يُترك هاتفه يرنّ رسالة واحدة. مرة لكل رقم في كل صلاة، ولا تُرسل أبدًا إلى الأرقام المخفية أو القصيرة.';
+      'في دقائق الصمت بعد وقت كل صلاة، يتلقى المتصل رسالة واحدة إذا تُركت مكالمته ترنّ. مرة لكل رقم في كل صلاة، ولا تُرسل أبدًا إلى الأرقام المخفية أو القصيرة.';
 
   @override
   String worshipSmsDelay(Object seconds) {
@@ -1716,7 +1716,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worshipWhyExact =>
-      'للعمل في الوقت تمامًا، اسمح لواعية بضبط «المنبّهات والتذكيرات» في الصفحة التالية. وبدونه قد تتأخر التغييرات حتى 10 دقائق.';
+      'للعمل في الوقت المحدد تمامًا، اسمح لواعية بضبط «المنبّهات والتذكيرات» في الصفحة التالية. وبدونه قد تتأخر التغييرات حتى 10 دقائق.';
 
   @override
   String get worshipWhyNotifications =>
@@ -1839,7 +1839,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get protectPinBad => 'استعمل من 4 إلى 8 أرقام.';
 
   @override
-  String get protectPinDiffer => 'الرقم السريان الجديدان غير متطابقين.';
+  String get protectPinDiffer => 'الرقمان السريان الجديدان غير متطابقين.';
 
   @override
   String protectPinWrong(Object count) {
@@ -1878,7 +1878,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String protectWaitBody(Object time, Object what) {
-    return '$what لن يحدث الآن. عند $time، إن بقيتَ تريده، أكِّده في «الإعدادات» خلال 15 دقيقة. وإن لم تفعل شيئًا فلن يتغيّر شيء.';
+    return '$what: لن يحدث هذا الآن. عند $time، إن بقيتَ تريده، أكِّده في «الإعدادات» خلال 15 دقيقة. وإن لم تفعل شيئًا فلن يتغيّر شيء.';
   }
 
   @override
@@ -2017,7 +2017,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifTextBody =>
-      'يُخفي أندرويد محتوى الإشعارات ما دام أي تطبيق يسجّل الشاشة كلها، والتصفية تُعدّ من ذلك. عند التفعيل: ترفع واعية هذه الحماية أثناء التصفية فقط، فتقرأ إشعاراتك. وما دامت مرفوعة، يمكن لمشاركة شاشة أخرى في الوقت نفسه أن تُظهر إشعاراتك ورموزك للآخرين أيضًا.';
+      'يُخفي أندرويد محتوى الإشعارات ما دام أي تطبيق يسجّل الشاشة كلها، والتصفية تُعدّ من ذلك. عند التفعيل: ترفع واعية هذه الحماية أثناء التصفية فقط، فتقرأ إشعاراتك. وما دامت مرفوعة، قد تُظهر مشاركة شاشة أخرى في الوقت نفسه إشعاراتك ورموزك للآخرين أيضًا.';
 
   @override
   String get notifTextNextStart =>
@@ -2048,7 +2048,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifTextForced =>
-      'مفعّل: على هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. لذلك ترفع واعية هذه الحماية أثناء التصفية، فيظهر نص الإشعارات أيضًا. وما دامت مرفوعة، يمكن لمشاركة شاشة أخرى في الوقت نفسه أن تُظهر إشعاراتك ورموزك للآخرين أيضًا.';
+      'مفعّل: على هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. لذلك ترفع واعية هذه الحماية أثناء التصفية، فيظهر نص الإشعارات أيضًا. وما دامت مرفوعة، قد تُظهر مشاركة شاشة أخرى في الوقت نفسه إشعاراتك ورموزك للآخرين أيضًا.';
 
   @override
   String get oneAppTitle => 'عند التشغيل: «مشاركة تطبيق واحد» ثم واعية';
@@ -2077,27 +2077,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get keepRunningBattery =>
-      'قد يغلق هذا الهاتف واعية بعد مدة لتوفير البطارية، فيتوقف الترشيح. في إعدادات واعية، تحت «البطارية»، اختر «غير مقيَّد». وفي شاومي وريدمي وبوكو: «بلا قيود»، وفعّل «التشغيل التلقائي» أيضًا.';
+      'قد يغلق هذا الهاتف واعية بعد مدة لتوفير البطارية، فتتوقف التصفية. في إعدادات واعية، تحت «البطارية»، اختر «غير مقيَّد». وفي شاومي وريدمي وبوكو: «بلا قيود»، وفعّل «التشغيل التلقائي» أيضًا.';
 
   @override
   String get keepRunningNotifications =>
-      'إشعارات واعية متوقفة، فلا تستطيع إخبارك حين يتوقف الترشيح. فعّلها في إعدادات واعية.';
+      'إشعارات واعية متوقفة، فلا تستطيع إخبارك حين تتوقف التصفية. فعّلها في إعدادات واعية.';
 
   @override
   String get keepRunningOpen => 'افتح إعدادات واعية';
 
   @override
-  String get lockAskTitle => 'هل يستمر الترشيح عند قفل الشاشة؟';
+  String get lockAskTitle => 'هل تستمر التصفية عند قفل الشاشة؟';
 
   @override
-  String get lockTitle => 'استمرار الترشيح عند قفل الشاشة';
+  String get lockTitle => 'استمرار التصفية عند قفل الشاشة';
 
   @override
   String get lockBody =>
-      'في هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف الترشيح عند كل قفل للشاشة. تستطيع واعية منع ذلك برفع «حماية مشاركة الشاشة» في أندرويد أثناء الترشيح، وتعيدها حين يتوقف. وما دامت مرفوعة، فقد تُظهر مشاركة شاشة أخرى في الوقت نفسه (مكالمة فيديو مثلًا) إشعاراتك أيضًا. يسري التغيير عند التشغيل التالي.';
+      'في هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. تستطيع واعية منع ذلك برفع «حماية مشاركة الشاشة» في أندرويد أثناء التصفية، وتعيدها حين يتوقف. وما دامت مرفوعة، فقد تُظهر مشاركة شاشة أخرى في الوقت نفسه (مكالمة فيديو مثلًا) إشعاراتك أيضًا. يسري التغيير عند التشغيل التالي.';
 
   @override
-  String get lockYes => 'استمر في الترشيح';
+  String get lockYes => 'استمر في التصفية';
 
   @override
   String get lockNo => 'أوقفه عند كل قفل';
@@ -2115,7 +2115,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String protectDelayLongAsk(String value) {
-    return 'هل تختار انتظارًا مدته $value؟ من الآن، يحتاج إيقاف الترشيح أو أي حماية إلى انتظار $value، وكذلك تقصير هذا الانتظار.';
+    return 'هل تختار انتظارًا مدته $value؟ من الآن، يحتاج إيقاف التصفية أو أي حماية إلى انتظار $value، وكذلك تقصير هذا الانتظار.';
   }
 
   @override

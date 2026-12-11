@@ -8,12 +8,12 @@
     <string name="onboard_question">أنا</string>
     <string name="gender_man">رجل</string>
     <string name="gender_woman">امرأة</string>
-    <string name="onboard_why">هذا يحدّد فقط الخيارات الاختيارية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.</string>
+    <string name="onboard_why">لا يحدّد هذا إلا الخيارات الإضافية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.</string>
 
     <string name="state_on_title">التصفية تعمل</string>
     <string name="state_off_title">التصفية متوقفة</string>
     <string name="state_starting">جارٍ التشغيل…</string>
-    <string name="state_on_detail">تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو %1$d ميلي ثانية (1000 ميلي ثانية = ثانية واحدة).</string>
+    <string name="state_on_detail">تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو %1$d ميلي ثانية (الثانية الواحدة 1000 ميلي ثانية).</string>
     <string name="state_off_detail">اضغط الزر للتشغيل.</string>
     <string name="state_model_failed">تعذّر تحميل المرشِّح، فكُتم الصوت بدل أن يُسمع دون تصفية.</string>
     <string name="state_capture_denied">يلزم إذن الميكروفون لاستقبال صوت التطبيقات الأخرى.</string>
@@ -32,11 +32,11 @@
     <string name="step1_body">تطبيق مساعد مجاني من متجر Play.</string>
     <string name="step1_action">تحميل Shizuku</string>
     <string name="step2_title">شغّل Shizuku</string>
-    <string name="step2_body">يعمل Shizuku عبر الـ Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.</string>
+    <string name="step2_body">يعمل Shizuku عبر شبكة Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.</string>
     <string name="step2_action">فتح Shizuku</string>
     <string name="step2_update">تحديث Shizuku</string>
     <string name="step2_too_old">نسخة Shizuku قديمة. حدّثها من متجر Play.</string>
-    <string name="step2_denied">تم ضبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.</string>
+    <string name="step2_denied">ضُبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.</string>
     <string name="step3_title">امنح الإذن</string>
     <string name="step3_body">ضغطة واحدة، ثم اختر «سماح».</string>
     <string name="step3_action">منح الإذن</string>
@@ -55,7 +55,7 @@
     <string name="computer_web">الأسهل: افتح على حاسوب الصفحة waaiya.mssid.org/usb في متصفح Chrome أو Edge، وفعّل تصحيح أخطاء USB، ثم وصّل الهاتف بكابل. لا حاجة إلى تثبيت شيء، وتعمل على أندرويد 10 أيضًا. أو إن كان adb مثبّتًا:</string>
     <string name="computer_body">فعّل تصحيح أخطاء USB، ثم وصّل الهاتف ونفّذ:</string>
     <string name="copy">نسخ</string>
-    <string name="copied">تم النسخ</string>
+    <string name="copied">نُسخ</string>
     <string name="computer_note">السطر الثاني اختياري: يوقف سؤال مشاركة الشاشة عند كل تشغيل.</string>
 
     <string name="settings_title">الإعدادات</string>
@@ -64,7 +64,7 @@
     <string name="setting_hold_silence_title">إبقاء التطبيقات صامتة إذا توقفت التصفية من تلقاء نفسها</string>
     <string name="setting_hold_silence_body">مستحسن. إذا أنهى أندرويد التصفية (لا أنت)، تبقى التطبيقات الأخرى صامتة حتى تشغّلها من جديد أو تضغط «إيقاف»، بدل أن تُسمع الموسيقى دون تصفية. يحتاج إلى الإعداد لمرة واحدة.</string>
     <string name="setting_stereo_title">صوت ستيريو</string>
-    <string name="setting_stereo_body">مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من الستيريو، يعود إلى المونو من تلقاء نفسه.</string>
+    <string name="setting_stereo_body">مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من أن يعالج الستيريو، يعود إلى المونو من تلقاء نفسه.</string>
     <string name="setting_singing_title">كتم غناء النساء</string>
     <string name="setting_singing_body">مثلًا: تُكتم أغنية تغنّيها امرأة، أما امرأة تُلقي درسًا أو كلمة فيبقى صوتها مسموعًا.</string>
     <string name="setting_singing_no_model">هذه النسخة بلا كاشف للغناء، لذا تُكتم كل الأصوات ما دام هذا الخيار مفعّلًا.</string>
@@ -98,7 +98,7 @@
     <string name="link_watch">مشاهدة بلا موسيقى</string>
     <string name="link_save">حفظ بلا موسيقى</string>
     <string name="link_listen">استماع بلا موسيقى</string>
-    <string name="link_audio_only">لا يمكن فتح صورة هذا المقطع بعد: صوته فقط.</string>
+    <string name="link_audio_only">لا يُفتح من هذا المقطع بعد إلا صوته.</string>
     <string name="link_downloading">جارٍ التنزيل…</string>
     <string name="link_filtering">جارٍ إزالة الموسيقى…</string>
     <string name="link_cancel">إلغاء</string>
@@ -113,7 +113,7 @@
     <string name="link_share_note">لا تشارك إلا المقاطع التي يحق لك مشاركتها.</string>
     <string name="link_channel">حفظ الروابط</string>
     <string name="link_live">لا يمكن حفظ البث المباشر.</string>
-    <string name="link_busy">يجري حفظ مقطع آخر، يرجى الانتظار حتى ينتهي.</string>
+    <string name="link_busy">يجري حفظ مقطع آخر. انتظر حتى ينتهي.</string>
     <string name="link_invalid">الصق رابط ويب (يبدأ بـ https://).</string>
     <string name="link_login">لم يعرض الموقع هذا المقطع دون حساب. المنشورات العامة تُفتح عادةً: حاول مرة أخرى بعد بضع دقائق. أما المنشورات الخاصة فلا يمكن فتحها.</string>
     <string name="link_unsupported">هذا الموقع غير مدعوم.</string>
@@ -164,7 +164,7 @@
     <string name="guide_open_dev">خيارات المطور</string>
     <string name="guide_open_shizuku">فتح Shizuku</string>
     <string name="guide_close">إغلاق</string>
-    <string name="guide_body">تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (تم العثور على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بالـ Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.</string>
+    <string name="guide_body">تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (عُثر على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بشبكة Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.</string>
     <!-- One-time setup on the phone itself (WirelessSetup.kt): Android's Wireless debugging, no Shizuku, no computer. -->
     <string name="wsetup_route_title">الإعداد على هذا الهاتف</string>
     <string name="wsetup_route_body">أربع خطوات قصيرة، مرة واحدة فقط. دون تطبيق إضافي ودون حاسوب. تضع واعية علامة على كل خطوة عند إتمامها.</string>
@@ -188,7 +188,7 @@
     <string name="wiz_wd_action">افتح خيارات المطور</string>
     <string name="wiz_pair_title">اكتب رمز الإقران</string>
     <string name="wiz_pair_body">اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها، ثم على ‏«إقران الجهاز باستخدام رمز الإقران»‏. اكتب الأرقام الستة في إشعار واعية، وتكمل واعية الباقي.</string>
-    <string name="wiz_pair_body_paired">سبق إقران واعية بهذا الهاتف: لا حاجة لأي رمز. اضغط الزر وتكمل واعية وحدها.</string>
+    <string name="wiz_pair_body_paired">سبق إقران واعية بهذا الهاتف: لا حاجة إلى أي رمز. اضغط الزر وتكمل واعية وحدها.</string>
     <string name="wiz_pair_action">متابعة</string>
     <string name="wiz_again">أعد تنفيذ الإعداد</string>
     <string name="setup_shizuku_ready_title">عبر Shizuku، وهو يعمل الآن</string>
@@ -211,7 +211,7 @@
     <string name="helper_missing_body">هذا الهاتف لا يحتفظ بأذونات واعية، لذلك تستعمل واعية مساعدها. يتوقف المساعد عند إعادة تشغيل الهاتف وعند تحديث واعية. اتصل بشبكة Wi-Fi، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏ في ‏«خيارات المطور»‏، ثم اضغط ‏«تشغيل مساعد واعية»‏.</string>
     <string name="helper_channel">مساعد واعية</string>
     <string name="helper_starting">جارٍ تشغيل المساعد…</string>
-    <string name="helper_mode_note">هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات: مساعد واعية يقوم بالعمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.</string>
+    <string name="helper_mode_note">هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات، لذلك يتولى مساعد واعية العمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.</string>
     <string name="helper_tip_xiaomi">اختياري، للاحتفاظ بالأذونات نهائيًا (دون مساعد بعد إعادة التشغيل): فعّل في ‏«خيارات المطور»‏ ‏«تصحيح أخطاء USB (إعدادات الأمان)»‏ (يطلب تسجيل الدخول إلى حساب شاومي)، ثم أعد الإعداد.</string>
     <string name="helper_tip_coloros">اختياري، للاحتفاظ بالأذونات نهائيًا (دون مساعد بعد إعادة التشغيل): فعّل في ‏«خيارات المطور»‏ ‏«تعطيل مراقبة الأذونات»‏ (في أحدث الإصدارات ‏«تعطيل تحسين النظام»‏؛ وقد لا يظهر إلا إذا كانت لغة الهاتف الإنجليزية: Disable permission monitoring أو Disable system optimization)، ثم أعد الإعداد.</string>
     <string name="state_on_helper_missing">الصوت الأصلي لم يُكتم، ولذلك تسمع الموسيقى مع الصوت المُصفّى: مساعد واعية متوقف. اتصل بشبكة Wi-Fi، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ثم اضغط ‏«تشغيل مساعد واعية»‏.</string>
@@ -229,10 +229,10 @@
     <string name="wsetup_code_waiting">وصل الرمز. في انتظار شاشة ‏«إقران الجهاز باستخدام رمز الإقران»‏: اتركها مفتوحة.</string>
     <string name="wsetup_wrong_code">لم يُقبل هذا الرمز. تحقّق من الأرقام الستة الظاهرة على الشاشة وأدخلها مرة أخرى. إذا أُغلقت شاشة الإقران فافتحها من جديد، فالرمز يتغيّر.</string>
     <string name="wsetup_pairing_failed">لم ينجح الإقران. أغلق شاشة الإقران، وافتح ‏«إقران الجهاز باستخدام رمز الإقران»‏ مرة أخرى وأدخل الرمز الجديد.</string>
-    <string name="wsetup_waiting_connect">تم الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.</string>
+    <string name="wsetup_waiting_connect">اكتمل الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.</string>
     <string name="wsetup_not_paired">لم يعد هذا الهاتف يعرف واعية (أُزيل الإقران أو انتهت مدته). افتح ‏«إقران الجهاز باستخدام رمز الإقران»‏ وأدخل الرمز.</string>
     <string name="wsetup_connect_failed">تعذّر الاتصال بـ ‏«تصحيح الأخطاء اللاسلكي»‏. أوقفه ثم فعّله مرة أخرى، وستعيد واعية المحاولة وحدها.</string>
-    <string name="wsetup_grant_failed">تم الاتصال، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).</string>
+    <string name="wsetup_grant_failed">اتصلت واعية، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).</string>
     <string name="wsetup_timeout">توقّف الإعداد بعد 10 دقائق دون أن يكتمل. يمكنك المحاولة مرة أخرى.</string>
     <string name="wsetup_code_unreadable">اكتب الأرقام الستة لرمز الإقران.</string>
     <string name="wsetup_code_hint">رمز من 6 أرقام</string>
@@ -287,14 +287,14 @@
     <string name="state_blocked_silenced">كُتم لعدم السماح بالتصفية: %1$s.</string>
     <string name="state_blocked_unfiltered">يُسمع دون تصفية لعدم السماح بها: %1$s.</string>
     <string name="state_capture_failed">لم يُعطِ أندرويد واعية صوت التطبيقات الأخرى. اضغط الزر للتشغيل من جديد.</string>
-    <string name="state_capture_cancelled">أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. تحتاج واعية أن تختار «بدء» هناك لاستقبال الصوت. لا يُسجَّل شيء ولا يُرسَل.</string>
+    <string name="state_capture_cancelled">أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. لتستقبل واعية الصوت، اختر «بدء» هناك. لا يُسجَّل شيء ولا يُرسَل.</string>
     <string name="start_no_setup_title">ستبقى الموسيقى مسموعة</string>
     <string name="start_no_setup_body">الإعداد لمرة واحدة لم يكتمل بعد. بدونه لا تستطيع واعية كتم الصوت الأصلي، فتسمع الموسيقى والصوت المُصفّى معًا.\n\nخيار «فتح رابط» يعمل دون أي إعداد.</string>
     <string name="start_no_setup_setup">أكمل الإعداد</string>
     <string name="start_no_setup_anyway">شغّل على أي حال</string>
     <string name="notif_not_muted">تعمل، لكن الموسيقى ما زالت مسموعة: أكمل الإعداد في واعية</string>
     <string name="notif_mute_failing">تعذّر كتم الصوت الأصلي للتطبيق الذي يعمل الآن</string>
-    <string name="notif_too_slow">هذا الهاتف أبطأ من التصفية المباشرة: الصوت يتقطّع</string>
+    <string name="notif_too_slow">هذا الهاتف أبطأ من أن يصفّي الصوت مباشرة، فالصوت يتقطّع</string>
     <string name="diag_button">مشكلة؟ تقرير التشخيص</string>
     <string name="diag_title">تقرير التشخيص</string>
     <string name="diag_note">ما تراه واعية على هذا الهاتف. انسخه أو شاركه مع من يساعدك. لا ترسله واعية من تلقاء نفسها: أنت تختار من يستلمه.</string>
@@ -397,8 +397,8 @@
     <string name="notif_worship_mute_end_title">عاد صوت الوسائط</string>
     <string name="notif_worship_mute_end_text">مستوى صوت الوسائط كما كان.</string>
     <string name="notif_worship_mute_left">غيّرتَ صوت الوسائط بنفسك، فتركته واعية كما هو.</string>
-    <string name="worship_sms_default">إنه وقت الصلاة، لا أستطيع الرد الآن. سأعاود الاتصال بك.</string>
-    <string name="notif_worship_sms_title">تم الرد برسالة</string>
+    <string name="worship_sms_default">حان وقت الصلاة، فلا أستطيع الرد الآن. سأعاود الاتصال بك.</string>
+    <string name="notif_worship_sms_title">ردّت واعية برسالة</string>
     <string name="notif_worship_sms_text">أُرسل ردّ وقت الصلاة إلى {number}.</string>
     <string name="notif_protect_channel">الانتظار قبل الإيقاف</string>
     <string name="notif_protect_what_stop">إيقاف التصفية</string>
@@ -447,10 +447,10 @@
     <string name="music_check_label">واعية: فحص الموسيقى</string>
     <string name="mc_title">فحص الموسيقى</string>
     <string name="mc_unnamed">ملف مُشارَك</string>
-    <string name="mc_listening">جارٍ الاستماع… %1$d %%</string>
+    <string name="mc_listening">جارٍ الاستماع… %1$d%%</string>
     <string name="mc_private">تستمع واعية على هذا الهاتف. لا يُرسَل المقطع إلى أي مكان.</string>
     <string name="mc_music">سمعت واعية موسيقى</string>
-    <string name="mc_music_detail">آلات موسيقية في %1$s (نحو %2$s %% من المقطع).</string>
+    <string name="mc_music_detail">آلات موسيقية في %1$s (نحو %2$s%% من المقطع).</string>
     <string name="mc_percussion">سمعت واعية إيقاعًا فقط</string>
     <string name="mc_percussion_detail">طبول أو تصفيق إيقاعي، بلا آلات أخرى، في %1$s. القرار لك.</string>
     <string name="mc_none">لم تُسمَع آلات موسيقية</string>
@@ -464,7 +464,7 @@
     <string name="mc_share_clean">مشاركة بلا موسيقى</string>
     <string name="mc_share_anyway">مشاركة على حاله</string>
     <string name="mc_listen">الاستماع هنا</string>
-    <string name="mc_copying">جارٍ إعداد نسخة بلا موسيقى… %1$d %%</string>
+    <string name="mc_copying">جارٍ إعداد نسخة بلا موسيقى… %1$d%%</string>
     <string name="mc_copy_failed">تعذّر إعداد النسخة بلا موسيقى.</string>
     <string name="mc_copy_name">%1$s (بلا موسيقى)</string>
     <string name="mc_list_sep">"، "</string>
@@ -495,6 +495,6 @@
     <string name="captions_hint">وجّه الهاتف نحو الإمام أو مكبّر الصوت. يُكتب النص على الهاتف ولا يُرسَل شيء.</string>
     <string name="captions_no_mic">تحتاج واعية إلى الميكروفون لتكتب ما يُقال. اسمح به ثم افتح هذه الشاشة مرة أخرى.</string>
     <string name="captions_failed">تعذّر بدء الكتابة المباشرة على هذا الهاتف.</string>
-    <string name="captions_slow">هذا الهاتف بطيء على الكتابة المباشرة، فقد يتأخر النص.</string>
+    <string name="captions_slow">هذا الهاتف بطيء في الكتابة المباشرة، فقد يتأخر النص.</string>
     <string name="captions_note">يكتبه الهاتف آليًا، وقد يخطئ في بعض الكلمات.</string>
 </resources>
