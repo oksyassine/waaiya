@@ -26,6 +26,7 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
         @JvmStatic private external fun nativeError(h: Long): String
         @JvmStatic private external fun nativeSetCoversVisible(h: Long, visible: Boolean)
         @JvmStatic private external fun nativeSetTilesPerFrame(h: Long, n: Int)
+        @JvmStatic private external fun nativeNsfwRan(h: Long): Int
         @JvmStatic private external fun nativeSetOutlines(h: Long, on: Boolean)
         @JvmStatic private external fun nativeSetMaleClear(h: Long, t: Float)
         @JvmStatic private external fun nativeFrame(h: Long, buf: ByteBuffer, w: Int, hh: Int, stride: Int, tMs: Double,
@@ -71,6 +72,17 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
     /** Portrait frames: person-detector tiles per frame (0 = all every frame, 1 = one, taking turns). */
     fun setTilesPerFrame(n: Int) = synchronized(modelLock) { if (handle != 0L) nativeSetTilesPerFrame(handle, n) }
 
+    /** The last pass with the nudity model: parts of the screen it has, and how many it looked at. */
+    @Volatile var nsfwViews = 0; private set
+    @Volatile var nsfwDone = 0; private set
+
+    private fun readNsfw(ran: Boolean) {
+        if (!ran || handle == 0L) return
+        val r = nativeNsfwRan(handle)
+        nsfwViews = r shr 8
+        nsfwDone = r and 255
+    }
+
     /** Person outlines (when the segmenter is bundled); false = whole rectangles, skipping the segmenter. */
     fun setOutlines(on: Boolean) = synchronized(modelLock) { if (handle != 0L) nativeSetOutlines(handle, on) }
 
@@ -80,7 +92,9 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
 
     fun frame(buf: ByteBuffer, w: Int, h: Int, stride: Int, tMs: Double, models: Boolean, nsfw: Boolean,
               out: Frame, thumb: IntArray?, tw: Int, th: Int) {
-        val r = if (models) synchronized(modelLock) { frameNative(buf, w, h, stride, tMs, true, nsfw, out, thumb, tw, th) }
+        val r = if (models) synchronized(modelLock) {
+                frameNative(buf, w, h, stride, tMs, true, nsfw, out, thumb, tw, th).also { readNsfw(nsfw) }
+            }
             else frameNative(buf, w, h, stride, tMs, false, false, out, thumb, tw, th)
         out.failed = r < 0
         out.count = if (r < 0) -r - 1 else r
@@ -89,7 +103,9 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
     /** Models only, on a frame already passed to [frame] (with models = false); the result is kept for [apply].
      *  False when the models failed. */
     fun detect(buf: ByteBuffer, w: Int, h: Int, stride: Int, nsfw: Boolean): Boolean =
-        synchronized(modelLock) { handle != 0L && nativeDetect(handle, buf, w, h, stride, nsfw) >= 0 }
+        synchronized(modelLock) {
+            (handle != 0L && nativeDetect(handle, buf, w, h, stride, nsfw) >= 0).also { readNsfw(nsfw) }
+        }
 
     private fun frameNative(buf: ByteBuffer, w: Int, h: Int, stride: Int, tMs: Double, models: Boolean, nsfw: Boolean,
                             out: Frame, thumb: IntArray?, tw: Int, th: Int): Int =
@@ -108,5 +124,19 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
 
     override fun close() = synchronized(modelLock) {
         if (handle != 0L) { nativeDestroy(handle); handle = 0L }
+    }
+}
+
+/** Which parts of a still screen the nudity model still has to look at (no native code here: unit-tested). */
+object NudityTurns {
+    /**
+     * The nudity model looks at a screen in parts (im_vision.h, nsfw_tiles) and a slow phone at one per pass, so
+     * the last frame before the screen goes still is passed again until every part was seen. Parts left after a
+     * pass, from [left] before it: [still] = over the same kept frame, [ran] = the pass had the nudity model,
+     * which looked at [done] of [views] parts. -1 = all of them (how many is not known yet).
+     */
+    fun left(left: Int, still: Boolean, ran: Boolean, views: Int, done: Int): Int {
+        if (!ran) return if (still) left else -1
+        return ((if (still && left >= 0) left else views) - done).coerceAtLeast(0)
     }
 }
