@@ -37,6 +37,7 @@ JNIEXPORT jlong JNICALL Java_org_waaiya_app_Vision_nativeCreate(JNIEnv *env, jcl
         im_vision_params prm;
         im_vision_get_params(b->v, &prm);
         prm.reuse_frames = 3;
+        prm.nsfw_budget_ms = 100; /* nudity model: a slow phone looks at one part of the screen per pass, in turns */
         im_vision_set_params(b->v, &prm);
     }
     b->c = im_cover_create(coversVisible ? 1 : 0);
@@ -92,6 +93,14 @@ JNIEXPORT void JNICALL Java_org_waaiya_app_Vision_nativeSetTilesPerFrame(JNIEnv 
     im_vision_get_params(b->v, &p);
     p.tiles_per_frame = n < 0 ? 0 : n;
     im_vision_set_params(b->v, &p);
+}
+
+/* The last pass with the nudity model: parts of the screen it has << 8 | parts it looked at (im_vision_nsfw_ran). */
+JNIEXPORT jint JNICALL Java_org_waaiya_app_Vision_nativeNsfwRan(JNIEnv *env, jclass cls, jlong h) {
+    (void)env; (void)cls;
+    blur *b = (blur *)(intptr_t)h;
+    int views = 0, ran = b && b->v ? im_vision_nsfw_ran(b->v, &views) : 0;
+    return views << 8 | ran;
 }
 
 /* Person outlines (segmenter): 0 = rectangles only, skipping the segmenter (slow phones). */

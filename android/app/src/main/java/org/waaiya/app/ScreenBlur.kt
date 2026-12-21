@@ -97,6 +97,7 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
     // worker-thread state
     private val frame = Vision.Frame(FloatArray(Vision.MAX_RECTS * 5), 0, false)
     private var lastNsfw = -1e9
+    private var nsfwLeft = 0 // parts of the kept frame the nudity model has not seen yet (NudityTurns)
     private var failStreak = 0
     private var frameMs = 0.0          // moving average of the model time per frame
     private var tilesTakeTurns = false
@@ -307,7 +308,8 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
      * Analyses one frame. [still] = it is the kept copy of the last frame (the screen sent nothing newer).
      *
      * Android sends a frame only when the screen changes, and one pass does not do everything: the nudity model
-     * runs a few times a second, the detector tiles may take turns, and the self-test only looks for its square.
+     * runs a few times a second and on a slow phone looks at one part of the screen per pass, the detector tiles
+     * may take turns, and the self-test only looks for its square.
      * So when a pass skipped something, the frame is kept and passed again shortly after, unless a newer frame
      * came: the last frame before the screen goes still is always analysed in full.
      */
@@ -372,8 +374,9 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
         val n = dbg?.let { it.size / 5 } ?: frame.count
         main.post { if (!stopped) overlay.show(rects, n, bm, failMode(), false) }
 
-        // what this pass skipped: the nudity model (it ran too recently), the other detector tiles
-        val needNsfw = !runNsfw && policy and Vision.POLICY_NSFW != 0
+        // what this pass skipped: the nudity model (it ran too recently, or has parts left), the other detector tiles
+        nsfwLeft = NudityTurns.left(nsfwLeft, still, runNsfw, v.nsfwViews, v.nsfwDone)
+        val needNsfw = nsfwLeft != 0 && policy and Vision.POLICY_NSFW != 0
         tilePasses = if (!tilesTakeTurns) 0 else if (still) tilePasses - 1 else TILES - 1
         if (needNsfw) again(buf, stride, t, still, (NSFW_EVERY_MS - (t - lastNsfw)).toLong().coerceAtLeast(MIN_INTERVAL_MS))
         else if (tilePasses > 0) again(buf, stride, t, still, MIN_INTERVAL_MS)
@@ -449,10 +452,12 @@ class ScreenBlur(private val context: Context, private val projection: MediaProj
             if (ok && !frame.failed) lastOk = SystemClock.uptimeMillis()
             show(lastBm)
         }
+        nsfwLeft = NudityTurns.left(nsfwLeft, stillPass, ranNsfw, v.nsfwViews, v.nsfwDone)
         if (coversVisible) return // the self-test changed the mode: frames go through process() again
         if (lastGen != g) { startDetect(v, false); return } // the screen moved on meanwhile: the newest frame
-        // the screen stayed still: what this pass skipped (the nudity model ran too recently, the other tiles)
-        val needNsfw = !ranNsfw && policy and Vision.POLICY_NSFW != 0
+        // the screen stayed still: what this pass skipped (the nudity model ran too recently or has parts of the
+        // screen left, the other tiles)
+        val needNsfw = nsfwLeft != 0 && policy and Vision.POLICY_NSFW != 0
         tilePasses = if (!tilesTakeTurns) 0 else if (stillPass) tilePasses - 1 else TILES - 1
         val delay = if (needNsfw) (NSFW_EVERY_MS - (lastT - lastNsfw)).toLong().coerceAtLeast(MIN_INTERVAL_MS)
             else if (tilePasses > 0) MIN_INTERVAL_MS else return

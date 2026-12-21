@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "onnxruntime_c_api.h"
 #include "im_path.h"
@@ -31,6 +32,15 @@ typedef struct { im_vrect r; int age; } vseen; /* a person covered by an earlier
 
 #define PEOPLE (IM_VISION_WOMEN | IM_VISION_MEN)
 
+/* What one frame of a screen leaves for the next one (im_vision_set_stream) */
+typedef struct {
+    int tile_next;        /* next tile to run when tiles take turns (prm.tiles_per_frame) */
+    vseen seen[MAX_DETS]; /* people covered by the last call, with how many calls their verdict was reused */
+    int n_seen;
+    int nsfw_next;        /* next view for the nudity model (prm.nsfw_budget_ms) */
+    float hot[4];         /* the view last judged immodest (x, y, w, h of the frame); hot[2] = 0: none */
+} vstream;
+
 struct im_vision {
     const OrtApi *api;
     OrtEnv *env;
@@ -45,12 +55,23 @@ struct im_vision {
     int nsfw_idx;
     char err[512];
     im_vrect cand[MAX_CAND]; /* person candidates of the frame being detected (detect_people) */
-    int tile_next;           /* next tile to run when tiles take turns (prm.tiles_per_frame) */
-    vseen seen[MAX_DETS];    /* people covered by the last call, with how many calls their verdict was reused */
-    int n_seen;
+    int nsfw_views, nsfw_ran; /* im_vision_nsfw_ran */
+    vstream stream[IM_VISION_STREAMS], *st; /* st: the current one */
 };
 
 #define REUSE_IOU 0.6f
+
+#define MAX_VIEWS 16 /* regions of one frame the nudity model looks at (nsfw_views) */
+
+static double now_ms(void) {
+    struct timespec t;
+#ifdef CLOCK_MONOTONIC
+    clock_gettime(CLOCK_MONOTONIC, &t);
+#else
+    timespec_get(&t, TIME_UTC);
+#endif
+    return t.tv_sec * 1e3 + t.tv_nsec / 1e6;
+}
 
 static void seterr(im_vision *v, const char *what, OrtStatus *st) {
     const char *m = st ? v->api->GetErrorMessage(st) : "";
@@ -140,7 +161,8 @@ static void unload(im_vision *v, vmodel *m) {
 im_vision *im_vision_create(const im_vision_config *cfg, char *err, size_t errlen) {
     im_vision *v = calloc(1, sizeof *v);
     if (!v) { if (err && errlen) snprintf(err, errlen, "out of memory"); return NULL; }
-    v->prm = (im_vision_params){0.10f, 0.5f, 0.999f, 0.6f, 12, 3, 0, 0, 0, 1, 0.15f, 0.25f, 6, 48, 0};
+    v->prm = (im_vision_params){0.10f, 0.5f, 0.999f, 0.6f, 12, 3, 0, 0, 0, 1, 0.15f, 0.25f, 6, 48, 0, 3, 2, 0};
+    v->st = v->stream;
     v->last_nsfw = -1;
     v->nsfw_idx = -1;
     v->policy = cfg ? cfg->policy : 0;
@@ -194,13 +216,25 @@ void im_vision_destroy(im_vision *v) {
 void im_vision_set_policy(im_vision *v, unsigned p) {
     if (!v) return;
     /* a reused verdict is a p_clear of the old side: forget them when the side changes */
-    if ((p ^ v->policy) & PEOPLE) v->n_seen = 0;
+    if ((p ^ v->policy) & PEOPLE)
+        for (int i = 0; i < IM_VISION_STREAMS; i++) v->stream[i].n_seen = 0;
+    if ((p ^ v->policy) & IM_VISION_NSFW) /* switched off or on: start afresh */
+        for (int i = 0; i < IM_VISION_STREAMS; i++) { v->stream[i].hot[2] = 0; v->stream[i].nsfw_next = 0; }
     v->policy = p;
 }
 void im_vision_get_params(const im_vision *v, im_vision_params *p) { if (v && p) *p = v->prm; }
 void im_vision_set_params(im_vision *v, const im_vision_params *p) { if (v && p) v->prm = *p; }
 const char *im_vision_error(const im_vision *v) { return v ? v->err : "no vision"; }
+void im_vision_set_stream(im_vision *v, int stream) {
+    if (v && stream >= 0 && stream < IM_VISION_STREAMS) v->st = &v->stream[stream];
+}
+
 float im_vision_last_nsfw(const im_vision *v) { return v ? v->last_nsfw : -1; }
+
+int im_vision_nsfw_ran(const im_vision *v, int *views) {
+    if (views) *views = v ? v->nsfw_views : 0;
+    return v ? v->nsfw_ran : 0;
+}
 
 unsigned im_vision_status(const im_vision *v) {
     if (!v) return IM_VISION_WOMEN | IM_VISION_MEN | IM_VISION_NSFW;
@@ -309,10 +343,6 @@ static float letterbox_region(vmodel *m, const uint8_t *rgba, int w, int h, int 
     return s;
 }
 
-static float letterbox(vmodel *m, const uint8_t *rgba, int w, int h, int stride) {
-    return letterbox_region(m, rgba, w, h, stride, 0, 0, (float)w, (float)h);
-}
-
 static float iou(const im_vrect *a, const im_vrect *b) {
     float ix = fminf(a->x1, b->x1) - fmaxf(a->x0, b->x0), iy = fminf(a->y1, b->y1) - fmaxf(a->y0, b->y0);
     if (ix <= 0 || iy <= 0) return 0;
@@ -378,8 +408,8 @@ static int detect_people(im_vision *v, const uint8_t *rgba, int w, int h, int st
         while (n < v->prm.tiles && (L - S) / (n - 1) > 0.7f * S) n++;
         float step = (L - S) / (n - 1);
         int k = v->prm.tiles_per_frame > 0 && v->prm.tiles_per_frame < n ? v->prm.tiles_per_frame : n;
-        int first = k < n ? v->tile_next % n : 0;
-        v->tile_next = (first + k) % n;
+        int first = k < n ? v->st->tile_next % n : 0;
+        v->st->tile_next = (first + k) % n;
         for (int j = 0; j < k; j++) {
             int t = (first + j) % n;
             float o = t * step;
@@ -405,6 +435,151 @@ static int detect_people(im_vision *v, const uint8_t *rgba, int w, int h, int st
         if (keep) out[n++] = cand[i];
     }
     return n;
+}
+
+/* ---- what the nudity model looks at ----
+ * It was trained on whole pictures and sees 384x384 pixels. A phone screen squeezed into that leaves a video strip
+ * about 100 pixels high among the app's buttons, and nothing in it was ever flagged (eval/results/blur_nudity.md). So
+ * an elongated frame is looked at in parts. */
+
+/* Pictures of an upright frame, as [top, bottom) rows, most likely first; returns the count.
+ * A video or photo in an app ends on the same row all across the screen, which text and faces do not. So: rows where
+ * most columns change at once are edges, and a picture lies between two of them. A straight line inside the picture (a
+ * horizon, a table) is an edge too, so every pair counts, and these tell the picture from a piece of it or from the
+ * page: how full its edges are, the usual shapes of videos and photos, its height, and that a page has rows of plain
+ * background between its lines of text while a picture has almost none. */
+static int find_pictures(const uint8_t *rgba, int w, int h, int stride, int (*out)[2], int max) {
+    enum { COLS = 48, MAX_EDGES = 64 };
+    static const float shape[] = {9 / 16.f, 3 / 4.f, 1, 5 / 4.f}; /* height / width */
+    int x[COLS], edge[MAX_EDGES + 1], ne = 0, n = 0, best_c = 0, best_y = -1;
+    float full[MAX_EDGES + 1], score[4];
+    int *plain = calloc((size_t)(h + 1) * 2, sizeof *plain), *busy = plain ? plain + h + 1 : NULL; /* sums up to a row */
+    if (!plain) return 0;
+    if (max > 4) max = 4;
+    for (int i = 0; i < COLS; i++) x[i] = (int)(w * (0.06f + 0.88f * (i + 0.5f) / COLS));
+    edge[ne] = 0; full[ne++] = 1;
+    for (int y = 0; y < h; y++) {
+        const uint8_t *r = rgba + (size_t)y * stride;
+        int c = 0, b = 0;
+        for (int i = 1; i < COLS; i++) {
+            const uint8_t *p = r + (size_t)x[i - 1] * 4, *q = r + (size_t)x[i] * 4;
+            b += abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2]) > 9;
+        }
+        busy[y + 1] = busy[y] + b;
+        plain[y + 1] = plain[y] + (b < 3);
+        if (y > 0 && y < h - 1) /* two rows apart: the capture is shrunk, so an edge may be spread over a row */
+            for (int i = 0; i < COLS; i++) {
+                const uint8_t *p = r - stride + (size_t)x[i] * 4, *q = r + stride + (size_t)x[i] * 4;
+                c += abs(p[0] - q[0]) > 20 || abs(p[1] - q[1]) > 20 || abs(p[2] - q[2]) > 20;
+            }
+        if (c * 10 >= COLS * 6) { /* neighbouring rows are one edge: its fullest row */
+            if (c > best_c) { best_c = c; best_y = y; }
+        } else if (best_y >= 0) {
+            if (ne < MAX_EDGES) { edge[ne] = best_y; full[ne++] = (float)best_c / COLS; }
+            best_c = 0; best_y = -1;
+        }
+    }
+    edge[ne] = h; full[ne++] = 1;
+    for (int a = 0; a < ne; a++)
+        for (int b = a + 1; b < ne; b++) {
+            int y0 = edge[a] ? edge[a] + 1 : 0, y1 = edge[b], ph = y1 - y0;
+            if (ph < w * 0.3f) continue;
+            if (ph > w * 1.3f) break;
+            float gaps = (float)(plain[y1] - plain[y0]) / ph;
+            if (gaps > 0.08f || busy[y1] - busy[y0] < ph * (COLS - 1) / 4) continue;
+            float s = fminf(full[a], full[b]) - gaps + 0.3f * ph / w;
+            for (int i = 0; i < 4; i++)
+                if (fabsf(ph / (w * shape[i]) - 1) < 0.03f) { s += 0.2f; break; }
+            /* overlapping candidates are one picture: the better one stays */
+            int at = n, worse = 0;
+            for (int i = 0; i < n && !worse; i++) {
+                float in = fminf((float)y1, (float)out[i][1]) - fmaxf((float)y0, (float)out[i][0]);
+                float all = fmaxf((float)y1, (float)out[i][1]) - fminf((float)y0, (float)out[i][0]);
+                if (in < 0.7f * all) continue;
+                if (score[i] >= s) worse = 1;
+                else if (at == n) at = i;
+            }
+            if (worse) continue;
+            if (at == n) {
+                if (n < max) n++;
+                else if (score[--at] >= s) continue;
+            }
+            for (; at > 0 && score[at - 1] < s; at--) { /* kept sorted, best first */
+                score[at] = score[at - 1]; out[at][0] = out[at - 1][0]; out[at][1] = out[at - 1][1];
+            }
+            score[at] = s; out[at][0] = y0; out[at][1] = y1;
+        }
+    free(plain);
+    return n;
+}
+
+/* The regions of this frame (x, y, w, h in frame pixels). */
+static int nsfw_views(const im_vision *v, const uint8_t *rgba, int w, int h, int stride, float (*out)[4]) {
+    float S = (float)(w < h ? w : h), L = (float)(w < h ? h : w);
+    int n = 0, tiles = v->prm.nsfw_tiles > 8 ? 8 : v->prm.nsfw_tiles;
+    if (tiles < 2 || L < 1.4f * S) {
+        out[0][0] = out[0][1] = 0; out[0][2] = (float)w; out[0][3] = (float)h;
+        return 1;
+    }
+    if (h > w && v->prm.nsfw_pictures > 0) {
+        int pic[4][2] = {{0}}, np = find_pictures(rgba, w, h, stride, pic, v->prm.nsfw_pictures > 4 ? 4 : v->prm.nsfw_pictures);
+        for (int i = 0; i < np; i++, n++) {
+            out[n][0] = 0; out[n][1] = (float)pic[i][0]; out[n][2] = (float)w; out[n][3] = (float)(pic[i][1] - pic[i][0]);
+        }
+    }
+    /* as detect_people: the fewest tiles that overlap by at least 30%, spread evenly */
+    int k = 2;
+    while (k < tiles && (L - S) / (k - 1) > 0.7f * S) k++;
+    for (int t = 0; t < k; t++, n++) {
+        float o = t * (L - S) / (k - 1);
+        out[n][0] = w < h ? 0 : o; out[n][1] = w < h ? o : 0; out[n][2] = out[n][3] = S;
+    }
+    return n;
+}
+
+/* p(immodest) of one region, or -1 when the model failed. NaN counts as 1: "cover". */
+static float nsfw_score(im_vision *v, const uint8_t *rgba, int w, int h, int stride, const float r[4]) {
+    letterbox_region(&v->nsfw, rgba, w, h, stride, r[0], r[1], r[2], r[3]);
+    OrtValue *ov = NULL;
+    size_t cnt = 0;
+    const float *p = run(v, &v->nsfw, &ov, &cnt);
+    if (!p) return -1;
+    float s = (size_t)v->nsfw_idx < cnt ? p[v->nsfw_idx] : 0;
+    v->api->ReleaseValue(ov);
+    return s == s ? s : 1;
+}
+
+/* Looks at the views of one frame, as many as the budget allows: the one judged immodest last time first (so a cover
+ * is confirmed by one look), then the others in turns. Returns 1 = immodest, 0 = not, -1 = the model failed. */
+static int nsfw_pass(im_vision *v, const uint8_t *rgba, int w, int h, int stride) {
+    float view[MAX_VIEWS][4];
+    int n = nsfw_views(v, rgba, w, h, stride, view), failed = 0;
+    double t0 = now_ms(), took = 0;
+    v->nsfw_views = n;
+    v->nsfw_ran = 0;
+    v->last_nsfw = 0;
+    for (int i = v->st->hot[2] > 0 ? -1 : 0; i < n; i++) {
+        float r[4];
+        double t = now_ms();
+        if (i < 0) { r[0] = v->st->hot[0] * w; r[1] = v->st->hot[1] * h; r[2] = v->st->hot[2] * w; r[3] = v->st->hot[3] * h; }
+        else {
+            if (v->nsfw_ran && v->prm.nsfw_budget_ms > 0 && t - t0 + took > v->prm.nsfw_budget_ms) break;
+            memcpy(r, view[v->st->nsfw_next % n], sizeof r);
+            v->st->nsfw_next = (v->st->nsfw_next + 1) % n;
+        }
+        float s = nsfw_score(v, rgba, w, h, stride, r);
+        took = now_ms() - t; /* the next one will take about as long */
+        if (i >= 0) v->nsfw_ran++;
+        if (s < 0) { failed = 1; continue; }
+        if (s > v->last_nsfw) v->last_nsfw = s;
+        if (s >= v->prm.nsfw_score) {
+            v->st->hot[0] = r[0] / w; v->st->hot[1] = r[1] / h; v->st->hot[2] = r[2] / w; v->st->hot[3] = r[3] / h;
+            v->nsfw_ran = n;
+            return 1;
+        }
+        if (i < 0) v->st->hot[2] = 0;
+    }
+    return failed ? -1 : 0;
 }
 
 /* p_clear for one person box (im_vrect.p_clear: man/boy under IM_VISION_WOMEN, woman/girl under IM_VISION_MEN, plus
@@ -545,13 +720,13 @@ int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int
                        their p_clear still means "cover" at today's male_clear (clear verdicts are never reused) */
                     int best = -1, age = 0;
                     float bi = REUSE_IOU;
-                    for (int j = 0; v->prm.reuse_frames > 0 && j < v->n_seen; j++) {
-                        float o = iou(&r, &v->seen[j].r);
-                        if (!used[j] && o >= bi && v->seen[j].age < v->prm.reuse_frames &&
-                            v->seen[j].r.p_clear < v->prm.male_clear) { bi = o; best = j; }
+                    for (int j = 0; v->prm.reuse_frames > 0 && j < v->st->n_seen; j++) {
+                        float o = iou(&r, &v->st->seen[j].r);
+                        if (!used[j] && o >= bi && v->st->seen[j].age < v->prm.reuse_frames &&
+                            v->st->seen[j].r.p_clear < v->prm.male_clear) { bi = o; best = j; }
                     }
                     float pm;
-                    if (best >= 0) { used[best] = 1; pm = v->seen[best].r.p_clear; age = v->seen[best].age + 1; }
+                    if (best >= 0) { used[best] = 1; pm = v->st->seen[best].r.p_clear; age = v->st->seen[best].age + 1; }
                     else pm = classify(v, rgba, w, h, stride, &r);
                     if (pm >= 0 && pm < v->prm.male_clear && v->prm.reuse_frames > 0 && n_seen < MAX_DETS) {
                         seen[n_seen].r = r;
@@ -579,21 +754,14 @@ int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int
             }
         }
     }
-    memcpy(v->seen, seen, (size_t)n_seen * sizeof seen[0]); /* a failed or empty call forgets everyone */
-    v->n_seen = failed ? 0 : n_seen;
+    memcpy(v->st->seen, seen, (size_t)n_seen * sizeof seen[0]); /* a failed or empty call forgets everyone */
+    v->st->n_seen = failed ? 0 : n_seen;
     if ((v->policy & IM_VISION_NSFW) && v->nsfw.ok && run_nsfw) {
-        letterbox(&v->nsfw, rgba, w, h, stride);
-        OrtValue *ov = NULL;
-        size_t cnt = 0;
-        const float *p = run(v, &v->nsfw, &ov, &cnt);
-        if (!p) failed = 1;
-        else {
-            v->last_nsfw = (size_t)v->nsfw_idx < cnt ? p[v->nsfw_idx] : 0;
-            v->api->ReleaseValue(ov);
-            if (!(v->last_nsfw < v->prm.nsfw_score) && n < max) { /* a NaN score counts as "cover" */
-                if (shapes) shapes[n].rows = 0;
-                out[n++] = (im_vrect){0, 0, 1, 1, IM_VK_FULL, v->last_nsfw, -1};
-            }
+        int r = nsfw_pass(v, rgba, w, h, stride);
+        if (r < 0) failed = 1;
+        else if (r && n < max) {
+            if (shapes) shapes[n].rows = 0;
+            out[n++] = (im_vrect){0, 0, 1, 1, IM_VK_FULL, v->last_nsfw, -1};
         }
     }
     return failed ? -1 : n;

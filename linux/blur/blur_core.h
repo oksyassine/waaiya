@@ -109,7 +109,8 @@ void ib_render(uint32_t *buf, int stride, const ib_paint *p, int n, const ib_cel
  * never gets the skipped parts: an immodest picture could stay uncovered). Android: ScreenBlur.process / again. */
 typedef struct {
     double nsfw_at; /* last pass that ran the nudity model */
-    int nsfw_owed;  /* the last pass skipped the nudity model */
+    int nsfw_owed;  /* the last pass skipped the nudity model, or it has parts of the kept frame left */
+    int nsfw_left;  /* those parts (0 = none, or not known) */
     int tiles_owed; /* passes over the kept frame left before every detector tile has seen it */
     int force;      /* the next new frame gets the nudity model (a whole-screen cover just went away) */
     int rerun;      /* the kept frame is analysed again, nudity model included (the settings changed) */
@@ -120,6 +121,8 @@ void ib_passes_reset(ib_passes *p);
  * detector tiles taking turns, one per pass (0 or 1: all of them every pass). Returns 1 when this pass runs the
  * nudity model. */
 int ib_pass_begin(ib_passes *p, double t, int fresh, int nsfw_on, int tiles);
+/* The pass that just ended ran the nudity model on `ran` of the `views` parts of its frame (im_vision_nsfw_ran). */
+void ib_pass_nsfw(ib_passes *p, int views, int ran);
 /* No newer frame: is the kept frame due for another pass at t? */
 int ib_pass_due(const ib_passes *p, double t, int nsfw_on);
 /* After a pass: a whole-screen cover was shown before it / is shown after it. */

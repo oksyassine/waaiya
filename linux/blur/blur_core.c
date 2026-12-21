@@ -336,11 +336,12 @@ int ib_state_json2(char *buf, size_t cap, ib_state st, const char *error, const 
 
 /* ---- what to analyse when ---- */
 
-void ib_passes_reset(ib_passes *p) { *p = (ib_passes){-1e9, 0, 0, 0, 0}; }
+void ib_passes_reset(ib_passes *p) { *p = (ib_passes){.nsfw_at = -1e9}; }
 
 int ib_pass_begin(ib_passes *p, double t, int fresh, int nsfw_on, int tiles) {
     int nsfw = nsfw_on && (p->rerun || (fresh && p->force) || t - p->nsfw_at >= IB_NSFW_EVERY_MS);
     if (nsfw) p->nsfw_at = t;
+    if (fresh || p->rerun) p->nsfw_left = 0;
     if (fresh) p->force = 0;
     p->nsfw_owed = nsfw_on && !nsfw;
     if (tiles <= 1) p->tiles_owed = 0;
@@ -348,6 +349,12 @@ int ib_pass_begin(ib_passes *p, double t, int fresh, int nsfw_on, int tiles) {
     else if (p->tiles_owed > 0) p->tiles_owed--;
     p->rerun = 0;
     return nsfw;
+}
+
+void ib_pass_nsfw(ib_passes *p, int views, int ran) {
+    int left = (p->nsfw_left > 0 ? p->nsfw_left : views) - ran;
+    p->nsfw_left = left > 0 ? left : 0;
+    if (left > 0) p->nsfw_owed = 1;
 }
 
 int ib_pass_due(const ib_passes *p, double t, int nsfw_on) {

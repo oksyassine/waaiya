@@ -53,6 +53,13 @@ $(BUILD)/im-blur: $(BLUR_SRC) $(VISION_SRC) $(BLUR_HDR) | $(BUILD)
 	$(CC) $(CFLAGS) -pthread -Ilinux/blur $(BLUR_SRC) $(VISION_SRC) -o $@ $(LDLIBS) -ldl -Wl,-rpath,'$$ORIGIN'
 
 # make build/test-cover && build/test-cover   (the blur tracker; no model needed)
+# What the nudity model is shown of a frame (picture finder, tiles); includes im_vision.c, runs no model
+$(BUILD)/test-views: engine/test/test_views.c engine/src/im_vision.c engine/include/im_vision.h | $(BUILD)
+	$(CC) $(CFLAGS) engine/test/test_views.c -o $@ $(LDLIBS) -Wl,-rpath,'$$ORIGIN'
+
+test-views: $(BUILD)/test-views
+	$(BUILD)/test-views
+
 $(BUILD)/test-cover: engine/test/test_cover.c engine/src/im_cover.c engine/include/im_vision.h | $(BUILD)
 	$(CC) $(CFLAGS) -Iengine/include engine/test/test_cover.c engine/src/im_cover.c -o $@ -lm
 
@@ -126,4 +133,4 @@ $(BUILD)/no-network.so: linux/no_network.c | $(BUILD)
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all clean pulse test-blur check-blur-abi test-captions
+.PHONY: all clean pulse test-blur test-views check-blur-abi test-captions

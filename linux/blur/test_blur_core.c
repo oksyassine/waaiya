@@ -244,6 +244,27 @@ static void test_passes(void) {
     CHECK_INT(ib_pass_begin(&p, 3150, 1, 1, 0), 1);  /* the uncovered frame: forced */
     CHECK_INT(ib_pass_begin(&p, 3200, 1, 1, 0), 0);  /* forced once only */
     CHECK(ib_pass_due(&p, 3450, 1));                 /* and still owed on a still screen */
+    /* the nudity model looks at one of 3 parts of the frame per pass: two more passes over the kept frame */
+    ib_passes_reset(&p);
+    CHECK_INT(ib_pass_begin(&p, 0, 1, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 1);
+    CHECK(!ib_pass_due(&p, 100, 1));
+    CHECK(ib_pass_due(&p, 300, 1));
+    CHECK_INT(ib_pass_begin(&p, 300, 0, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 1);
+    CHECK(ib_pass_due(&p, 600, 1));
+    CHECK_INT(ib_pass_begin(&p, 600, 0, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 1);
+    CHECK(!ib_pass_due(&p, 5000, 1)); /* all three seen */
+    /* a new frame in between starts again; a pass that saw every part owes nothing */
+    CHECK_INT(ib_pass_begin(&p, 6000, 1, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 1);
+    CHECK_INT(ib_pass_begin(&p, 6300, 1, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 2);
+    CHECK(ib_pass_due(&p, 6600, 1));
+    CHECK_INT(ib_pass_begin(&p, 6600, 1, 1, 0), 1);
+    ib_pass_nsfw(&p, 3, 3);
+    CHECK(!ib_pass_due(&p, 9000, 1));
     /* detector tiles taking turns (3): two more passes over the kept frame */
     ib_passes_reset(&p);
     ib_pass_begin(&p, 0, 1, 0, 3);

@@ -90,6 +90,7 @@ typedef struct {
     int jw, jh;
     double jt;
     int jnsfw;
+    int rviews, rran; /* parts of the frame for the nudity model, and how many the job looked at */
     im_vrect jmask[2 * (IB_MAX_RECTS + 1)];
     int jnmask;
     ib_geom jg;
@@ -178,6 +179,8 @@ static void *worker(void *arg) {
                 im_vision_get_params(v, &p);
                 if (B.nsfw_score > 0) p.nsfw_score = B.nsfw_score;
                 if (tiles_turns) p.tiles_per_frame = 1;
+                p.reuse_frames = 3;     /* a covered person keeps their verdict for 3 frames, as Android */
+                p.nsfw_budget_ms = 100; /* nudity model: slow PCs look at the parts of the screen in turns */
                 im_vision_set_params(v, &p);
                 B.tiles = p.tiles;
             }
@@ -212,6 +215,7 @@ static void *worker(void *arg) {
             n = 0;
             if (B.jnsfw && !mostly_cover(B.jframe, B.jw, B.jh)) det[n++] = (im_vrect){0, 0, 1, 1, IM_VK_FULL, 1, -1};
         } else if (run_models) {
+            im_vision_set_stream(v, i);
             n = im_vision_detect(v, B.jframe, B.jw, B.jh, B.jw * 4, B.jnsfw, det, IB_MAX_RECTS);
             if (n < 0) failed = 1;
         }
@@ -242,6 +246,7 @@ static void *worker(void *arg) {
         memcpy(B.rcov, out, sizeof *out * (size_t)m);
         B.rn = m;
         B.failed = failed;
+        B.rran = run_models && !B.fake_nudity ? im_vision_nsfw_ran(v, &B.rviews) : 0;
         B.done = i;
         B.job = -1;
         B.busy_since = 0;
@@ -727,6 +732,7 @@ int main(int argc, char **argv) {
             if (!B.set.policy) B.rn = 0; /* finished after the blur was turned off: nothing to cover */
             if (i < B.n) {
                 int before = has_full(B.s[i].covers, B.s[i].ncovers), now = has_full(B.rcov, B.rn);
+                if (B.jnsfw && B.rran > 0) ib_pass_nsfw(&B.s[i].pass, B.rviews, B.rran);
                 ib_pass_done(&B.s[i].pass, before, now); /* a whole-screen cover gone: the next new frame gets nudity */
                 memcpy(B.s[i].covers, B.rcov, sizeof *B.rcov * (size_t)B.rn);
                 memcpy(B.s[i].cells, B.rcells, sizeof *B.rcells * (size_t)B.rn);

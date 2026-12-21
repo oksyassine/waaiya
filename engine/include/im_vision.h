@@ -91,6 +91,14 @@ typedef struct {
                             again; people left clear are classified on every call, so reuse only ever covers. For a
                             stream of frames of one screen; 0 = classify everyone every call (default: unrelated
                             images, as in the evaluation tools, must not share verdicts) */
+    int nsfw_tiles;      /* elongated frames: the nudity model looks at up to this many overlapping square tiles along
+                            the long side instead of the whole frame, which it sees too small to judge: a picture
+                            inside an upright phone screen (0 = whole frame only; default 3: eval/results/blur_nudity.md) */
+    int nsfw_pictures;   /* upright frames: also at up to this many pictures or videos found on the screen by their
+                            straight top and bottom edges (a 16:9 video strip), each on its own (default 2) */
+    float nsfw_budget_ms; /* stop starting views once a call has spent this long on them; the next call goes on with
+                            the views that have not had their turn, and a view that was judged immodest is looked at
+                            first (0 = all views every call, the default: evaluation tools and single images) */
 } im_vision_params;
 
 /* Outline of one person, relative to their box (0,0 = box top-left, 1,1 = box bottom-right; values outside 0..1
@@ -114,6 +122,10 @@ IM_VAPI void im_vision_destroy(im_vision *v);
 IM_VAPI void im_vision_set_policy(im_vision *v, unsigned policy);
 IM_VAPI void im_vision_get_params(const im_vision *v, im_vision_params *p);
 IM_VAPI void im_vision_set_params(im_vision *v, const im_vision_params *p);
+/* Which screen the next frames come from (0 .. IM_VISION_STREAMS - 1; default 0): what one call leaves for the next (whose
+ * turn it is among the tiles and views, covered people's verdicts) is kept for each screen apart. */
+#define IM_VISION_STREAMS 8
+IM_VAPI void im_vision_set_stream(im_vision *v, int stream);
 /* Bits of the policy that cannot be served (model missing or failed). 0 = all good. */
 IM_VAPI unsigned im_vision_status(const im_vision *v);
 IM_VAPI const char *im_vision_error(const im_vision *v);
@@ -127,8 +139,12 @@ IM_VAPI int im_vision_detect(im_vision *v, const uint8_t *rgba, int w, int h, in
  * segmenter, a model error, a mask that fills too little of the box). shapes = NULL: no segmentation is run. */
 IM_VAPI int im_vision_detect_shapes(im_vision *v, const uint8_t *rgba, int w, int h, int stride, int run_nsfw,
                                     im_vrect *out, im_vshape *shapes, int max);
-/* Last nudity probability (-1 = never run). */
+/* Last nudity probability: the highest of the views the last call looked at (-1 = never run). */
 IM_VAPI float im_vision_last_nsfw(const im_vision *v);
+/* The last call that ran the nudity model: how many views its frame has (*views) and how many of them it looked at
+ * (returned; all of them when one was judged immodest, since the frame is then covered whole). A caller holding a
+ * still frame passes it again until the views are done, or a picture on a still screen could stay unseen. */
+IM_VAPI int im_vision_nsfw_ran(const im_vision *v, int *views);
 
 /* ---- tracker ---- */
 typedef struct im_cover im_cover;

@@ -43,7 +43,8 @@ class Params(C.Structure):
                 ("tiles_per_frame", C.c_int), ("nest", C.c_float),
                 ("tile_score", C.c_float), ("seg", C.c_int), ("seg_threshold", C.c_float),
                 ("seg_min_fill", C.c_float), ("seg_max_people", C.c_int),
-                ("seg_min_px", C.c_int), ("reuse_frames", C.c_int)]  # append only: matches im_vision.h
+                ("seg_min_px", C.c_int), ("reuse_frames", C.c_int),
+                ("nsfw_tiles", C.c_int), ("nsfw_pictures", C.c_int), ("nsfw_budget_ms", C.c_float)]  # append only: matches im_vision.h
 
 
 class CoverParams(C.Structure):
@@ -70,6 +71,9 @@ def _lib(path=None):
                                             C.POINTER(VRect), C.POINTER(VShape), C.c_int]
     lib.im_vision_last_nsfw.argtypes = [C.c_void_p]
     lib.im_vision_last_nsfw.restype = C.c_float
+    lib.im_vision_nsfw_ran.argtypes = [C.c_void_p, C.POINTER(C.c_int)]
+    lib.im_vision_set_stream.argtypes = [C.c_void_p, C.c_int]
+    lib.im_vision_set_policy.argtypes = [C.c_void_p, C.c_uint]
     lib.im_cover_create.restype = C.c_void_p
     lib.im_cover_create.argtypes = [C.c_int]
     lib.im_cover_destroy.argtypes = [C.c_void_p]
@@ -113,6 +117,9 @@ class Vision:
         self.lib.im_vision_set_params(self.h, C.byref(p))
         return {k: getattr(p, k) for k, _ in Params._fields_}
 
+    def set_policy(self, policy):
+        self.lib.im_vision_set_policy(self.h, policy)
+
     def detect_raw(self, rgba, run_nsfw=True):
         rgba = np.ascontiguousarray(rgba, dtype=np.uint8)
         h, w = rgba.shape[:2]
@@ -137,6 +144,11 @@ class Vision:
     @property
     def last_nsfw(self):
         return self.lib.im_vision_last_nsfw(self.h)
+
+    def nsfw_ran(self):
+        """(views looked at by the last nudity pass, views its frame has)."""
+        n = C.c_int()
+        return self.lib.im_vision_nsfw_ran(self.h, C.byref(n)), n.value
 
     def __del__(self):
         if getattr(self, "h", None):
