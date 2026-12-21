@@ -191,17 +191,19 @@ class BlurCard extends StatelessWidget {
     final desktop = s.capabilities.blurStandalone;
     // A full-screen cover is only safe when touches pass through it; otherwise the phone could get stuck.
     final passThrough = b.touchPassThrough;
+    final men = st.blurTarget == 'men';
     return SectionCard(
       title: l.blurWhatTitle,
       children: [
         const SizedBox(height: 8),
         SettingSwitch(
           id: 'switch_blur_women',
-          title: l.blurWomenTitle,
-          body: l.blurWomenBody,
+          title: men ? l.blurMenTitle : l.blurWomenTitle,
+          body: men ? l.blurMenBody : l.blurWomenBody,
           value: st.blurWomen,
           onChanged: (v) => onChanged(SettingKeys.blurWomen, v),
         ),
+        BlurTargetRow(onChanged: (v) => onChanged(SettingKeys.blurTarget, v)),
         SettingSwitch(
           id: 'switch_blur_nudity',
           title: l.blurNudityTitle,
@@ -210,6 +212,8 @@ class BlurCard extends StatelessWidget {
           onChanged: (v) => onChanged(SettingKeys.blurNudity, v),
         ),
         BlurStrictnessRow(onChanged: (v) => onChanged(SettingKeys.blurStrictness, v)),
+        // the desktop helpers draw their covers themselves, always fully hidden
+        if (!desktop) BlurStrengthRow(onChanged: (v) => onChanged(SettingKeys.blurStrength, v)),
         SettingSwitch(
           key: const Key('blur_fail'),
           title: l.blurFailTitle,
@@ -248,21 +252,90 @@ class BlurStrictnessRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final level = WaaiyaScope.of(context).state.settings.blurStrictness;
+    final st = WaaiyaScope.of(context).state.settings;
+    final level = st.blurStrictness;
+    final men = st.blurTarget == 'men';
+    final short = [l.blurStrict0Short, l.blurStrict1Short, l.blurStrict2Short][level];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ValueRow(
           key: const Key('blur_strict'),
-          label: l.blurStrictValue([l.blurStrict0Short, l.blurStrict1Short, l.blurStrict2Short][level]),
+          label: men ? l.blurStrictValueMen(short) : l.blurStrictValue(short),
           action: l.change,
           onPressed: () async {
             final i = await chooseOne(context,
-                title: l.blurStrictTitle, options: [l.blurStrict0, l.blurStrict1, l.blurStrict2], selected: level);
+                title: men ? l.blurStrictTitleMen : l.blurStrictTitle,
+                options: men
+                    ? [l.blurStrict0Men, l.blurStrict1Men, l.blurStrict2Men]
+                    : [l.blurStrict0, l.blurStrict1, l.blurStrict2],
+                selected: level);
             if (i != null) onChanged(i);
           },
         ),
-        Text(l.blurStrictHelp, style: Theme.of(context).textTheme.bodyMedium),
+        Text(men ? l.blurStrictHelpMen : l.blurStrictHelp, style: Theme.of(context).textTheme.bodyMedium),
+      ],
+    );
+  }
+}
+
+/// "Who to blur" (Settings.blurTarget): women or men, whatever the user answered about themselves at the start.
+class BlurTargetRow extends StatelessWidget {
+  const BlurTargetRow({super.key, required this.onChanged});
+
+  final void Function(String target) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final men = WaaiyaScope.of(context).state.settings.blurTarget == 'men';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ValueRow(
+          key: const Key('blur_target'),
+          label: l.blurTargetValue(men ? l.blurTargetMen : l.blurTargetWomen),
+          action: l.change,
+          onPressed: () async {
+            final i = await chooseOne(context,
+                title: l.blurTargetTitle, options: [l.blurTargetWomen, l.blurTargetMen], selected: men ? 1 : 0);
+            if (i != null) onChanged(i == 1 ? 'men' : 'women');
+          },
+        ),
+        Text(l.blurTargetHelp, style: Theme.of(context).textTheme.bodyMedium),
+      ],
+    );
+  }
+}
+
+/// "Blur strength" (Settings.blurStrength): 0 fully hidden (default) .. 3 light. Android only: the desktop helpers'
+/// covers are always fully hidden.
+class BlurStrengthRow extends StatelessWidget {
+  const BlurStrengthRow({super.key, required this.onChanged});
+
+  final void Function(int level) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final level = WaaiyaScope.of(context).state.settings.blurStrength;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ValueRow(
+          key: const Key('blur_strength'),
+          label: l.blurStrengthValue(
+              [l.blurStrength0Short, l.blurStrength1Short, l.blurStrength2Short, l.blurStrength3Short][level]),
+          action: l.change,
+          onPressed: () async {
+            final i = await chooseOne(context,
+                title: l.blurStrengthTitle,
+                options: [l.blurStrength0, l.blurStrength1, l.blurStrength2, l.blurStrength3],
+                selected: level);
+            if (i != null) onChanged(i);
+          },
+        ),
+        Text(l.blurStrengthHelp, style: Theme.of(context).textTheme.bodyMedium),
       ],
     );
   }

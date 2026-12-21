@@ -1,0 +1,2 @@
+Texte des notifications : démarré depuis la tuile des réglages rapides, le filtrage pouvait laisser toutes les notifications vides. Waaiya attend maintenant qu’Android ait pris le réglage, et le rapport de diagnostic dit comment s’est passé chaque démarrage.
+Floutage : les animaux ne sont plus couverts (nouveau modèle d’images), et une personne déjà couverte sur un écran immobile n’est pas réanalysée.

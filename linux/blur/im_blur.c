@@ -6,7 +6,7 @@
  *   im-blur [--models DIR] [--policy N] [--strictness N] [--fail-cover 0|1] [--backend auto|x11|wayland]
  *           [--token-file PATH] [--threads N] [--nsfw-score F] [--stats-ms N]
  *
- * stdin, one command per line, applied live: "policy N" (1 women, 2 nudity, 3 both, 0 idle), "strictness N"
+ * stdin, one command per line, applied live: "policy N" (bits: 1 women, 2 nudity, 4 men; 0 idle), "strictness N"
  * (0/1/2), "fail_cover 0|1", "quit". End of input (the app closed) also quits.
  * stdout, JSON lines: {"state": starting | on | on_covers_visible | failing | models_missing | no_capture |
  * no_overlay | idle, "error": "...", "backend", "overlay", "covers", and every few seconds "ms" (model time per
@@ -477,7 +477,7 @@ int main(int argc, char **argv) {
         if (!v) { usage(); return 2; }
         i++;
         if (!strcmp(a, "--models")) snprintf(models, sizeof models, "%s", v);
-        else if (!strcmp(a, "--policy")) B.set.policy = (unsigned)atoi(v) & 3u;
+        else if (!strcmp(a, "--policy")) B.set.policy = (unsigned)atoi(v) & 7u;
         else if (!strcmp(a, "--strictness")) B.set.strictness = atoi(v) < 0 ? 0 : (atoi(v) > 2 ? 2 : atoi(v));
         else if (!strcmp(a, "--fail-cover")) B.set.fail_cover = atoi(v) != 0;
         else if (!strcmp(a, "--backend")) backend = v;

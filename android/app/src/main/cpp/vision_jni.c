@@ -14,6 +14,10 @@
 typedef struct {
     im_vision *v;
     im_cover *c;
+    /* nativeDetect's result, read by nativeApply (another thread, after it: ScreenBlur passes it on) */
+    im_vrect dets[MAX_DETS];
+    im_vshape shapes[MAX_DETS];
+    int ndet;
 } blur;
 
 static const char *str(JNIEnv *env, jstring s) { return s ? (*env)->GetStringUTFChars(env, s, NULL) : NULL; }
@@ -113,6 +117,59 @@ JNIEXPORT void JNICALL Java_org_waaiya_app_Vision_nativeSetMaleClear(JNIEnv *env
     im_vision_set_params(b->v, &p);
 }
 
+static int write_rects(JNIEnv *env, jfloatArray out, const im_vrect *rects, int m) {
+    jint cap = (*env)->GetArrayLength(env, out) / 5;
+    float tmp[MAX_RECTS * 5];
+    if (m > cap) m = cap;
+    if (m > MAX_RECTS) m = MAX_RECTS;
+    for (int i = 0; i < m; i++) {
+        tmp[i * 5] = rects[i].x0; tmp[i * 5 + 1] = rects[i].y0;
+        tmp[i * 5 + 2] = rects[i].x1; tmp[i * 5 + 3] = rects[i].y1;
+        tmp[i * 5 + 4] = (float)rects[i].kind;
+    }
+    if (m > 0) (*env)->SetFloatArrayRegion(env, out, 0, m * 5, tmp);
+    return m;
+}
+
+static int cap_of(JNIEnv *env, jfloatArray out) {
+    jint cap = (*env)->GetArrayLength(env, out) / 5;
+    return cap < MAX_RECTS ? (cap > 0 ? cap : 1) : MAX_RECTS;
+}
+
+/* Models only (the models thread, while the tracker goes on with newer frames): the result is kept for nativeApply.
+ * Returns the detection count, or -1 when the models failed. */
+JNIEXPORT jint JNICALL Java_org_waaiya_app_Vision_nativeDetect(JNIEnv *env, jclass cls, jlong h, jobject buf, jint w,
+                                                                      jint hh, jint stride, jboolean nsfw) {
+    (void)cls;
+    blur *b = (blur *)(intptr_t)h;
+    const uint8_t *px = buf ? (const uint8_t *)(*env)->GetDirectBufferAddress(env, buf) : NULL;
+    if (!b || !b->v || !px) return -1;
+    b->ndet = im_vision_detect_shapes(b->v, px, w, hh, stride, nsfw ? 1 : 0, b->dets, b->shapes, MAX_DETS);
+    return b->ndet;
+}
+
+/* nativeDetect's result into the tracker, scrollAt = nativeScroll() when its frame went through nativeFrame (the
+ * detections are moved by the scroll since; im_cover_update_late). Same return as nativeFrame. */
+JNIEXPORT jint JNICALL Java_org_waaiya_app_Vision_nativeApply(JNIEnv *env, jclass cls, jlong h, jdouble tMs,
+                                                                     jfloat scrollAt, jfloatArray out) {
+    (void)cls;
+    blur *b = (blur *)(intptr_t)h;
+    if (!b || !b->c) return -1;
+    im_vrect rects[MAX_RECTS];
+    int failed = b->ndet < 0, m;
+    if (failed) m = im_cover_update_shapes(b->c, tMs, NULL, 0, 0, 0, NULL, NULL, -1, rects, cap_of(env, out));
+    else m = im_cover_update_late(b->c, tMs, b->dets, b->shapes, b->ndet, scrollAt, rects, cap_of(env, out));
+    m = write_rects(env, out, rects, m);
+    return failed ? -(m + 1) : m;
+}
+
+/* How far the content has scrolled in total (im_cover_scroll). */
+JNIEXPORT jfloat JNICALL Java_org_waaiya_app_Vision_nativeScroll(JNIEnv *env, jclass cls, jlong h) {
+    (void)env; (void)cls;
+    blur *b = (blur *)(intptr_t)h;
+    return b && b->c ? im_cover_scroll(b->c) : 0;
+}
+
 /* One captured frame (direct ByteBuffer, RGBA8888). models = run the person models, nsfw = also the nudity model.
  * out: float[max * 5] = x0, y0, x1, y1 (0..1), kind (| IM_VK_PART for a strip of an outlined person or a bridge). thumb: optional int[tw * th] ARGB, the frame shrunk by area
  * averaging (the overlay draws it enlarged as the blurred picture). Returns the rect count m, or -(m + 1) when the
@@ -127,23 +184,14 @@ JNIEXPORT jint JNICALL Java_org_waaiya_app_Vision_nativeFrame(JNIEnv *env, jclas
     if (!b || !b->v || !b->c || !px) return -1; /* = failed, no rects */
     im_vrect dets[MAX_DETS], rects[MAX_RECTS]; /* ~21 KB on the stack in all */
     im_vshape shapes[MAX_DETS];
-    float tmp[MAX_RECTS * 5];
     int n = -1, failed = 0;
     if (models) {
         n = im_vision_detect_shapes(b->v, px, w, hh, stride, nsfw ? 1 : 0, dets, shapes, MAX_DETS);
         if (n < 0) failed = 1;
     }
-    jint cap = (*env)->GetArrayLength(env, out) / 5;
     /* the tracker writes no more than the caller can take (it falls back to whole rectangles, never cuts an outline) */
-    int m = im_cover_update_shapes(b->c, tMs, px, w, hh, stride, dets, shapes, n, rects,
-                                   cap < MAX_RECTS ? (cap > 0 ? cap : 1) : MAX_RECTS);
-    if (m > cap) m = cap;
-    for (int i = 0; i < m; i++) {
-        tmp[i * 5] = rects[i].x0; tmp[i * 5 + 1] = rects[i].y0;
-        tmp[i * 5 + 2] = rects[i].x1; tmp[i * 5 + 3] = rects[i].y1;
-        tmp[i * 5 + 4] = (float)rects[i].kind;
-    }
-    if (m > 0) (*env)->SetFloatArrayRegion(env, out, 0, m * 5, tmp);
+    int m = im_cover_update_shapes(b->c, tMs, px, w, hh, stride, dets, shapes, n, rects, cap_of(env, out));
+    m = write_rects(env, out, rects, m);
     if (thumb && tw > 0 && th > 0 && (*env)->GetArrayLength(env, thumb) >= tw * th) {
         jint *t = malloc(sizeof(jint) * (size_t)tw * th);
         if (t) {

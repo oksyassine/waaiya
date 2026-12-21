@@ -22,7 +22,7 @@ CLEAR = 0  # IM_VK_CLEAR (imvision.KINDS)
 
 def people(v, rgba):
     rects = v.detect_raw(rgba, run_nsfw=False)[0]  # views of one buffer the next call overwrites: copy
-    return [VRect.from_buffer_copy(r) for r in rects if r.p_male >= 0]
+    return [VRect.from_buffer_copy(r) for r in rects if r.p_clear >= 0]
 
 
 def matched(a, b):
@@ -50,8 +50,8 @@ def main(paths):
         v.params(reuse_frames=0)
         p0 = people(v, a)
         for r, s in matched(p0, people(v, b)):
-            if r.p_male == s.p_male:
-                fails.append(f"{name}: reuse off, p(man) {r.p_male} came back unchanged")
+            if r.p_clear == s.p_clear:
+                fails.append(f"{name}: reuse off, p(man) {r.p_clear} came back unchanged")
 
         v.params(reuse_frames=2)
         p1 = people(v, a)
@@ -65,14 +65,14 @@ def main(paths):
             later = [m[0][1] for m in seq]
             if r.kind == CLEAR:
                 n_clear += 1
-                if later[0].p_male == r.p_male:
-                    fails.append(f"{name}: a clear person (p {r.p_male:.5f}) was reused")
+                if later[0].p_clear == r.p_clear:
+                    fails.append(f"{name}: a clear person (p {r.p_clear:.5f}) was reused")
             else:
                 n_cov += 1
-                if not (later[0].p_male == r.p_male and later[1].p_male == r.p_male):
-                    fails.append(f"{name}: a covered person was not reused ({r.p_male} -> "
-                                 f"{later[0].p_male}, {later[1].p_male})")
-                if later[2].p_male == r.p_male:
+                if not (later[0].p_clear == r.p_clear and later[1].p_clear == r.p_clear):
+                    fails.append(f"{name}: a covered person was not reused ({r.p_clear} -> "
+                                 f"{later[0].p_clear}, {later[1].p_clear})")
+                if later[2].p_clear == r.p_clear:
                     fails.append(f"{name}: a covered person was still reused after reuse_frames calls")
         v.params(reuse_frames=0)
         people(v, np.zeros_like(a))  # forget, before the next photo

@@ -57,6 +57,8 @@ abstract final class ProtectionRules {
     if (_apps.contains(key)) return v is String ? (csv(v).toList()..sort()).join(',') : null;
     return switch (key) {
       SettingKeys.blurStrictness => v is int && v >= 0 && v <= 2 ? v : null,
+      SettingKeys.blurStrength => v is int && v >= 0 && v <= 3 ? v : null,
+      SettingKeys.blurTarget => v is String && const ['women', 'men'].contains(v) ? v : null,
       SettingKeys.gender => v is String && const ['', 'man', 'woman'].contains(v) ? v : null,
       SettingKeys.protectDelayMinutes => v is int && v >= 0 && v <= 1440 ? v : null,
       _ => null,
@@ -71,6 +73,9 @@ abstract final class ProtectionRules {
     return switch (key) {
       SettingKeys.keepSinging => old != true && value == true,
       SettingKeys.blurStrictness => old is int && (value as int) > old,
+      SettingKeys.blurStrength => old is int && (value as int) > old,
+      // either way: who is covered changes
+      SettingKeys.blurTarget => old is String && value != old,
       SettingKeys.gender => old is String && old.isNotEmpty && value != old,
       SettingKeys.protectDelayMinutes => old is int && (value as int) < old,
       _ => false,

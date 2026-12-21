@@ -81,6 +81,8 @@ object Protection : Feature {
         "mute_women_singing" -> s.muteWomenSinging
         "keep_singing" -> s.keepSinging
         "blur_strictness" -> s.blurStrictness
+        "blur_target" -> s.blurTarget
+        "blur_strength" -> s.blurStrength
         "filter_off_apps" -> s.filterOffApps.sorted().joinToString(",")
         "blur_off_apps" -> s.blurOffApps.sorted().joinToString(",")
         "gender" -> s.gender
@@ -105,6 +107,8 @@ object Protection : Feature {
             "mute_women_singing" -> s.muteWomenSinging = v as Boolean
             "keep_singing" -> s.keepSinging = v as Boolean
             "blur_strictness" -> s.blurStrictness = v as Int
+            "blur_target" -> s.blurTarget = v as String
+            "blur_strength" -> s.blurStrength = v as Int
             "filter_off_apps" -> s.filterOffApps = ProtectionRules.csv(v as String)
             "blur_off_apps" -> s.blurOffApps = ProtectionRules.csv(v as String)
             "gender" -> s.gender = v as String

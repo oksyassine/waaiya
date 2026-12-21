@@ -204,6 +204,8 @@
   "protect_what_apps": "Ilova qoʻshish: {name}",
   "protect_what_strictness": "Xiralashtirishni kamroq qatʼiy qilish",
   "protect_what_gender": "Waaiyadan kim foydalanishini oʻzgartirish",
+  "protect_what_target": "Kim xiralashtirilishini oʻzgartirish",
+  "protect_what_strength": "Xiralikni yengillashtirish",
   "protect_what_delay": "Oʻchirishdan oldingi kutishni oʻzgartirish: {value}",
   "protect_what_pin_change": "PIN-kodni oʻzgartirish",
   "protect_what_pin_clear": "PIN-kodni olib tashlash",
@@ -252,5 +254,6 @@
   "start_no_setup_body_no_links": "Bir martalik sozlash hali bajarilmagan. Usiz Waaiya asl ovozni oʻchira olmaydi: musiqa va filtrlangan ovozni birga eshitasiz.",
   "protect_delay_long_ask": "{value} kutishni tanlaysizmi? Endi filtr yoki istalgan himoyani o‘chirish {value} kutadi, bu kutishni qisqartirish ham shunday.",
   "blur_strict1": "Muvozanatli: taxminan ikki baravar koʻp erkak koʻrsatiladi",
-  "keep_running_killed": "Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi."
+  "keep_running_killed": "Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi.",
+  "report_problem": "Muammo haqida xabar berish"
 }

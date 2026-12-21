@@ -61,6 +61,11 @@ class ShellCovers(private val ctx: Context) {
         runCatching { svc?.update(rects, count) }.onFailure { svc = null }
     }
 
+    /** Person covers' strength (Settings.blurStrength), sent when it changes and again after each connect. */
+    fun setStrength(level: Int) {
+        runCatching { svc?.setStrength(level) }.onFailure { svc = null }
+    }
+
     /**
      * Asks the shell process whether the last updates were drawn ([failed] turns true if not). Called twice a
      * second; the two-way call runs on its own thread so the main thread never waits on the shell.
@@ -91,6 +96,10 @@ class ShellCovers(private val ctx: Context) {
         const val KIND_FAIL_COVER = 90   // the blur cannot keep up and the user chose "cover the screen": opaque
         const val KIND_BADGE = 91        // warning bar
         const val KIND_TEST = 99         // self-test square
+        /** Per [Settings.blurStrength]: a person cover's opacity and the blur of what is under it (pixels). A cover
+         *  is see-through only where the blur applies; where it cannot, it stays opaque. */
+        val STRENGTH_ALPHA = floatArrayOf(1f, 0.92f, 0.82f, 0.7f)
+        val STRENGTH_BLUR = intArrayOf(0, 60, 40, 25)
     }
 }
 
@@ -113,6 +122,9 @@ class CoverService(private val allowedUid: Int) : ICoverService.Stub() {
     @Volatile private var shown = false
     /** An update failed since the last health() call. */
     @Volatile private var updateFailed = false
+    @Volatile private var strength = 0
+    /** setBackgroundBlurRadius failed once: no see-through covers on this phone (they stay opaque). */
+    private var noBlur = false
     private val death = IBinder.DeathRecipient { clear() }
 
     init {
@@ -216,7 +228,17 @@ class CoverService(private val allowedUid: Int) : ICoverService.Stub() {
         call(t, "setPosition", c, x0.toFloat(), y0.toFloat()) // public from API 33, hidden on 31-32
         call(t, "setCrop", c, Rect(0, 0, w, h))
         call(t, "setColor", c, rgb)
-        t.setAlpha(c, 1f)                         // opaque: nothing of what is under shows through
+        // people's covers may show a blurred hint of what is under them (the user's strength); everything else, and
+        // any cover where the blur is not available, is opaque: nothing of what is under shows through
+        val person = kind == Vision.KIND_WOMAN || kind == Vision.KIND_UNSURE ||
+            (kind < ShellCovers.KIND_FAIL_COVER && (kind and Vision.KIND_PART) != 0)
+        val level = if (person && !noBlur) strength else 0
+        var alpha = 1f
+        if (level > 0) runCatching { call(t, "setBackgroundBlurRadius", c, ShellCovers.STRENGTH_BLUR[level]) }
+            .onSuccess { alpha = ShellCovers.STRENGTH_ALPHA[level] }
+            .onFailure { noBlur = true; Log.w("IslamicMute", "covers: no background blur here, covers stay opaque", it) }
+        else runCatching { call(t, "setBackgroundBlurRadius", c, 0) }
+        t.setAlpha(c, alpha)
         // square corners for the whole screen and for strips of an outline (they stack into one shape)
         val square = kind == Vision.KIND_FULL || kind == ShellCovers.KIND_FAIL_COVER ||
             (kind < ShellCovers.KIND_FAIL_COVER && (kind and Vision.KIND_PART) != 0)
@@ -225,6 +247,11 @@ class CoverService(private val allowedUid: Int) : ICoverService.Stub() {
     }
 
     override fun stop() { checkCaller(); clear() }
+
+    override fun setStrength(level: Int) {
+        if (allowedUid >= 0 && Binder.getCallingUid() != allowedUid) return  // one-way: drop, no throw
+        strength = level.coerceIn(0, ShellCovers.STRENGTH_ALPHA.size - 1)
+    }
 
     override fun dumpAudio(service: String, sink: ParcelFileDescriptor): Boolean {
         try {

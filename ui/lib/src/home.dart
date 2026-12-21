@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import 'app.dart';
 import 'backend.dart';
 import 'blur_card.dart';
+import 'captions.dart';
 import 'fix_mistakes.dart';
 import 'licences.dart';
 import 'links_page.dart';
@@ -100,31 +101,39 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [for (final p in pages) _PageIn(active: p == pages[index], child: _body(context, p, s))],
           ),
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: (i) => _go(pages[i]),
-          destinations: [
-            for (final p in pages)
-              TestId(
-                'nav_$p',
-                key: Key('nav_$p'),
-                child: switch (p) {
-                  'filter' => NavigationDestination(
-                      icon: const Icon(Icons.graphic_eq_rounded), label: l.navFilter),
-                  'screen' => NavigationDestination(
-                      icon: const Icon(Icons.blur_on_rounded), label: l.navScreen),
-                  'links' => NavigationDestination(icon: const Icon(Icons.link_rounded), label: l.navLinks),
-                  'setup' => NavigationDestination(
-                      icon: Badge(isLabelVisible: setupMissing, child: const Icon(Icons.build_circle_outlined)),
-                      selectedIcon: Badge(isLabelVisible: setupMissing, child: const Icon(Icons.build_circle)),
-                      label: l.navSetup),
-                  _ => NavigationDestination(
-                      icon: const Icon(Icons.settings_outlined),
-                      selectedIcon: const Icon(Icons.settings),
-                      label: l.navSettings),
-                },
-              ),
-          ],
+        // No tooltips on the bottom bar: the labels are always shown, and a tooltip's
+        // overlay adds semantics nodes that no parent lists. Flutter's Windows
+        // accessibility bridge crashes on those once a screen reader, the touch
+        // keyboard or any other accessibility client reads the window
+        // (Settings then Filter closed the app). See flutter/flutter#183313.
+        bottomNavigationBar: TooltipVisibility(
+          visible: false,
+          child: NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: (i) => _go(pages[i]),
+            destinations: [
+              for (final p in pages)
+                TestId(
+                  'nav_$p',
+                  key: Key('nav_$p'),
+                  child: switch (p) {
+                    'filter' => NavigationDestination(
+                        icon: const Icon(Icons.graphic_eq_rounded), label: l.navFilter),
+                    'screen' => NavigationDestination(
+                        icon: const Icon(Icons.blur_on_rounded), label: l.navScreen),
+                    'links' => NavigationDestination(icon: const Icon(Icons.link_rounded), label: l.navLinks),
+                    'setup' => NavigationDestination(
+                        icon: Badge(isLabelVisible: setupMissing, child: const Icon(Icons.build_circle_outlined)),
+                        selectedIcon: Badge(isLabelVisible: setupMissing, child: const Icon(Icons.build_circle)),
+                        label: l.navSetup),
+                    _ => NavigationDestination(
+                        icon: const Icon(Icons.settings_outlined),
+                        selectedIcon: const Icon(Icons.settings),
+                        label: l.navSettings),
+                  },
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -151,6 +160,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const KeepRunningCard(),
             const FilterOptionsCard(),
             const FilterAppsCard(),
+            const CaptionsCard(),
           ],
         ),
       'screen' => PageColumn(
@@ -197,6 +207,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 key: const Key('diagnostics'),
                 onPressed: () => showDiagnostics(context),
                 child: Text(l.diagButton),
+              ),
+            ),
+            // the website's problem-report form, in the person's own browser
+            TestId(
+              'report_problem',
+              child: TextButton(
+                key: const Key('report_problem'),
+                onPressed: () => openReportForm(context),
+                child: Text(l.reportProblem),
               ),
             ),
             TextButton(
@@ -455,6 +474,11 @@ class GeneralSettingsCard extends StatelessWidget {
   }
 }
 
+/// "Report a problem": the website's form in the person's own browser, the Arabic page in Arabic, else the English
+/// one. Waaiya itself sends nothing.
+Future<void> openReportForm(BuildContext context) =>
+    runAction(context, (b) => b.openUrl(reportProblemUrl(AppLocalizations.of(context).localeName)));
+
 /// The diagnostics report (MainActivity.showDiagnostics): what the app sees, to copy and give to whoever helps.
 Future<void> showDiagnostics(BuildContext context) async {
   final l = AppLocalizations.of(context);
@@ -472,7 +496,17 @@ Future<void> showDiagnostics(BuildContext context) async {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(s.platform == 'android' ? l.diagNote : l.diagNoteDesktop),
-            const SizedBox(height: 12),
+            // where to give it: the website's form (copy the report, then paste it there); above the report, which
+            // can be long
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const Key('diag_report_problem'),
+                onPressed: () => openReportForm(context),
+                child: Text(l.reportProblem),
+              ),
+            ),
+            const SizedBox(height: 4),
             // the report is technical English: read left to right whatever the language
             Directionality(
               textDirection: TextDirection.ltr,

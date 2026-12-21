@@ -256,6 +256,30 @@
     <string name="blur_strict_1_short">equilibrado</string>
     <string name="blur_strict_2_short">flexible</string>
     <string name="blur_strict_help">Una persona solo se muestra cuando la aplicación está segura de que es un hombre; todas las demás se desenfocan. Estricto muestra a unos 7 hombres de cada 100; equilibrado, a unos 14; flexible, a unos 16. Aun así, se escapan algunas mujeres; cada nivel menos estricto deja escapar aproximadamente 1 más de cada 100.</string>
+    <string name="blur_men_title">Desenfocar imágenes de hombres</string>
+    <string name="blur_men_body">Cubre todo el cuerpo. Si la aplicación no está segura de que una persona es una mujer, también la cubre.</string>
+    <string name="blur_target_title">A quién desenfocar</string>
+    <string name="blur_target_value">A quién desenfocar: %1$s</string>
+    <string name="blur_target_women">Mujeres</string>
+    <string name="blur_target_men">Hombres</string>
+    <string name="blur_target_help">Tu propia elección, sin importar lo que respondiste sobre ti al principio.</string>
+    <string name="blur_strict_title_men">Cuánta certeza antes de mostrar a una mujer</string>
+    <string name="blur_strict_value_men">Cuánta certeza antes de mostrar a una mujer: %1$s</string>
+    <string name="blur_strict_0_men">Estricto: solo las personas que la aplicación casi seguro identifica como mujeres</string>
+    <string name="blur_strict_1_men">Equilibrado: más mujeres quedan sin cubrir</string>
+    <string name="blur_strict_2_men">Flexible: algunas mujeres más que equilibrado</string>
+    <string name="blur_strict_help_men">Una persona solo se muestra cuando la aplicación está segura de que es una mujer; todas las demás se desenfocan. Aun así se escapan algunos hombres, unos pocos más con cada paso menos estricto.</string>
+    <string name="blur_strength_title">Intensidad del desenfoque</string>
+    <string name="blur_strength_value">Intensidad del desenfoque: %1$s</string>
+    <string name="blur_strength_0">Completa: no se ve nada</string>
+    <string name="blur_strength_1">Fuerte</string>
+    <string name="blur_strength_2">Media</string>
+    <string name="blur_strength_3">Ligera: las formas se ven un poco</string>
+    <string name="blur_strength_0_short">completa</string>
+    <string name="blur_strength_1_short">fuerte</string>
+    <string name="blur_strength_2_short">media</string>
+    <string name="blur_strength_3_short">ligera</string>
+    <string name="blur_strength_help">Solo para personas: las imágenes indecentes y las zonas que cubres tú mismo siempre quedan totalmente ocultas. En algunos teléfonos la cubierta queda totalmente oculta elijas lo que elijas.</string>
     <!-- Filtro en directo: problemas explicados con palabras, el informe de diagnóstico -->
     <string name="state_on_not_muted">El sonido original aún no está silenciado, así que oye la música junto con el sonido filtrado. Termine la configuración inicial en la página «Configuración».</string>
     <string name="state_on_mute_failing">Waaiya no puede silenciar el sonido original de la aplicación que suena ahora, así que puede que aún se oiga la música. Detenga e inicie el filtrado. Si sigue igual, envíe el informe de diagnóstico (Ajustes).</string>
@@ -453,4 +477,24 @@
     <string name="simple_channel_help">Si no oye nada, o el sonido sale por el altavoz del teléfono con los auriculares puestos, pruebe el otro canal. «Notificación» queda en silencio mientras el teléfono está en vibración o en «No molestar».</string>
     <string name="simple_test_note">Esto es una prueba. Después de probarlo (altavoz, auriculares, Bluetooth), por favor, envíe el informe de diagnóstico desde Ajustes.</string>
     <string name="simple_on_detail">Modo sencillo (prueba): el sonido multimedia está silenciado mientras Waaiya filtra.</string>
+    <!-- Live captions (docs/CAPTIONS.md) -->
+    <string name="captions_card_title">Subtítulos en directo</string>
+    <string name="captions_card_body">Escribe en la pantalla lo que se dice en árabe, en una jutba o una clase: para personas sordas o con pérdida auditiva. Funciona en el teléfono, sin internet.</string>
+    <string name="captions_card_open">Abrir subtítulos</string>
+    <string name="captions_card_missing">Esta versión de Waaiya no tiene el modelo de voz en árabe, así que no puede escribir subtítulos.</string>
+    <string name="captions_title">Subtítulos en directo</string>
+    <string name="captions_listening">Escuchando</string>
+    <string name="captions_paused">En pausa</string>
+    <string name="captions_pause">Pausa</string>
+    <string name="captions_resume">Continuar</string>
+    <string name="captions_clear">Borrar</string>
+    <string name="captions_smaller">Texto más pequeño</string>
+    <string name="captions_bigger">Texto más grande</string>
+    <string name="captions_colours">Colores</string>
+    <string name="captions_clean">Quitar primero los ruidos de fondo</string>
+    <string name="captions_hint">Apunta el teléfono hacia el imán o el altavoz. El texto se escribe en el teléfono; no se envía nada.</string>
+    <string name="captions_no_mic">Waaiya necesita el micrófono para escribir lo que se dice. Permítelo y vuelve a abrir esta pantalla.</string>
+    <string name="captions_failed">Los subtítulos no pudieron empezar en este teléfono.</string>
+    <string name="captions_slow">Este teléfono es lento para los subtítulos en directo, así que el texto puede llegar tarde.</string>
+    <string name="captions_note">Lo escribe el teléfono: algunas palabras pueden estar mal.</string>
 </resources>

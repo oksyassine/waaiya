@@ -1,0 +1,2 @@
+Notification text: with “Show notification text while filtering” on, a start from the Quick Settings tile could leave every notification blank until filtering stopped. Waaiya now starts the capture only once Android has taken the setting, and the diagnostics report says how each start went.
+Screen blur: animals are no longer covered (new picture model), and a person already covered on a still screen is not checked again, so the blur does less work.

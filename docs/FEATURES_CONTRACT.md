@@ -25,7 +25,7 @@ Settings (Android `Settings.kt`, Dart `SettingKeys`/`WaaiyaSettings`, `UiBridge.
 | `blur_off_apps` | String, `""`: comma-separated package names | A |
 | `keep_singing` | bool, false | D |
 | `prayer_silent` | bool, false | C |
-| `prayer_silent_minutes` | int, 20, 5..90 | C |
+| `prayer_silent_minutes_fajr`, `_dhuhr`, `_asr`, `_maghrib`, `_isha` | int, 20, 5..90 each (unset: the former single `prayer_silent_minutes`) | C |
 | `prayer_adhan_mute` | bool, false | C |
 | `prayer_adhan_minutes` | int, 5, 1..30 | C |
 | `prayer_place` | String, `""`: bundled city id or `custom:LAT,LON,TZID` | C |

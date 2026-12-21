@@ -256,6 +256,30 @@
     <string name="blur_strict_1_short">tsaka-tsaki</string>
     <string name="blur_strict_2_short">sassauci</string>
     <string name="blur_strict_help">Ana nuna mutum ne kawai idan manhajar ta tabbatar namiji ne; duk sauran ana dusashe su. Tsantsan yana nuna kusan maza 7 cikin 100; tsaka-tsaki kusan 14, sassauci kusan 16. Har yanzu wasu mata suna tsallakewa; kowane mataki na rage tsantsan yana barin kusan ƙarin 1 cikin 100 su tsallake.</string>
+    <string name="blur_men_title">Dusashe hotunan maza</string>
+    <string name="blur_men_body">Ana rufe dukkan jiki. Idan manhajar ba ta tabbata cewa mutum mace ce ba, ana rufe ta ita ma.</string>
+    <string name="blur_target_title">Wa za a dusashe</string>
+    <string name="blur_target_value">Wa za a dusashe: %1$s</string>
+    <string name="blur_target_women">Mata</string>
+    <string name="blur_target_men">Maza</string>
+    <string name="blur_target_help">Zaɓinka na kanka, ko da me ka amsa game da kanka a farko.</string>
+    <string name="blur_strict_title_men">Yawan tabbaci kafin a nuna mace</string>
+    <string name="blur_strict_value_men">Yawan tabbaci kafin a nuna mace: %1$s</string>
+    <string name="blur_strict_0_men">Tsantsan: sai mutanen da manhajar ta kusan tabbatar mata ne kawai</string>
+    <string name="blur_strict_1_men">Tsaka-tsaki: ƙarin mata za su kasance ba a rufe ba</string>
+    <string name="blur_strict_2_men">Sassauci: ɗan ƙarin mata fiye da tsaka-tsaki</string>
+    <string name="blur_strict_help_men">Ana nuna mutum ne kawai idan manhajar ta tabbata mace ce; ana dusashe kowa da kowa. Duk da haka wasu maza na tsallakewa, kaɗan fiye da haka a kowane mataki mara tsauri.</string>
+    <string name="blur_strength_title">Ƙarfin dusashewa</string>
+    <string name="blur_strength_value">Ƙarfin dusashewa: %1$s</string>
+    <string name="blur_strength_0">Cikakke: babu abin da ke bayyana</string>
+    <string name="blur_strength_1">Mai ƙarfi</string>
+    <string name="blur_strength_2">Matsakaici</string>
+    <string name="blur_strength_3">Mara nauyi: siffofi na ɗan bayyana</string>
+    <string name="blur_strength_0_short">cikakke</string>
+    <string name="blur_strength_1_short">mai ƙarfi</string>
+    <string name="blur_strength_2_short">matsakaici</string>
+    <string name="blur_strength_3_short">mara nauyi</string>
+    <string name="blur_strength_help">Don mutane kawai: hotuna marasa kunya da wuraren da ka rufe da kanka koyaushe suna kasancewa a ɓoye gaba ɗaya. A wasu wayoyi murfin yana kasancewa a ɓoye gaba ɗaya ko me ka zaɓa.</string>
     <!-- Live filter: problems said in words, the diagnostics report -->
     <string name="state_on_not_muted">Ba a yi wa ainihin sauti shiru ba tukuna, don haka kuna jin kiɗan tare da sautin da aka tace. Ku kammala saitin sau ɗaya a shafin “Saiti”.</string>
     <string name="state_on_mute_failing">Waaiya ba zai iya yi wa ainihin sautin manhajar da ke kunne yanzu shiru ba, don haka ana iya jin kiɗan har yanzu. Ku dakatar da tacewa sannan ku sake farawa. Idan ya ci gaba, ku tura rahoton bincike (Saituna).</string>
@@ -453,4 +477,24 @@
     <string name="simple_channel_help">Idan ba ku jin komai, ko sauti yana fitowa daga lasifikar wayar alhali belun kunne na ciki, gwada ɗayan hanyar. “Sanarwa” ba ta da sauti idan wayar tana kan girgiza ko “Do Not Disturb”.</string>
     <string name="simple_test_note">Wannan gwaji ne. Bayan kun gwada shi (lasifika, belun kunne, Bluetooth), don Allah ku tura rahoton bincike daga Saituna.</string>
     <string name="simple_on_detail">Yanayi mai sauƙi (gwaji): an kashe sautin media yayin da Waaiya ke tacewa.</string>
+    <!-- Live captions (docs/CAPTIONS.md) -->
+    <string name="captions_card_title">Rubutun magana kai tsaye</string>
+    <string name="captions_card_body">Yana rubuta abin da ake faɗa da Larabci a allo, a huɗuba ko darasi: don kurame da masu ƙarancin ji. Yana aiki a waya, ba tare da intanet ba.</string>
+    <string name="captions_card_open">Buɗe rubutun magana</string>
+    <string name="captions_card_missing">Wannan sigar Waaiya ba ta da samfurin maganar Larabci, don haka ba za ta iya rubuta magana ba.</string>
+    <string name="captions_title">Rubutun magana kai tsaye</string>
+    <string name="captions_listening">Tana sauraro</string>
+    <string name="captions_paused">An dakata</string>
+    <string name="captions_pause">Dakata</string>
+    <string name="captions_resume">Ci gaba</string>
+    <string name="captions_clear">Share</string>
+    <string name="captions_smaller">Ƙaramin rubutu</string>
+    <string name="captions_bigger">Babban rubutu</string>
+    <string name="captions_colours">Launuka</string>
+    <string name="captions_clean">Cire sautin bango tukuna</string>
+    <string name="captions_hint">Juya wayar zuwa ga liman ko lasifika. Ana rubuta rubutun a waya; ba a aika komai.</string>
+    <string name="captions_no_mic">Waaiya na buƙatar makirufo don rubuta abin da ake faɗa. Ba da izini, sannan ka sake buɗe wannan allon.</string>
+    <string name="captions_failed">Rubutun magana bai iya farawa a wannan wayar ba.</string>
+    <string name="captions_slow">Wannan wayar tana da jinkiri ga rubutun magana kai tsaye, don haka rubutun zai iya makara.</string>
+    <string name="captions_note">Waya ce ta rubuta: wasu kalmomi na iya zama ba daidai ba.</string>
 </resources>

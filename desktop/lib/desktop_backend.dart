@@ -399,6 +399,7 @@ class DesktopBackend extends MemoryBackend {
     SettingKeys.blurWomen,
     SettingKeys.blurNudity,
     SettingKeys.blurStrictness,
+    SettingKeys.blurTarget,
     SettingKeys.blurFailCover,
   };
 
@@ -724,6 +725,16 @@ class DesktopBackend extends MemoryBackend {
   Future<void> showSavedLink() async {
     final p = state.linkSave.path;
     if (p != null) await showInFolder(p, windows: windows);
+  }
+
+  /// A page of Waaiya's website (the problem-report form) in the default browser; nothing else is opened.
+  @override
+  Future<void> openUrl(String url) async {
+    final u = Uri.tryParse(url);
+    if (!url.startsWith(websitePrefix) || u == null || u.scheme != 'https' || u.host != 'waaiya.mssid.org') {
+      throw BackendException('bad_args', 'not a page of the website: $url');
+    }
+    if (!await _openUrl(url)) throw const BackendException('failed', 'the browser did not open');
   }
 
   // --- diagnostics ---

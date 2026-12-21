@@ -67,6 +67,7 @@ object Diagnostics {
         appendLine("Shizuku: ${ShizukuSetup.state(ctx)}")
         appendLine("Notification text (Android 15+): permission ${yes(ScreenShareProtection.canWrite(ctx))}, " +
             "on ${yes(Settings(ctx).showNotificationText)}, Android's protection off now ${yes(ScreenShareProtection.protectionOff(ctx))}")
+        ScreenShareProtection.startNote?.let { appendLine("Notification text in this capture: $it") }
         appendLine("Last setup: " + SetupLog.report(ctx))
         appendLine("Microphone permission: ${yes(granted(android.Manifest.permission.RECORD_AUDIO))}")
         appendLine("Notifications: ${yes(ctx.getSystemService(NotificationManager::class.java).areNotificationsEnabled())}")
@@ -153,7 +154,7 @@ object Diagnostics {
         appendLine()
 
         appendLine("[Screen blur]")
-        appendLine("On ${yes(s.blurEnabled)}, women ${yes(s.blurWomen)}, immodest images ${yes(s.blurNudity)}, strictness ${s.blurStrictness}, " +
+        appendLine("On ${yes(s.blurEnabled)}, people ${yes(s.blurWomen)} (${s.blurTarget}), strength ${s.blurStrength}, immodest images ${yes(s.blurNudity)}, strictness ${s.blurStrictness}, " +
             "cover when failing ${yes(s.blurFailCover)}")
         appendLine("State: ${ScreenBlur.state ?: "off"}, draw over apps ${yes(android.provider.Settings.canDrawOverlays(ctx))}, " +
             "accessibility build ${yes(BuildConfig.BLUR_A11Y)}")

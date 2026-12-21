@@ -204,6 +204,8 @@
   "protect_what_apps": "Ajouter une application à : {name}",
   "protect_what_strictness": "Rendre le flou moins strict",
   "protect_what_gender": "Changer qui utilise Waaiya",
+  "protect_what_target": "Changer qui est flouté",
+  "protect_what_strength": "Rendre le flou plus léger",
   "protect_what_delay": "Changer le délai avant l'arrêt : {value}",
   "protect_what_pin_change": "Changer le code",
   "protect_what_pin_clear": "Supprimer le code",
@@ -252,5 +254,6 @@
   "start_no_setup_body_no_links": "La configuration initiale n'est pas encore faite. Sans elle, Waaiya ne peut pas couper le son d'origine : vous entendrez la musique et le son filtré en même temps.",
   "protect_delay_long_ask": "Choisir une attente de {value} ? Désormais, désactiver le filtre ou une protection attendra {value}, de même que raccourcir cette attente.",
   "blur_strict1": "Équilibré : environ deux fois plus d'hommes montrés",
-  "keep_running_killed": "Android a fermé Waaiya pendant le filtrage : le son n'était donc plus filtré."
+  "keep_running_killed": "Android a fermé Waaiya pendant le filtrage : le son n'était donc plus filtré.",
+  "report_problem": "Signaler un problème"
 }

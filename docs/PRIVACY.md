@@ -1,6 +1,6 @@
 # Waaiya privacy policy
 
-Last change: 2026-11-25. Applies to Waaiya on Android, Linux and Windows. [العربية أدناه](#سياسة-الخصوصية)
+Last change: 2026-11-29. Applies to Waaiya on Android, Linux and Windows. [العربية أدناه](#سياسة-الخصوصية)
 
 ## In short
 
@@ -23,6 +23,7 @@ you share go to whoever you share them with.
 | Windows: the Microsoft Store updates Waaiya | Microsoft, as for every Store app | As in Microsoft's own privacy statement |
 | Android (the app from the website or GitHub; store builds have no updater): the check for a new version, once a day and when you open Waaiya, never while filtering. Turn it off in Settings, "App updates" | waaiya.mssid.org (our website, hosted by o2switch in France) reads the file `downloads/waaiya-update.json` (`downloads/update.json` for the old app, 0.2.14 and before), with the client name `Waaiya-Update/1` only: no device, version or identifier. Your phone compares the versions itself | What any website learns from a visitor: your IP address and the time |
 | Android: you tap "Update now" | waaiya.mssid.org again, for the update file (only the changes when possible). Your phone checks it is the published file, signed like the app you have, before Android's installer asks you to confirm | The same, and which update file was downloaded |
+| You tap "Report a problem" (Settings, or in the diagnostics report) | Nothing from Waaiya: it hands the address of the report form on waaiya.mssid.org to your own web browser, which opens the page as usual. Waaiya itself sends nothing, not even the diagnostics report | What the website learns from any visit (see "The website's visit count"), and your report only if you fill in the form and send it (see "The website's problem-report form") |
 
 Nothing else opens a network connection. The filter, the women's-singing detector and the screen blur are checked
 for this on every change of the code: a test runs them with every internet connection refused and fails if any of
@@ -111,6 +112,31 @@ or used for anything else. To limit abuse the form counts sends per address for 
 day). To have your address deleted, use "Leave the test" on the same page; to leave the test itself, leave the group
 and the program in Google Play.
 
+## The website's problem-report form
+
+If you send a report from the form at the end of waaiya.mssid.org, what you write, the platform you chose, the device
+and version if you give them, your email address if you give it, and the page's language are sent to our website
+(hosted by o2switch in France) and kept there in a file outside the public site, with the time. The developer is told
+of each report by a Telegram bot (so the report passes through Telegram). It is used only to understand and fix the
+problem and, if you gave an address, to answer you; it is never published, given to anyone else or used for anything
+else. Reports are deleted after one year at the latest; to have yours deleted sooner, write to
+support@waaiya.mssid.org. To limit abuse the form counts sends per address for an hour (as a hash that changes every
+day). Please do not write passwords or other private details in it.
+
+## The website's visit count
+
+The apps count nothing. The website, waaiya.mssid.org, counts its own visits so the developer can see how people find
+Waaiya: the pages seen, for how long and how far down, clicks on its links and buttons (for example which download), the site or
+campaign tag you came from, and, without their content, three moments: a "Try it on your sound" started, finished
+(with the clip's length) or failed (with the error's code), and the tester form sent. Nothing you type, no file, link
+or sound is counted. There is no cookie and no lasting identifier: a visit's random id lives in the browser tab and
+ends with it. Your browser keeps, on your device only, the date of your first visit (so a later visit counts as a
+returning one, without linking the two) and, if you chose it, that the count is off. The counts go to Mssid's own analytics server (o2switch, France), which turns your address into a
+country and city and then drops it, and counts visitors per day with a hash that changes every day, so two days
+cannot be linked. Browser details kept: device type, system, browser, language, time zone, screen size and light or dark theme. Records
+are deleted after 400 days and are never sold, shared or used for advertising. Do Not Track or Global Privacy
+Control turns the count off, and so does opening any page with `?stats=off` (`?stats=on` turns it back on).
+
 ## Changes and contact
 
 Waaiya is made by Mssid, which is responsible for this app, the website and this policy. Questions, or a request about data the website
@@ -123,7 +149,7 @@ Changes to this policy are made in this file in that public repository, where th
 
 ## سياسة الخصوصية
 
-آخر تعديل: 2026-11-25. تنطبق على واعية في أندرويد ولينكس وويندوز.
+آخر تعديل: 2026-11-29. تنطبق على واعية في أندرويد ولينكس وويندوز.
 
 ### باختصار
 
@@ -149,6 +175,9 @@ Changes to this policy are made in this file in that public repository, where th
   فيعرف الموقع ما يعرفه أي موقع عن زائره: عنوان IP والوقت.
 - في أندرويد، حين تضغط «حدِّث الآن»: يُنزَّل ملف التحديث من الموقع نفسه (التغييرات فقط إن أمكن)، ويتحقق هاتفك أنه الملف
   المنشور وأنه موقَّع كالتطبيق الذي لديك، ثم يطلب منك مثبّت أندرويد التأكيد.
+- حين تضغط «أبلغ عن مشكلة» (في الإعدادات أو في تقرير التشخيص): لا تتصل واعية بشيء، بل تعطي عنوان نموذج الإبلاغ في
+  waaiya.mssid.org لمتصفحك فيفتح الصفحة كعادته، ولا ترسل واعية نفسها شيئًا، ولا تقرير التشخيص. فيعرف الموقع ما يعرفه من أي
+  زيارة (انظر «عدّ زيارات الموقع»)، ولا يصله بلاغك إلا إن ملأت النموذج وأرسلته (انظر «نموذج الإبلاغ عن مشكلة في الموقع»).
 
 لا شيء غير ذلك يتصل بالشبكة. يُختبر هذا مع كل تعديل في الشيفرة: تُشغَّل المرشحات والتغطية مع منع كل اتصال بالإنترنت،
 ويفشل الاختبار إن حاول أحدها الاتصال.
@@ -230,6 +259,28 @@ support@waaiya.mssid.org، بخادم المطوّر نفسه الذي يقرأ 
 في Telegram (فتمرّ الرسالة بـ Telegram). لا يُنشر العنوان، ولا يُعطى لأحد، ولا يُستعمل لغير ذلك. وللحدّ من إساءة الاستخدام
 يعدّ النموذج الإرسالات لكل عنوان مدة ساعة (بصيغة مشفّرة تتغير كل يوم). ولحذف عنوانك، استعمل «الخروج من الاختبار» في الصفحة
 نفسها؛ ولترك الاختبار نفسه، غادر المجموعة والبرنامج في Google Play.
+
+### نموذج الإبلاغ عن مشكلة في الموقع
+
+إن أرسلت بلاغًا من النموذج في آخر waaiya.mssid.org، يُرسَل ما تكتبه، والمنصة التي اخترتها، والجهاز والإصدار إن ذكرتهما،
+وبريدك إن ذكرته، ولغة الصفحة، إلى موقعنا (لدى o2switch في فرنسا) ويُحفظ فيه في ملف خارج الموقع العام، مع الوقت. ويُخبَر
+المطوّر بكل بلاغ عبر بوت في تيليغرام (فيمرّ البلاغ عبر تيليغرام). ولا يُستعمل إلا لفهم المشكلة وإصلاحها، وللرد عليك إن
+ذكرت بريدك؛ ولا يُنشر ولا يُعطى لأحد ولا يُستعمل لغير ذلك. وتُحذف البلاغات بعد سنة على الأكثر؛ ولحذف بلاغك قبل ذلك، راسل
+support@waaiya.mssid.org. وللحدّ من الإساءة يعدّ النموذج الإرسالات لكل عنوان مدة ساعة (بصيغة مشفّرة تتغير كل يوم). لا تكتب
+فيه كلمات مرور ولا بيانات خاصة.
+
+### عدّ زيارات الموقع
+
+التطبيقات لا تعدّ شيئًا. أما الموقع waaiya.mssid.org فيعدّ زياراته ليعرف المطوّر كيف يصل الناس إلى واعية: الصفحات التي
+فُتحت ومدتها وإلى أين نزلت فيها، والنقرات على روابطه وأزراره (أي تنزيل اختير مثلًا)، والموقع أو وسم الحملة الذي جئت منه، ودون محتواها ثلاث
+لحظات: بدء «جرّبها على صوتك» ونجاحه (مع طول المقطع) أو تعذّره (مع رمز الخطأ)، وإرسال نموذج الاختبار. لا يُعدّ شيء مما
+تكتبه، ولا ملف ولا رابط ولا صوت. لا ملفات تعريف ارتباط (cookies) ولا معرِّف دائم: للزيارة رقم عشوائي يعيش في لسان المتصفح
+وينتهي معه. ويحفظ متصفحك على جهازك وحده تاريخ زيارتك الأولى (لتُعدّ الزيارة اللاحقة زيارة عائدة دون ربط بينهما)،
+وإيقافك للعدّ إن اخترته. وتذهب الأعداد إلى خادم الإحصاء الخاص بـ Mssid (لدى o2switch في فرنسا)، فيستخرج من عنوانك البلد والمدينة ثم
+يُهمله، ويعدّ الزوار في كل يوم بصيغة مشفّرة تتغير كل يوم فلا يُربط يوم بآخر. ويُحفظ من المتصفح: نوع الجهاز والنظام والمتصفح
+واللغة والمنطقة الزمنية وحجم الشاشة والوضع الفاتح أو الداكن. تُحذف السجلات بعد 400 يوم، ولا تُباع ولا تُعطى لأحد ولا تُستعمل للإعلان. ويوقف العدَّ
+إعدادُ «عدم التتبع» (Do Not Track) أو Global Privacy Control في المتصفح، وكذلك فتح أي صفحة بإضافة `?stats=off`
+(و`?stats=on` يعيده).
 
 ### التغييرات والتواصل
 

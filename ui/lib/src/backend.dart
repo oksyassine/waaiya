@@ -17,6 +17,14 @@ abstract final class SettingKeys {
   /// Screen blur: who is left uncovered. 0 strict (default), 1 balanced, 2 relaxed (Settings.blurStrictness).
   static const blurStrictness = 'blur_strictness';
 
+  /// Screen blur, the people switch ([blurWomen]): "women" (default) or "men", whatever [gender] says
+  /// (Settings.blurTarget).
+  static const blurTarget = 'blur_target';
+
+  /// Screen blur: how much of what is under a person's cover shows. 0 fully hidden (default), 1 strong, 2 medium,
+  /// 3 light (Settings.blurStrength).
+  static const blurStrength = 'blur_strength';
+
   /// Live filter in stereo; off = mono (owner's decision 0.2.10: about half the battery, keeps up on more
   /// devices). Settings.audioStereo.
   static const audioStereo = 'audio_stereo';
@@ -47,9 +55,21 @@ abstract final class SettingKeys {
   static const showNotificationText = 'show_notification_text';
   static const keepAtLock = 'keep_at_lock';
 
-  /// Phone silent for [prayerSilentMinutes] from each prayer time; media muted [prayerAdhanMinutes] at the adhan.
+  /// Phone silent from each prayer time for that prayer's minutes ([prayerSilentMinutes]: prayer key -> setting key);
+  /// media muted [prayerAdhanMinutes] at the adhan.
   static const prayerSilent = 'prayer_silent';
-  static const prayerSilentMinutes = 'prayer_silent_minutes';
+  static const prayerSilentMinutesFajr = 'prayer_silent_minutes_fajr';
+  static const prayerSilentMinutesDhuhr = 'prayer_silent_minutes_dhuhr';
+  static const prayerSilentMinutesAsr = 'prayer_silent_minutes_asr';
+  static const prayerSilentMinutesMaghrib = 'prayer_silent_minutes_maghrib';
+  static const prayerSilentMinutesIsha = 'prayer_silent_minutes_isha';
+  static const prayerSilentMinutes = {
+    'fajr': prayerSilentMinutesFajr,
+    'dhuhr': prayerSilentMinutesDhuhr,
+    'asr': prayerSilentMinutesAsr,
+    'maghrib': prayerSilentMinutesMaghrib,
+    'isha': prayerSilentMinutesIsha,
+  };
   static const prayerAdhanMute = 'prayer_adhan_mute';
   static const prayerAdhanMinutes = 'prayer_adhan_minutes';
 
@@ -72,7 +92,12 @@ abstract final class SettingKeys {
   /// Integer settings and their allowed range (inclusive).
   static const Map<String, (int, int)> ranges = {
     blurStrictness: (0, 2),
-    prayerSilentMinutes: (5, 90),
+    blurStrength: (0, 3),
+    prayerSilentMinutesFajr: (5, 90),
+    prayerSilentMinutesDhuhr: (5, 90),
+    prayerSilentMinutesAsr: (5, 90),
+    prayerSilentMinutesMaghrib: (5, 90),
+    prayerSilentMinutesIsha: (5, 90),
     prayerAdhanMinutes: (1, 30),
     prayerMethod: (0, 15),
     prayerAsr: (0, 1),
@@ -90,6 +115,8 @@ abstract final class SettingKeys {
     blurNudity: false,
     blurFailCover: true,
     blurStrictness: 0,
+    blurTarget: 'women',
+    blurStrength: 0,
     audioStereo: false,
     holdSilence: true,
     simpleMode: false,
@@ -99,7 +126,11 @@ abstract final class SettingKeys {
     keepSinging: false,
     showNotificationText: false,
     prayerSilent: false,
-    prayerSilentMinutes: 20,
+    prayerSilentMinutesFajr: 20,
+    prayerSilentMinutesDhuhr: 20,
+    prayerSilentMinutesAsr: 20,
+    prayerSilentMinutesMaghrib: 20,
+    prayerSilentMinutesIsha: 20,
     prayerAdhanMute: false,
     prayerAdhanMinutes: 5,
     prayerPlace: '',
@@ -123,6 +154,7 @@ abstract final class SettingKeys {
     if (def is String) {
       if (value is! String) return '"$key" takes a string';
       if (key == gender && !const {'', 'man', 'woman'}.contains(value)) return 'gender is "", "man" or "woman"';
+      if (key == blurTarget && !const {'women', 'men'}.contains(value)) return 'blur_target is "women" or "men"';
       if (key == simpleChannel && !const {'alarm', 'notification'}.contains(value)) {
         return 'simple_channel is "alarm" or "notification"';
       }
@@ -143,6 +175,8 @@ class WaaiyaSettings {
     this.blurNudity = false,
     this.blurFailCover = true,
     this.blurStrictness = 0,
+    this.blurTarget = 'women',
+    this.blurStrength = 0,
     this.audioStereo = false,
     this.holdSilence = true,
     this.simpleMode = false,
@@ -151,7 +185,7 @@ class WaaiyaSettings {
     this.blurOffApps = const [],
     this.keepSinging = false,
     this.prayerSilent = false,
-    this.prayerSilentMinutes = 20,
+    this.prayerSilentMinutes = const {},
     this.prayerAdhanMute = false,
     this.prayerAdhanMinutes = 5,
     this.prayerPlace = '',
@@ -172,6 +206,8 @@ class WaaiyaSettings {
         blurNudity: _bool(m[SettingKeys.blurNudity], false),
         blurFailCover: _bool(m[SettingKeys.blurFailCover], true),
         blurStrictness: _int(m[SettingKeys.blurStrictness]).clamp(0, 2),
+        blurTarget: _str(m[SettingKeys.blurTarget]) == 'men' ? 'men' : 'women',
+        blurStrength: _int(m[SettingKeys.blurStrength]).clamp(0, 3),
         audioStereo: _bool(m[SettingKeys.audioStereo], false),
         holdSilence: _bool(m[SettingKeys.holdSilence], true),
         simpleMode: _bool(m[SettingKeys.simpleMode], false),
@@ -180,7 +216,9 @@ class WaaiyaSettings {
         blurOffApps: _csv(m[SettingKeys.blurOffApps]),
         keepSinging: _bool(m[SettingKeys.keepSinging], false),
         prayerSilent: _bool(m[SettingKeys.prayerSilent], false),
-        prayerSilentMinutes: _intOr(m[SettingKeys.prayerSilentMinutes], 20).clamp(5, 90),
+        prayerSilentMinutes: {
+          for (final e in SettingKeys.prayerSilentMinutes.entries) e.key: _intOr(m[e.value], 20).clamp(5, 90),
+        },
         prayerAdhanMute: _bool(m[SettingKeys.prayerAdhanMute], false),
         prayerAdhanMinutes: _intOr(m[SettingKeys.prayerAdhanMinutes], 5).clamp(1, 30),
         prayerPlace: _str(m[SettingKeys.prayerPlace]) ?? '',
@@ -205,6 +243,12 @@ class WaaiyaSettings {
 
   /// 0 strict (default), 1 balanced, 2 relaxed.
   final int blurStrictness;
+
+  /// "women" or "men" (Settings.blurTarget).
+  final String blurTarget;
+
+  /// 0 fully hidden .. 3 light (Settings.blurStrength).
+  final int blurStrength;
   final bool audioStereo;
   final bool holdSilence;
   final bool simpleMode;
@@ -215,7 +259,9 @@ class WaaiyaSettings {
   final List<String> blurOffApps;
   final bool keepSinging;
   final bool prayerSilent;
-  final int prayerSilentMinutes;
+
+  /// By prayer key ("fajr" ... "isha"); read it with [silentMinutes].
+  final Map<String, int> prayerSilentMinutes;
   final bool prayerAdhanMute;
   final int prayerAdhanMinutes;
   final String prayerPlace;
@@ -227,6 +273,9 @@ class WaaiyaSettings {
   final int protectDelayMinutes;
 
   bool get isMan => gender == 'man';
+
+  /// Minutes silent from [prayer]'s time (20 until chosen).
+  int silentMinutes(String prayer) => prayerSilentMinutes[prayer] ?? 20;
   /// The blur runs (Android: while filtering is on): switched on, with something to cover.
   bool get blurOn => blurEnabled && (blurWomen || blurNudity);
 
@@ -239,6 +288,8 @@ class WaaiyaSettings {
         SettingKeys.blurNudity: blurNudity,
         SettingKeys.blurFailCover: blurFailCover,
         SettingKeys.blurStrictness: blurStrictness,
+        SettingKeys.blurTarget: blurTarget,
+        SettingKeys.blurStrength: blurStrength,
         SettingKeys.audioStereo: audioStereo,
         SettingKeys.holdSilence: holdSilence,
         SettingKeys.simpleMode: simpleMode,
@@ -247,7 +298,7 @@ class WaaiyaSettings {
         SettingKeys.blurOffApps: blurOffApps.join(','),
         SettingKeys.keepSinging: keepSinging,
         SettingKeys.prayerSilent: prayerSilent,
-        SettingKeys.prayerSilentMinutes: prayerSilentMinutes,
+        for (final e in SettingKeys.prayerSilentMinutes.entries) e.value: silentMinutes(e.key),
         SettingKeys.prayerAdhanMute: prayerAdhanMute,
         SettingKeys.prayerAdhanMinutes: prayerAdhanMinutes,
         SettingKeys.prayerPlace: prayerPlace,
@@ -942,6 +993,12 @@ const guidePictureNames = {
   'guide_7_notif', 'guide_8_reply', 'guide_9_done',
 };
 
+/// The website's pages the app may open in the browser ([WaaiyaBackend.openUrl] refuses any other).
+const websitePrefix = 'https://waaiya.mssid.org/';
+
+/// The problem-report form at the end of the website's landing page: the Arabic page for Arabic, else the English one.
+String reportProblemUrl(String language) => language == 'ar' ? '$websitePrefix#report' : '${websitePrefix}en/#report';
+
 /// The app's languages: tag -> the language's own name (shown as is in every language). Arabic and English are
 /// written by the project; the others are machine translations not reviewed yet (docs/STATUS.md). Keep in step with
 /// Android's Lang.ALL and res/xml/locales_config.xml.
@@ -1204,6 +1261,10 @@ abstract interface class WaaiyaBackend {
 
   /// Android: the person's email app, addressed to Waaiya's support with [subject] and [text] filled in; they send it.
   Future<void> sendToSupport(String subject, String text);
+
+  /// The person's own web browser on [url], a page of Waaiya's website (the problem-report form, [reportProblemUrl]);
+  /// Waaiya itself sends nothing. The platform side opens only https://waaiya.mssid.org/ pages.
+  Future<void> openUrl(String url);
 
   /// A 0.2.13 feature method, named `<feature>.<name>` (docs/FEATURES_CONTRACT.md), e.g. `worship.times`. Android:
   /// the same MethodChannel method name, routed by UiBridge to the feature's Kotlin object. Throws

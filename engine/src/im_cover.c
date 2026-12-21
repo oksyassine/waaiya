@@ -25,6 +25,12 @@
 #define MAX_TRACKS 48
 #define MAX_OUT 256 /* rects remembered for the scene-change mask; callers' buffers are sized the same */
 #define SHIFT 6
+/* covers not in the capture: scrolls are measured on row profiles, PR rows over the frame's height (about 2 px each
+ * on a 640-px capture: slow scrolls of a few pixels a frame add up instead of rounding to nothing), each the mean of
+ * PB vertical bands; looked for up to half the frame up or down (a flick between two captures 0.5-1 s apart) */
+#define PR 320
+#define PB 4
+#define SCROLL_MAX (PR / 2)
 
 typedef struct {
     im_vrect r;
@@ -63,6 +69,15 @@ struct im_cover {
     double blind_since, blind_end;
     int blind_level;
     double t_last;
+    /* covers not in the capture: the content's total measured vertical movement (frame units) and its speed
+     * (units/ms), and when the last frame was looked at */
+    float oy, svy;
+    /* the part of the frame (y0..y1, frame units, moved with every scroll) the models have looked at; what scrolled in
+     * since is covered until a detection sees it (none of that before the first detection) */
+    float seen0, seen1;
+    int have_seen;
+    double t_thumb;
+    float prof[PR * PB], prof_prev[PR * PB];
 };
 
 im_cover *im_cover_create(int covers_visible) {
@@ -151,10 +166,26 @@ static int stricter(int a, int b) {
 
 static void drop(im_cover *c, int i) { c->t[i] = c->t[--c->nt]; }
 
-/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, until
- * no pair is left. Only the drawn rects are merged; tracks stay one per person. A FULL rect is left alone. */
+/* Limits on a group, so covers do not chain across a page of photos (a grid of thumbnails, rows of people). Without
+ * them a Google Images grid on a phone became one cover over 60-90% of the screen, captions included (2026-11-30).
+ * They apply only to a group bigger than MERGE_FREE_AREA of the frame (small people in a crowd keep grouping): such a
+ * group is at most MERGE_MAX_TALL times as tall as the tallest person cover in it (chains down the page), and a join
+ * that makes it taller may add at most MERGE_MAX_FILL times the two covers' area (photos offset from row to row,
+ * across the gap between two columns). eval/results/blur.md, "Groups that do not chain across a page". */
+#define MERGE_FREE_AREA 0.15f
+#define MERGE_MAX_TALL 2.0f
+#define MERGE_MAX_FILL 1.25f
+
+static float area(const im_vrect *r) { return (r->x1 - r->x0) * (r->y1 - r->y0); }
+
+/* Group covers: two covers whose gap is at most gap * (the smaller one's height) become their bounding box, within
+ * the limits above, until no pair is left. Only the drawn rects are merged; tracks stay one per person. A FULL rect
+ * is left alone. */
 static int merge_close(im_vrect *r, int n, float gap) {
     if (gap <= 0) return n;
+    if (n > MAX_OUT) return n; /* cannot happen (one rect per track, plus FULL): no grouping rather than lost covers */
+    float tall[MAX_OUT]; /* the tallest person cover in each group */
+    for (int i = 0; i < n; i++) tall[i] = r[i].y1 - r[i].y0;
     for (int again = 1; again;) {
         again = 0;
         for (int i = 0; i < n && !again; i++) {
@@ -165,12 +196,23 @@ static int merge_close(im_vrect *r, int n, float gap) {
                 float gx = fmaxf(r[i].x0, r[j].x0) - fminf(r[i].x1, r[j].x1); /* < 0: they overlap on this axis */
                 float gy = fmaxf(r[i].y0, r[j].y0) - fminf(r[i].y1, r[j].y1);
                 if (gx > g || gy > g) continue;
-                r[i].x0 = fminf(r[i].x0, r[j].x0); r[i].y0 = fminf(r[i].y0, r[j].y0);
-                r[i].x1 = fmaxf(r[i].x1, r[j].x1); r[i].y1 = fmaxf(r[i].y1, r[j].y1);
-                r[i].kind = stricter(r[i].kind, r[j].kind);
-                r[i].score = fmaxf(r[i].score, r[j].score);
-                r[i].p_male = -1;
+                im_vrect u = r[i];
+                u.x0 = fminf(r[i].x0, r[j].x0); u.y0 = fminf(r[i].y0, r[j].y0);
+                u.x1 = fmaxf(r[i].x1, r[j].x1); u.y1 = fmaxf(r[i].y1, r[j].y1);
+                float t = fmaxf(tall[i], tall[j]);
+                if (area(&u) > MERGE_FREE_AREA) {
+                    if (u.y1 - u.y0 > MERGE_MAX_TALL * t) continue;
+                    /* side by side (one within the other's height): any fill; otherwise the join must not add much */
+                    float h = fmaxf(r[i].y1 - r[i].y0, r[j].y1 - r[j].y0);
+                    if (u.y1 - u.y0 > h * 1.001f && area(&u) > MERGE_MAX_FILL * (area(&r[i]) + area(&r[j]))) continue;
+                }
+                u.kind = stricter(r[i].kind, r[j].kind);
+                u.score = fmaxf(r[i].score, r[j].score);
+                u.p_clear = -1;
+                r[i] = u;
+                tall[i] = t;
                 r[j] = r[--n];
+                tall[j] = tall[n];
                 again = 1; /* the grown cover may now reach others: start over */
                 break;
             }
@@ -238,7 +280,7 @@ static im_vrect bridge(const im_vrect *a, const im_vrect *b) {
     im_vrect r = *a;
     r.kind = stricter(a->kind & ~IM_VK_PART, b->kind & ~IM_VK_PART) | IM_VK_PART;
     r.score = fmaxf(a->score, b->score);
-    r.p_male = -1;
+    r.p_clear = -1;
     float ox0 = fmaxf(a->x0, b->x0), ox1 = fminf(a->x1, b->x1), oy0 = fmaxf(a->y0, b->y0), oy1 = fminf(a->y1, b->y1);
     if (fabsf(ax - bx) / sw >= fabsf(ay - by) / sh) { /* side by side */
         r.x0 = fminf(ax, bx); r.x1 = fmaxf(ax, bx);
@@ -278,6 +320,76 @@ static void settle_shape(im_vshape *old, const im_vshape *nw, float k) {
     }
     old->y0 = fminf(old->y0, nw->y0); old->y1 = fmaxf(old->y1, nw->y1);
     old->flags |= nw->flags;
+}
+
+static void make_profile(const uint8_t *rgba, int w, int h, int stride, float *pr) {
+    for (int ry = 0; ry < PR; ry++) {
+        int y = (int)((ry + 0.5f) / PR * h);
+        if (y >= h) y = h - 1;
+        const uint8_t *row = rgba + (size_t)y * stride;
+        for (int b = 0; b < PB; b++) {
+            float acc = 0;
+            for (int k = 0; k < 16; k++) {
+                int x = (int)((b + (k + 0.5f) / 16) / PB * w);
+                if (x >= w) x = w - 1;
+                const uint8_t *q = row + (size_t)x * 4;
+                acc += 0.299f * q[0] + 0.587f * q[1] + 0.114f * q[2];
+            }
+            pr[ry * PB + b] = acc / (16 * 255.0f);
+        }
+    }
+}
+
+/* Mean absolute difference of the row profiles, the content moved down by d rows (-1: too little overlap). */
+static float prof_change(const im_cover *c, int d) {
+    int y0 = d > 0 ? d : 0, y1 = d < 0 ? PR + d : PR;
+    if (y1 - y0 < PR / 3) return -1;
+    float acc = 0;
+    for (int y = y0; y < y1; y++)
+        for (int b = 0; b < PB; b++) acc += fabsf(c->prof[y * PB + b] - c->prof_prev[(y - d) * PB + b]);
+    return acc / ((y1 - y0) * PB);
+}
+
+/* Covers not in the capture: the whole content moved up or down since the last frame (a scroll) -> every track
+ * moves with it, so a cover follows its person between detections and late detections can be moved to now
+ * (im_cover_scroll). Taken only when one shift explains the change much better than none; otherwise nothing moves
+ * (a video playing, a new page: the detections sort that out). Never drops a track for leaving the frame here: a
+ * wrong match must not uncover anyone, and a track that really left expires with its hold. */
+static void scroll(im_cover *c, double t_ms) {
+    float still = prof_change(c, 0), best = still;
+    int bd = 0;
+    if (still > 0.002f)
+        for (int d = -SCROLL_MAX; d <= SCROLL_MAX; d++) {
+            float ch = prof_change(c, d);
+            if (ch >= 0 && ch < best - 1e-5f) { best = ch; bd = d; }
+        }
+    double dt = t_ms - c->t_thumb;
+    float vy = 0;
+    if (bd && best < 0.5f * still) {
+        float oy = (float)bd / PR;
+        for (int i = 0; i < c->nt; i++) { c->t[i].r.y0 += oy; c->t[i].r.y1 += oy; }
+        c->oy += oy;
+        c->seen0 += oy; c->seen1 += oy;
+        if (dt > 1) vy = (float)(oy / dt);
+    }
+    if (dt > 1) c->svy = 0.5f * c->svy + 0.5f * vy;
+}
+
+float im_cover_scroll(const im_cover *c) { return c ? c->oy : 0; }
+
+#define MAX_LATE 256
+int im_cover_update_late(im_cover *c, double t_ms, const im_vrect *dets, const im_vshape *shapes, int n,
+                         float scroll_at, im_vrect *out, int max) {
+    if (!c || !out || max < 1 || n < 0) return 0;
+    if (n > MAX_LATE) n = MAX_LATE; /* callers' buffers hold 128 */
+    im_vrect moved[MAX_LATE];
+    float d = c->oy - scroll_at;
+    for (int i = 0; i < n; i++) {
+        moved[i] = dets[i];
+        if (moved[i].kind != IM_VK_FULL) { moved[i].y0 += d; moved[i].y1 += d; }
+    }
+    c->seen0 = d; c->seen1 = 1 + d; c->have_seen = 1;
+    return im_cover_update_shapes(c, t_ms, NULL, 0, 0, 0, moved, shapes, n, out, max);
 }
 
 int im_cover_update(im_cover *c, double t_ms, const uint8_t *rgba, int w, int h, int stride, const im_vrect *dets,
@@ -338,6 +450,12 @@ int im_cover_update_shapes(im_cover *c, double t_ms, const uint8_t *rgba, int w,
                 }
             }
         }
+        if (!c->covers_visible) {
+            make_profile(rgba, w, h, stride, c->prof);
+            if (c->have_prev) scroll(c, t_ms);
+            memcpy(c->prof_prev, c->prof, sizeof c->prof_prev);
+        }
+        c->t_thumb = t_ms;
         c->static_screen = 0;
         if (!c->covers_visible && c->have_prev && p->static_level > 0) {
             float mx = 0;
@@ -347,6 +465,8 @@ int im_cover_update_shapes(im_cover *c, double t_ms, const uint8_t *rgba, int w,
         memcpy(c->prev, c->thumb, sizeof c->prev);
         c->have_prev = 1;
     } else c->static_screen = 0;
+
+    if (rgba && n >= 0) { c->seen0 = 0; c->seen1 = 1; c->have_seen = 1; } /* the models looked at this frame */
 
     /* 2. detections -> tracks (one-to-one per frame: overlapping people must keep separate covers) */
     for (int i = 0; i < c->nt; i++) c->t[i].matched = 0;
@@ -449,8 +569,9 @@ int im_cover_update_shapes(im_cover *c, double t_ms, const uint8_t *rgba, int w,
         }
     }
 
-    /* 3. expiry (only when the capture shows what is under the covers) */
-    if (!c->covers_visible) {
+    /* 3. expiry (only when the capture shows what is under the covers, and only on a frame the models looked at:
+     *    between detections, a cover must not expire for lack of one) */
+    if (!c->covers_visible && n >= 0) {
         /* nothing moved on screen: a person detected since the last change and missed this time is still there */
         for (int i = 0; i < c->nt; i++) {
             if (!c->static_screen) { if (!c->t[i].matched) c->t[i].seen_here = 0; continue; }
@@ -472,8 +593,9 @@ int im_cover_update_shapes(im_cover *c, double t_ms, const uint8_t *rgba, int w,
         r.x0 -= mx; r.x1 += mx; r.y0 -= my; r.y1 += my;
         if (!c->covers_visible) {
             /* cover where the person is now (motion since the frame) and where they were */
+            /* the person's own motion since they were seen, and the scroll (already applied up to this frame) */
             lx = c->t[i].vx * (float)(p->lead_ms + (t_ms - c->t[i].last_seen));
-            ly = c->t[i].vy * (float)(p->lead_ms + (t_ms - c->t[i].last_seen));
+            ly = c->t[i].vy * (float)(p->lead_ms + (t_ms - c->t[i].last_seen)) + c->svy * p->lead_ms;
             lx = fmaxf(-0.3f, fminf(0.3f, lx));
             ly = fmaxf(-0.3f, fminf(0.3f, ly));
             if (lx < 0) r.x0 += lx; else r.x1 += lx;
@@ -522,6 +644,13 @@ int im_cover_update_shapes(im_cover *c, double t_ms, const uint8_t *rgba, int w,
                 im_vrect r = bridge(&c->ext[i], &c->ext[j]);
                 if (r.x1 > r.x0 && r.y1 > r.y0) out[m++] = r;
             }
+    /* covers not in the capture: what scrolled in since the frame of the last detection, not looked at yet */
+    if (!c->covers_visible && c->have_seen) {
+        /* reaching ahead by the scroll over lead_ms, as the person covers: the content moves on before it is drawn */
+        float ly = c->svy * p->lead_ms, s0 = c->seen0 + fmaxf(0, ly), s1 = c->seen1 + fminf(0, ly);
+        if (s0 > 0.01f && m < max) out[m++] = (im_vrect){0, 0, 1, fminf(1, s0), IM_VK_UNSURE, 0, -1};
+        if (s1 < 0.99f && m < max) out[m++] = (im_vrect){0, fmaxf(0, s1), 1, 1, IM_VK_UNSURE, 0, -1};
+    }
     memcpy(c->out_prev, c->out_last, sizeof c->out_prev);
     c->n_prev = c->n_last;
     c->n_last = m < MAX_OUT ? m : MAX_OUT;

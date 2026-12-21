@@ -256,6 +256,30 @@
     <string name="blur_strict_1_short">wastani</string>
     <string name="blur_strict_2_short">legevu</string>
     <string name="blur_strict_help">Mtu huonyeshwa tu programu inapokuwa na uhakika kuwa ni mwanamume; wengine wote hufifishwa. Kali huonyesha takriban wanaume 7 kati ya 100, wastani takriban 14, legevu takriban 16. Baadhi ya wanawake bado hukoswa; kila hatua ya ukali mdogo hukosa takriban 1 zaidi kati ya 100.</string>
+    <string name="blur_men_title">Fifisha picha za wanaume</string>
+    <string name="blur_men_body">Hufunika mwili mzima. Ikiwa programu haina uhakika kuwa mtu ni mwanamke, humfunika pia.</string>
+    <string name="blur_target_title">Nani wa kufifishwa</string>
+    <string name="blur_target_value">Nani wa kufifishwa: %1$s</string>
+    <string name="blur_target_women">Wanawake</string>
+    <string name="blur_target_men">Wanaume</string>
+    <string name="blur_target_help">Chaguo lako mwenyewe, bila kujali ulijibu nini kuhusu wewe mwanzoni.</string>
+    <string name="blur_strict_title_men">Uhakika unaohitajika kabla mwanamke hajaonyeshwa</string>
+    <string name="blur_strict_value_men">Uhakika unaohitajika kabla mwanamke hajaonyeshwa: %1$s</string>
+    <string name="blur_strict_0_men">Kali: watu ambao programu ina uhakika karibu kamili kuwa ni wanawake pekee</string>
+    <string name="blur_strict_1_men">Wastani: wanawake zaidi huachwa bila kufunikwa</string>
+    <string name="blur_strict_2_men">Legevu: wanawake wachache zaidi kuliko wastani</string>
+    <string name="blur_strict_help_men">Mtu huonyeshwa tu programu ikiwa na uhakika kuwa ni mwanamke; wengine wote hufifishwa. Hata hivyo baadhi ya wanaume hupitwa, wachache zaidi kwa kila hatua isiyo kali.</string>
+    <string name="blur_strength_title">Nguvu ya kufifisha</string>
+    <string name="blur_strength_value">Nguvu ya kufifisha: %1$s</string>
+    <string name="blur_strength_0">Kamili: hakuna kinachoonekana</string>
+    <string name="blur_strength_1">Kali</string>
+    <string name="blur_strength_2">Wastani</string>
+    <string name="blur_strength_3">Nyepesi: maumbo huonekana kidogo</string>
+    <string name="blur_strength_0_short">kamili</string>
+    <string name="blur_strength_1_short">kali</string>
+    <string name="blur_strength_2_short">wastani</string>
+    <string name="blur_strength_3_short">nyepesi</string>
+    <string name="blur_strength_help">Kwa watu pekee: picha zisizo za heshima na sehemu unazofunika mwenyewe hubaki zimefichwa kabisa daima. Kwenye baadhi ya simu kifuniko hubaki kimefichwa kabisa chochote utakachochagua.</string>
     <!-- Live filter: problems said in words, the diagnostics report -->
     <string name="state_on_not_muted">Sauti asili bado haijanyamazishwa, kwa hiyo unasikia muziki pamoja na sauti iliyochujwa. Kamilisha usanidi wa mara moja kwenye ukurasa wa “Usanidi”.</string>
     <string name="state_on_mute_failing">Waaiya haiwezi kunyamazisha sauti asili ya programu inayocheza sasa, kwa hiyo huenda muziki bado ukasikika. Simamisha kisha uanze uchujaji tena. Tatizo likiendelea, tuma ripoti ya uchunguzi (Mipangilio).</string>
@@ -453,4 +477,24 @@
     <string name="simple_channel_help">Usiposikia chochote, au sauti ikitoka kwenye spika ya simu wakati vifaa vya masikioni vimechomekwa, jaribu chaneli nyingine. Arifa haitoi sauti simu ikiwa kwenye mtetemo au Usisumbue.</string>
     <string name="simple_test_note">Hili ni jaribio. Baada ya kulijaribu (spika, vifaa vya masikioni, Bluetooth), tafadhali tuma ripoti ya uchunguzi kutoka kwenye Mipangilio.</string>
     <string name="simple_on_detail">Hali rahisi (jaribio): sauti ya media imenyamazishwa wakati Waaiya inachuja.</string>
+    <!-- Live captions (docs/CAPTIONS.md) -->
+    <string name="captions_card_title">Manukuu ya moja kwa moja</string>
+    <string name="captions_card_body">Huandika kwenye skrini kinachosemwa kwa Kiarabu katika khutba au darsa: kwa viziwi na wasiosikia vizuri. Hufanya kazi kwenye simu, bila intaneti.</string>
+    <string name="captions_card_open">Fungua manukuu</string>
+    <string name="captions_card_missing">Toleo hili la Waaiya halina modeli ya usemi wa Kiarabu, kwa hiyo haliwezi kuandika manukuu.</string>
+    <string name="captions_title">Manukuu ya moja kwa moja</string>
+    <string name="captions_listening">Inasikiliza</string>
+    <string name="captions_paused">Imesitishwa</string>
+    <string name="captions_pause">Sitisha</string>
+    <string name="captions_resume">Endelea</string>
+    <string name="captions_clear">Futa</string>
+    <string name="captions_smaller">Maandishi madogo zaidi</string>
+    <string name="captions_bigger">Maandishi makubwa zaidi</string>
+    <string name="captions_colours">Rangi</string>
+    <string name="captions_clean">Ondoa kwanza sauti za nyuma</string>
+    <string name="captions_hint">Elekeza simu kwa imamu au kipaza sauti. Maandishi huandikwa kwenye simu; hakuna kinachotumwa.</string>
+    <string name="captions_no_mic">Waaiya inahitaji maikrofoni ili kuandika kinachosemwa. Iruhusu, kisha fungua skrini hii tena.</string>
+    <string name="captions_failed">Manukuu hayakuweza kuanza kwenye simu hii.</string>
+    <string name="captions_slow">Simu hii ni ya polepole kwa manukuu ya moja kwa moja, kwa hiyo maandishi yanaweza kuchelewa.</string>
+    <string name="captions_note">Imeandikwa na simu: baadhi ya maneno yanaweza kuwa na makosa.</string>
 </resources>

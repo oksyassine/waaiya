@@ -282,7 +282,7 @@ int ib_command(const char *line, ib_settings *s) {
     int v;
     if (klen == 4 && !strncmp(line, "quit", 4)) return 2;
     if (!arg) return 0;
-    if (klen == 6 && !strncmp(line, "policy", 6) && parse_int(arg, 0, 3, &v)) { s->policy = (unsigned)v; return 1; }
+    if (klen == 6 && !strncmp(line, "policy", 6) && parse_int(arg, 0, 7, &v)) { s->policy = (unsigned)v; return 1; }
     if (klen == 10 && !strncmp(line, "strictness", 10) && parse_int(arg, 0, 2, &v)) { s->strictness = v; return 1; }
     if (klen == 10 && !strncmp(line, "fail_cover", 10) && parse_int(arg, 0, 1, &v)) { s->fail_cover = v; return 1; }
     return 0;

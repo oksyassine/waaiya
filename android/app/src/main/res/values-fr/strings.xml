@@ -256,6 +256,30 @@
     <string name="blur_strict_1_short">équilibré</string>
     <string name="blur_strict_2_short">souple</string>
     <string name="blur_strict_help">Une personne n\'est montrée que si l\'appli est sûre que c\'est un homme ; toutes les autres sont floutées. Strict montre environ 7 hommes sur 100, équilibré environ 14, souple environ 16. Quelques femmes échappent tout de même au flou ; chaque cran moins strict en laisse passer environ 1 de plus sur 100.</string>
+    <string name="blur_men_title">Flouter les images d\'hommes</string>
+    <string name="blur_men_body">Couvre tout le corps. Si l\'appli n\'est pas sûre qu\'une personne est une femme, elle la couvre aussi.</string>
+    <string name="blur_target_title">Qui flouter</string>
+    <string name="blur_target_value">Qui flouter : %1$s</string>
+    <string name="blur_target_women">Les femmes</string>
+    <string name="blur_target_men">Les hommes</string>
+    <string name="blur_target_help">Votre propre choix, quelle que soit votre réponse sur vous-même au début.</string>
+    <string name="blur_strict_title_men">Certitude avant de montrer une femme</string>
+    <string name="blur_strict_value_men">Certitude avant de montrer une femme : %1$s</string>
+    <string name="blur_strict_0_men">Strict : seulement celles que l\'appli juge presque sûrement des femmes</string>
+    <string name="blur_strict_1_men">Équilibré : plus de femmes laissées visibles</string>
+    <string name="blur_strict_2_men">Souple : quelques femmes de plus qu\'équilibré</string>
+    <string name="blur_strict_help_men">Une personne n\'est montrée que si l\'appli est sûre que c\'est une femme ; toutes les autres sont floutées. Quelques hommes échappent tout de même au flou, un peu plus à chaque cran moins strict.</string>
+    <string name="blur_strength_title">Force du flou</string>
+    <string name="blur_strength_value">Force du flou : %1$s</string>
+    <string name="blur_strength_0">Totale : rien ne transparaît</string>
+    <string name="blur_strength_1">Forte</string>
+    <string name="blur_strength_2">Moyenne</string>
+    <string name="blur_strength_3">Légère : les formes se devinent un peu</string>
+    <string name="blur_strength_0_short">totale</string>
+    <string name="blur_strength_1_short">forte</string>
+    <string name="blur_strength_2_short">moyenne</string>
+    <string name="blur_strength_3_short">légère</string>
+    <string name="blur_strength_help">Pour les personnes seulement : les images indécentes et les zones que vous couvrez vous-même restent toujours entièrement cachées. Sur certains téléphones, la couverture reste entièrement cachée quel que soit votre choix.</string>
     <!-- Filtre en direct : problèmes expliqués en mots, rapport de diagnostic -->
     <string name="state_on_not_muted">Le son d\'origine n\'est pas encore coupé, donc vous entendez la musique avec le son filtré. Terminez la configuration initiale dans la page Configuration.</string>
     <string name="state_on_mute_failing">Waaiya ne peut pas couper le son d\'origine de l\'appli en cours de lecture, donc la musique peut encore s\'entendre. Arrêtez puis relancez le filtrage. Si cela continue, envoyez le rapport de diagnostic (Paramètres).</string>
@@ -454,4 +478,24 @@
     <string name="simple_channel_help">Si vous n\'entendez rien, ou si le son sort du haut-parleur alors que des écouteurs sont branchés, essayez l\'autre canal. Le canal Notification est muet quand le téléphone est en mode vibreur ou Ne pas déranger.</string>
     <string name="simple_test_note">C\'est un test. Après l\'avoir essayé (haut-parleur, écouteurs, Bluetooth), envoyez s\'il vous plaît le rapport de diagnostic depuis Paramètres.</string>
     <string name="simple_on_detail">Mode simple (test) : le son multimédia est coupé pendant le filtrage de Waaiya.</string>
+    <!-- Live captions (docs/CAPTIONS.md) -->
+    <string name="captions_card_title">Sous-titres en direct</string>
+    <string name="captions_card_body">Écrit à l\'écran ce qui est dit en arabe, pour une khutba ou un cours : pour les personnes sourdes et malentendantes. Fonctionne sur le téléphone, sans internet.</string>
+    <string name="captions_card_open">Ouvrir les sous-titres</string>
+    <string name="captions_card_missing">Cette version de Waaiya n\'a pas le modèle de parole arabe : elle ne peut pas écrire de sous-titres.</string>
+    <string name="captions_title">Sous-titres en direct</string>
+    <string name="captions_listening">À l\'écoute</string>
+    <string name="captions_paused">En pause</string>
+    <string name="captions_pause">Pause</string>
+    <string name="captions_resume">Reprendre</string>
+    <string name="captions_clear">Effacer</string>
+    <string name="captions_smaller">Texte plus petit</string>
+    <string name="captions_bigger">Texte plus grand</string>
+    <string name="captions_colours">Couleurs</string>
+    <string name="captions_clean">Retirer d\'abord les bruits de fond</string>
+    <string name="captions_hint">Tournez le téléphone vers l\'imam ou le haut-parleur. Le texte est écrit sur le téléphone ; rien n\'est envoyé.</string>
+    <string name="captions_no_mic">Waaiya a besoin du micro pour écrire ce qui est dit. Autorisez-le, puis rouvrez cet écran.</string>
+    <string name="captions_failed">Les sous-titres n\'ont pas pu démarrer sur ce téléphone.</string>
+    <string name="captions_slow">Ce téléphone est lent pour les sous-titres en direct : le texte peut arriver en retard.</string>
+    <string name="captions_note">Écrit par le téléphone : certains mots peuvent être faux.</string>
 </resources>

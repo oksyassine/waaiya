@@ -204,6 +204,8 @@
   "protect_what_apps": "إضافة تطبيق إلى: {name}",
   "protect_what_strictness": "جعل التغطية أقل صرامة",
   "protect_what_gender": "تغيير من يستعمل واعية",
+  "protect_what_target": "تغيير من يُموَّه",
+  "protect_what_strength": "جعل التمويه أخف",
   "protect_what_delay": "تغيير الانتظار قبل الإيقاف إلى: {value}",
   "protect_what_pin_change": "تغيير الرقم السري",
   "protect_what_pin_clear": "حذف الرقم السري",
@@ -257,5 +259,6 @@
   "protect_delay30m": "30 دقيقة",
   "protect_delay4h": "4 ساعات",
   "protect_delay24h": "24 ساعة",
-  "keep_running_killed": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى."
+  "keep_running_killed": "أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.",
+  "report_problem": "أبلغ عن مشكلة"
 }

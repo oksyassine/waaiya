@@ -205,12 +205,16 @@ void main() {
     expect(b.state.settings.prayerAdhanMute, isTrue);
     expect(find.text(l.worshipNext(l.worshipPrayerAsr, '14:38')), findsOneWidget);
 
-    await _show(tester, find.byKey(const Key('worship_silent_minutes')));
-    await tester.tap(find.descendant(of: find.byKey(const Key('worship_silent_minutes')), matching: find.byType(TextButton)));
+    // each prayer has its own minutes: changing Fajr leaves the others as they were
+    expect(find.text('${l.worshipPrayerDhuhr}: ${l.worshipMinutesOption(20)}'), findsOneWidget);
+    await _show(tester, find.byKey(const Key('worship_silent_minutes_fajr')));
+    await tester.tap(find.descendant(of: find.byKey(const Key('worship_silent_minutes_fajr')), matching: find.byType(TextButton)));
     await tester.pumpAndSettle();
     await tester.tap(find.text(l.worshipMinutesOption(45)));
     await tester.pumpAndSettle();
-    expect(b.state.settings.prayerSilentMinutes, 45);
+    expect(b.state.settings.silentMinutes('fajr'), 45);
+    expect(b.state.settings.silentMinutes('dhuhr'), 20);
+    expect(find.text('${l.worshipPrayerFajr}: ${l.worshipMinutesOption(45)}'), findsOneWidget);
 
     await _show(tester, find.byKey(const Key('worship_asr')));
     await tester.tap(find.descendant(of: find.byKey(const Key('worship_asr')), matching: find.byType(TextButton)));

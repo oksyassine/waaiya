@@ -131,4 +131,6 @@ class ChannelBackend implements WaaiyaBackend {
   @override
   Future<void> sendToSupport(String subject, String text) =>
       _call<void>('sendToSupport', {'subject': subject, 'text': text});
+  @override
+  Future<void> openUrl(String url) => _call<void>('openUrl', {'url': url});
 }

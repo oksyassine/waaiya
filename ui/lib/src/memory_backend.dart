@@ -216,6 +216,8 @@ class MemoryBackend implements WaaiyaBackend {
   @override
   Future<void> sendToSupport(String subject, String text) async =>
       throw const BackendException('unsupported', 'sendToSupport');
+  @override
+  Future<void> openUrl(String url) async => throw const BackendException('unsupported', 'openUrl');
 
   Future<void> close() => _controller.close();
 }

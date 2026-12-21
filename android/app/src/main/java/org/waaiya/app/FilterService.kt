@@ -246,12 +246,25 @@ class FilterService : Service() {
         failState = null
         runCatching { getSystemService(NotificationManager::class.java).cancel(3) }  // an old "stopped" notice
         if (data == null) { noCapture(wasHolding); return START_NOT_STICKY }
-        // Before the capture starts: Android 15+ decides at the start whether notifications are hidden during it.
-        ScreenShareProtection.apply(this)
+        // Before the capture starts: Android 15+ decides at the start whether notifications are hidden during it, with
+        // SystemUI's copy of the switch, which follows a change only after a moment (ScreenShareProtection.SETTLE_MS)
+        val wait = ScreenShareProtection.apply(this)
+        if (wait > 0) {
+            publish(State.STARTING)  // running: a second start meanwhile is ignored; Stop cancels the wait (onDestroy)
+            val my = startToken
+            main.postDelayed({ if (my == startToken) beginCapture(code, data, wasHolding) }, wait)
+        } else beginCapture(code, data, wasHolding)
+        return START_NOT_STICKY
+    }
+
+    /** A start waiting for SystemUI (onStartCommand): onDestroy changes it, and the waiting start is dropped. */
+    private var startToken = 0
+
+    private fun beginCapture(code: Int, data: Intent, wasHolding: Boolean) {
         val mpm = getSystemService(MediaProjectionManager::class.java)
         val mp = runCatching { mpm.getMediaProjection(code, data) }
             .onFailure { Log.e(TAG, "no screen-capture token", it) }.getOrNull()
-            ?: run { noCapture(wasHolding); return START_NOT_STICKY }
+            ?: run { noCapture(wasHolding); return }
         val my = ++session
         mp.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
@@ -285,7 +298,6 @@ class FilterService : Service() {
         blur = if (oneAppSession) null else runCatching { ScreenBlur(this, mp, settings).also { it.start() } }
             .onFailure { Log.e(TAG, "screen blur did not start", it) }.getOrNull()
         worker = Thread({ loop(mp, my) }, "im-filter").apply { start() }
-        return START_NOT_STICKY
     }
 
     /** No capture at start: back to the silence that was kept, or (first start) stop with the reason. */
@@ -539,7 +551,8 @@ class FilterService : Service() {
             }, "im-model-load").start()
         }
         Recent.event(this, "filtering started: ${engine.modelName}, ${if (monitor.mono) "mono" else "stereo"}, " +
-            "output session ${track.audioSessionId}")
+            "output session ${track.audioSessionId}" +
+            (ScreenShareProtection.startNote?.let { ", notification text: $it" } ?: ""))
         watch(probe, ioLock, my)
         Diagnostics.filterStarted(this)
         StopLog.markFiltering(this, true)
@@ -999,6 +1012,7 @@ class FilterService : Service() {
 
     override fun onDestroy() {
         instance = null
+        startToken++  // a start still waiting for SystemUI (beginCapture) is dropped
         stop = true
         holding = false
         // the minute is empty when filtering already ended by itself (endedBySystem kept it): else a stop by the user

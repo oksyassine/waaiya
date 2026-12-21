@@ -12,8 +12,8 @@ import android.util.Log
  *
  * The Developer options switch "Disable screen share protections" is the global setting [KEY]. Waaiya writes it
  * (WRITE_SECURE_SETTINGS, granted by the one-time setup) only when the user asked for it with the Quick Settings
- * tile, and only while filtering: it is turned off just before the capture starts and restored when filtering
- * ends, so screen shares made while Waaiya is off stay protected. A value the user set by hand is never changed.
+ * tile, and only while filtering: it is turned off before the capture starts and restored a few seconds after
+ * filtering ends, so screen shares made while Waaiya is off stay protected. A value the user set by hand is never changed.
  */
 object ScreenShareProtection {
     private const val TAG = "IslamicMute"
@@ -72,23 +72,80 @@ object ScreenShareProtection {
     @Volatile var shownInCapture: Boolean? = null
         private set
 
-    /** Called by FilterService just before the capture starts. commit(): the mark must be on disk before a crash. */
+    /**
+     * SystemUI does not read the switch when a capture starts: it keeps a copy, refreshed on a background thread
+     * after each change and then on its main thread (SensitiveNotificationProtectionControllerImpl in AOSP), and
+     * decides with that copy at the start, for the whole capture. A capture started a few ms after the write can
+     * still be protected: seen on a Samsung S24 Ultra (Android 17) when started from the tile, while SystemUI was
+     * closing the panel. So the capture waits until the write is [SETTLE_MS] old, the switch is written as early as
+     * possible ([liftEarly]), and between captures it is put back only after [RESTORE_DELAY_MS].
+     */
+    const val SETTLE_MS = 1000L
+    const val RESTORE_DELAY_MS = 10_000L
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    /** When Waaiya last turned the protection off (elapsedRealtime), 0 = never in this process. */
+    @Volatile private var liftedAtMs = 0L
+    /** Diagnostics: how the running capture started with the switch. Null when not capturing. */
+    @Volatile var startNote: String? = null
+        private set
+    private var pendingRestore: Runnable? = null
+
+    /** Turns the protection off when Waaiya will lift it at the capture start; true when it was written now. */
     @android.annotation.SuppressLint("ApplySharedPref")
-    fun apply(ctx: Context) {
-        if (supported && wanted(ctx) && canWrite(ctx) && !protectionOff(ctx) && put(ctx, 1))
-            prefs(ctx).edit().putBoolean(CHANGED, true).commit()
-        shownInCapture = if (supported) protectionOff(ctx) else null
+    private fun lift(ctx: Context): Boolean {
+        if (!(supported && wanted(ctx) && canWrite(ctx) && !protectionOff(ctx) && put(ctx, 1))) return false
+        prefs(ctx).edit().putBoolean(CHANGED, true).commit()
+        liftedAtMs = android.os.SystemClock.elapsedRealtime()
+        return true
     }
 
-    /** Called when the capture ends (FilterService). */
+    /** Main thread. Before Android's screen-capture question (the tile, the app's Start): the time it takes counts
+     *  towards [SETTLE_MS]. When no capture follows (Cancel), the switch is put back after [RESTORE_DELAY_MS]. */
+    fun liftEarly(ctx: Context) {
+        cancelRestore()
+        if (lift(ctx)) scheduleRestore(ctx)
+    }
+
+    /** Called by FilterService just before the capture starts (main thread). Returns how long the capture must wait
+     *  so that SystemUI has seen the switch (0: start now). */
+    fun apply(ctx: Context): Long {
+        cancelRestore()
+        lift(ctx)
+        shownInCapture = if (supported) protectionOff(ctx) else null
+        val age = android.os.SystemClock.elapsedRealtime() - liftedAtMs
+        val wait = if (supported && shownInCapture == true && liftedAtMs > 0 && age < SETTLE_MS) SETTLE_MS - age else 0L
+        startNote = when {
+            !supported -> null
+            shownInCapture != true -> "protection on at the start (text hidden)"
+            !prefs(ctx).getBoolean(CHANGED, false) -> "protection off by hand, text should show"
+            liftedAtMs == 0L -> "protection off since an earlier run, text should show"
+            else -> "protection off %.1f s before the start (waited %d ms), text should show"
+                .format(java.util.Locale.ROOT, (age + wait) / 1000.0, wait)
+        }
+        return wait
+    }
+
+    /** Called when the capture ends (FilterService): put back after a pause, as a new capture often follows. */
     fun captureEnded(ctx: Context) {
         shownInCapture = null
-        restore(ctx)
+        startNote = null
+        scheduleRestore(ctx)
+    }
+
+    private fun cancelRestore() { pendingRestore?.let { main.removeCallbacks(it) }; pendingRestore = null }
+
+    private fun scheduleRestore(ctx: Context) {
+        cancelRestore()
+        val app = ctx.applicationContext
+        val r = Runnable { pendingRestore = null; if (shownInCapture == null) restore(app) }
+        pendingRestore = r
+        main.postDelayed(r, RESTORE_DELAY_MS)
     }
 
     /** Called when the capture ends, when the tile is turned off, and at app start (after a crash). */
     @android.annotation.SuppressLint("ApplySharedPref")
     fun restore(ctx: Context) {
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) cancelRestore()
         if (!prefs(ctx).getBoolean(CHANGED, false)) return
         // Forget the mark only when Android's switch really is back (written now, or already 0). When it cannot be
         // written now (helper stopped), the mark stays: CoverHelperProvider calls this again when a helper answers.

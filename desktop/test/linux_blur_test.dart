@@ -104,6 +104,9 @@ void main() {
     expect(const BlurConfig(women: true, nudity: true, strictness: 0, failCover: true).policy, 3);
     expect(const BlurConfig(women: false, nudity: true, strictness: 0, failCover: true).policy, 2);
     expect(const BlurConfig(women: false, nudity: false, strictness: 0, failCover: true).on, isFalse);
+    expect(const BlurConfig(women: false, men: true, nudity: true, strictness: 0, failCover: true).policy, 6);
+    const men = WaaiyaSettings(gender: 'woman', blurWomen: true, blurTarget: 'men');
+    expect((BlurConfig.of(men).women, BlurConfig.of(men).men, BlurConfig.of(men).policy), (false, true, 4));
   });
 
   test('found with the helper; a missing model keeps the blur (the helper says models_missing), not hidden', () {

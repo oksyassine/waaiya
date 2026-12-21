@@ -37,4 +37,8 @@ interface ICoverService {
     // Writes `dumpsys window visible-apps` (which app is on screen, for "blur off for chosen apps") into `sink`.
     // Only that section of the window manager's dump; no other arguments are accepted.
     boolean dumpVisibleApps(in ParcelFileDescriptor sink) = 7;
+
+    // How much of what is under a person's cover shows (Settings.blurStrength, 0 opaque .. 3 light): applied from the
+    // next update(). A helper older than this call ignores it and keeps every cover opaque.
+    oneway void setStrength(int level) = 8;
 }

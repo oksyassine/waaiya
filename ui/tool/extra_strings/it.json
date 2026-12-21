@@ -204,6 +204,8 @@
   "protect_what_apps": "Aggiungere un'app a: {name}",
   "protect_what_strictness": "Rendere la sfocatura meno rigorosa",
   "protect_what_gender": "Cambiare chi usa Waaiya",
+  "protect_what_target": "Cambiare chi viene sfocato",
+  "protect_what_strength": "Rendere la sfocatura più leggera",
   "protect_what_delay": "Cambia l'attesa prima di spegnere in: {value}",
   "protect_what_pin_change": "Cambiare il PIN",
   "protect_what_pin_clear": "Rimuovere il PIN",
@@ -252,5 +254,6 @@
   "start_no_setup_body_no_links": "La configurazione iniziale non è ancora stata fatta. Senza di essa Waaiya non può silenziare l'audio originale: sentirai la musica e l'audio filtrato insieme.",
   "protect_delay_long_ask": "Scegliere un'attesa di {value}? Da ora, disattivare il filtro o qualsiasi protezione attenderà {value}, e così pure accorciare questa attesa.",
   "blur_strict1": "Equilibrato: circa il doppio degli uomini mostrati",
-  "keep_running_killed": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato."
+  "keep_running_killed": "Android ha chiuso Waaiya mentre filtrava, quindi l'audio non era più filtrato.",
+  "report_problem": "Segnala un problema"
 }
