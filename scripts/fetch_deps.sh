@@ -210,6 +210,8 @@ SINGING_FILES=(voice_v1_fp16.onnx voice_v1_fp16.state_init.bin)
 
 models() {
     release_files "$MODELS_TAG" models/dfn3 dfn3_stream_int8.onnx dfn3_stream_int8.state_init.bin
+    # Android TV: the same model, four 10 ms steps per call (models/dfn3/export_multihop.py; in models-v1 since 2026-12-21)
+    release_files "$MODELS_TAG" models/dfn3 dfn3_stream_k4_int8.onnx dfn3_stream_k4_int8.state_init.bin
     release_files "$MODELS_TAG" models/voice/v3 "${SINGING_FILES[@]}"
     # "Check for music" (Android): the AudioSet tagger, made by models/music/export_tagger.py (in models-v1 since 0.2.18)
     release_files "$MODELS_TAG" models/music tagger_mn04.onnx
