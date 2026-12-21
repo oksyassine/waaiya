@@ -498,4 +498,6 @@
     <string name="captions_failed">Les sous-titres n\'ont pas pu démarrer sur ce téléphone.</string>
     <string name="captions_slow">Ce téléphone est lent pour les sous-titres en direct : le texte peut arriver en retard.</string>
     <string name="captions_note">Écrit par le téléphone : certains mots peuvent être faux.</string>
+    <string name="player_captions">Sous-titres en arabe</string>
+    <string name="player_captions_preparing">Préparation des sous-titres…</string>
 </resources>

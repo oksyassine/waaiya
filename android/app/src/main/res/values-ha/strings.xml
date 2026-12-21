@@ -497,4 +497,6 @@
     <string name="captions_failed">Rubutun magana bai iya farawa a wannan wayar ba.</string>
     <string name="captions_slow">Wannan wayar tana da jinkiri ga rubutun magana kai tsaye, don haka rubutun zai iya makara.</string>
     <string name="captions_note">Waya ce ta rubuta: wasu kalmomi na iya zama ba daidai ba.</string>
+    <string name="player_captions">Rubutun Larabci</string>
+    <string name="player_captions_preparing">Ana shirya rubutun…</string>
 </resources>

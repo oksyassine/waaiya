@@ -497,4 +497,6 @@
     <string name="captions_failed">Die Untertitel konnten auf diesem Telefon nicht starten.</string>
     <string name="captions_slow">Dieses Telefon ist für Live-Untertitel langsam, der Text kann verspätet kommen.</string>
     <string name="captions_note">Vom Telefon geschrieben: manche Wörter können falsch sein.</string>
+    <string name="player_captions">Arabische Untertitel</string>
+    <string name="player_captions_preparing">Untertitel werden vorbereitet …</string>
 </resources>

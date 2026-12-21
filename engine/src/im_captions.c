@@ -56,7 +56,7 @@ struct im_captions {
 
 void im_captions_default_config(im_captions_config *c) {
     c->in_rate = 48000;
-    c->partial_every_s = 0.8f;
+    c->partial_every_s = 1.5f;
     c->end_silence_s = 0.7f;
     c->max_line_s = 12.0f;
     c->min_speech_s = 0.3f;
@@ -293,8 +293,11 @@ static int frame_done(im_captions *k) {
             memcpy(k->partial, k->text, strlen(k->text) + 1);
             flags |= IM_CAPTIONS_PARTIAL;
         }
-        /* a slow phone: recognise less often, so that the audio keeps up (each run covers the whole line) */
-        double need = 1.5 * k->last_ms / 1000.0;
+        /* each run covers the whole line, so its cost grows with the line: wait three times as long as the run
+         * took, so that the line being heard uses at most about a third of the phone's time and the finished lines
+         * (cheap: one run each) never fall behind. Measured on a 365 MB model, waiting 1.5 times as long spent 60%
+         * of real time on partial lines alone. */
+        double need = 3.0 * k->last_ms / 1000.0;
         k->partial_every = need > k->c.partial_every_s ? need : k->c.partial_every_s;
     }
     return flags;

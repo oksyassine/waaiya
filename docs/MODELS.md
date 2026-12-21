@@ -16,6 +16,7 @@ Model weights are **not in git**. `.gitignore` excludes `*.onnx`, `*.state_init.
 | `models/vision/seg.onnx` | 12.9 MB | screen blur (bundled as `blur_seg.onnx` when present; without it covers are rectangles), person outlines: LR-ASPP MobileNetV3-large fine-tuned on Open Images V7 person masks: `kaggle/blur-seg/` (`prep_seg_crops.py` + `train_seg.py`, 2x T4), then `export_vision.py seg --src seg_s192.pt --out seg.onnx`; scores in `eval/results/blur_silhouette.md` |
 | `models/vision/nsfw_marqo_int8.onnx` | 6.7 MB | screen blur, immodest images: `export_vision.py marqo` (Marqo/nsfw-image-detection-384), then int8 (MatMul/Gemm only; see `models/vision/README.md`) |
 | `models/asr/fastconformer_ar_int8.onnx` | 176 MB (int8 of ~115M parameters; sha256 of the 2026-12-03 export 6153239f…99035f) | live captions (bundled as `captions_ar.onnx` when present): `HF_HUB_DISABLE_XET=1 python models/asr/export_fastconformer.py` with NeMo and Hugging Face access (NVIDIA `stt_ar_fastconformer_hybrid_large_pc_v1.0`, CC BY 4.0, CTC head). See `models/asr/README.md` |
+| `models/asr/omnilingual_300m_ctc_int8.onnx` | ~365 MB (int8 of ~300M parameters) | live captions, used when the FastConformer file is absent (bundled as `captions_ar.onnx`): Meta Omnilingual ASR 300M CTC, int8 ONNX from the sherpa-onnx GitHub release, fitted to the ASR contract by `python models/asr/convert_omnilingual.py`. See `models/asr/README.md` |
 
 ## Distribution: release assets
 

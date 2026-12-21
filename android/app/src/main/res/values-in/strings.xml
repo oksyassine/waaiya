@@ -498,4 +498,6 @@
     <string name="captions_failed">Teks langsung tidak bisa dimulai di ponsel ini.</string>
     <string name="captions_slow">Ponsel ini lambat untuk teks langsung, jadi teks bisa terlambat.</string>
     <string name="captions_note">Ditulis oleh ponsel: beberapa kata bisa salah.</string>
+    <string name="player_captions">Teks bahasa Arab</string>
+    <string name="player_captions_preparing">Menyiapkan teks…</string>
 </resources>
