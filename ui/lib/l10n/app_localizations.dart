@@ -175,7 +175,7 @@ abstract class AppLocalizations {
   /// Android string onboard_why
   ///
   /// In ar, this message translates to:
-  /// **'هذا يحدّد فقط الخيارات الاختيارية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.'**
+  /// **'لا يحدّد هذا إلا الخيارات الإضافية التي تظهر لك. مثلًا: «كتم غناء النساء» يظهر للرجال فقط. ويمكنك تغييره لاحقًا.'**
   String get onboardWhy;
 
   /// Android string state_on_title
@@ -199,7 +199,7 @@ abstract class AppLocalizations {
   /// Android string state_on_detail
   ///
   /// In ar, this message translates to:
-  /// **'تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو {delayMs} ميلي ثانية (1000 ميلي ثانية = ثانية واحدة).'**
+  /// **'تُصفّى أصوات تطبيقاتك. يتأخّر الصوت نحو {delayMs} ميلي ثانية (الثانية الواحدة 1000 ميلي ثانية).'**
   String stateOnDetail(int delayMs);
 
   /// Android string state_off_detail
@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// Android string step2_body
   ///
   /// In ar, this message translates to:
-  /// **'يعمل Shizuku عبر الـ Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.'**
+  /// **'يعمل Shizuku عبر شبكة Wi‑Fi باستخدام ‏«تصحيح الأخطاء اللاسلكي»‏ في أندرويد. اضغط الزر لترى الخطوات، ثم ارجع إلى هنا.'**
   String get step2Body;
 
   /// Android string step2_action
@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// Android string step2_denied
   ///
   /// In ar, this message translates to:
-  /// **'تم ضبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.'**
+  /// **'ضُبط Shizuku على رفض واعية دائمًا. اسمح لها من قائمة التطبيقات في Shizuku.'**
   String get step2Denied;
 
   /// Android string step3_title
@@ -445,7 +445,7 @@ abstract class AppLocalizations {
   /// Android string copied
   ///
   /// In ar, this message translates to:
-  /// **'تم النسخ'**
+  /// **'نُسخ'**
   String get copied;
 
   /// Android string computer_note
@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// Android string setting_stereo_body
   ///
   /// In ar, this message translates to:
-  /// **'مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من الستيريو، يعود إلى المونو من تلقاء نفسه.'**
+  /// **'مُطفأ: صوت أحادي (مونو)، يستهلك نحو نصف البطارية ويتابع على هواتف أكثر. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الهاتف أبطأ من أن يعالج الستيريو، يعود إلى المونو من تلقاء نفسه.'**
   String get settingStereoBody;
 
   /// Android string setting_singing_title
@@ -649,7 +649,7 @@ abstract class AppLocalizations {
   /// Android string link_audio_only
   ///
   /// In ar, this message translates to:
-  /// **'لا يمكن فتح صورة هذا المقطع بعد: صوته فقط.'**
+  /// **'لا يُفتح من هذا المقطع بعد إلا صوته.'**
   String get linkAudioOnly;
 
   /// Android string link_downloading
@@ -733,7 +733,7 @@ abstract class AppLocalizations {
   /// Android string link_busy
   ///
   /// In ar, this message translates to:
-  /// **'يجري حفظ مقطع آخر، يرجى الانتظار حتى ينتهي.'**
+  /// **'يجري حفظ مقطع آخر. انتظر حتى ينتهي.'**
   String get linkBusy;
 
   /// Android string link_invalid
@@ -1009,7 +1009,7 @@ abstract class AppLocalizations {
   /// Android string guide_body
   ///
   /// In ar, this message translates to:
-  /// **'تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (تم العثور على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بالـ Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.'**
+  /// **'تحتاج إلى شبكة Wi‑Fi وأندرويد 11 أو أحدث. الإقران يكون مرة واحدة فقط، وبعد إعادة تشغيل الهاتف تكرّر الخطوة 7 وحدها.\n\n1. اتصل بشبكة Wi‑Fi.\n\n2. فعّل ‏«خيارات المطور»‏: الإعدادات › حول الهاتف › معلومات البرنامج › اضغط على ‏«رقم الإصدار»‏ 7 مرات. (في الهواتف الأخرى: الإعدادات › حول الهاتف › رقم الإصدار.)\n\n3. افتح Shizuku. إذا طلب إظهار الإشعارات فاسمح له، لأن رمز الإقران يُكتب داخل إشعار Shizuku.\n\n4. في Shizuku، تحت ‏«Start via Wireless debugging»‏ (التشغيل عبر تصحيح الأخطاء اللاسلكي)، اضغط ‏«Pairing»‏ (إقران). في الصفحة التي تفتح اضغط ‏«Developer options»‏ (خيارات المطور)، وفعّل ‏«تصحيح الأخطاء اللاسلكي»‏، ووافق بـ‏«سماح»‏.\n\n5. اضغط على عبارة ‏«تصحيح الأخطاء اللاسلكي»‏ نفسها (لا على المفتاح)، ثم ‏«إقران الجهاز باستخدام رمز الإقران»‏. سيظهر رمز من 6 أرقام.\n\n6. اترك تلك الشاشة مفتوحة واسحب الإشعارات إلى الأسفل. عندما يظهر في إشعار Shizuku ‏«Pairing service found»‏ (عُثر على خدمة الإقران) اضغط ‏«Enter pairing code»‏ (إدخال رمز الإقران)، واكتب الرمز. سيُخبرك Shizuku بنجاح الإقران.\n\n7. ارجع إلى Shizuku واضغط ‏«Start»‏ (بدء) تحت ‏«Start via Wireless debugging»‏، وانتظر حتى تظهر عبارة ‏«Shizuku is running»‏ (Shizuku يعمل).\n\n8. ارجع إلى واعية واضغط ‏«منح الإذن»‏ ثم ‏«السماح»‏.\n\nبعد إعادة تشغيل الهاتف يتوقف Shizuku: اتصل بشبكة Wi‑Fi، وأعد تفعيل ‏«تصحيح الأخطاء اللاسلكي»‏ إن كان مطفأً، ثم افتح Shizuku واضغط ‏«Start»‏. لا حاجة إلى إقران جديد.'**
   String get guideBody;
 
   /// Android string wsetup_route_title
@@ -1147,7 +1147,7 @@ abstract class AppLocalizations {
   /// Android string wiz_pair_body_paired
   ///
   /// In ar, this message translates to:
-  /// **'سبق إقران واعية بهذا الهاتف: لا حاجة لأي رمز. اضغط الزر وتكمل واعية وحدها.'**
+  /// **'سبق إقران واعية بهذا الهاتف: لا حاجة إلى أي رمز. اضغط الزر وتكمل واعية وحدها.'**
   String get wizPairBodyPaired;
 
   /// Android string wiz_pair_action
@@ -1285,7 +1285,7 @@ abstract class AppLocalizations {
   /// Android string helper_mode_note
   ///
   /// In ar, this message translates to:
-  /// **'هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات: مساعد واعية يقوم بالعمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.'**
+  /// **'هذا الهاتف لا يسمح للتطبيقات بالاحتفاظ بهذه الأذونات، لذلك يتولى مساعد واعية العمل. يتوقف عند إعادة تشغيل الهاتف وعند تحديث واعية. عند فتح واعية بعد ذلك، تشغّله من جديد تلقائيًا إن كان ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا؛ وإلا فتعرض زرًّا لذلك.'**
   String get helperModeNote;
 
   /// Android string helper_tip_xiaomi
@@ -1387,7 +1387,7 @@ abstract class AppLocalizations {
   /// Android string wsetup_waiting_connect
   ///
   /// In ar, this message translates to:
-  /// **'تم الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.'**
+  /// **'اكتمل الإقران. أبقِ ‏«تصحيح الأخطاء اللاسلكي»‏ مفعّلًا: واعية تتصل الآن.'**
   String get wsetupWaitingConnect;
 
   /// Android string wsetup_not_paired
@@ -1405,7 +1405,7 @@ abstract class AppLocalizations {
   /// Android string wsetup_grant_failed
   ///
   /// In ar, this message translates to:
-  /// **'تم الاتصال، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).'**
+  /// **'اتصلت واعية، لكن الأذونات ما زالت ناقصة. استخدم Shizuku أو حاسوبًا (في الأسفل).'**
   String get wsetupGrantFailed;
 
   /// Android string wsetup_timeout
@@ -1729,7 +1729,7 @@ abstract class AppLocalizations {
   /// Android string state_capture_cancelled
   ///
   /// In ar, this message translates to:
-  /// **'أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. تحتاج واعية أن تختار «بدء» هناك لاستقبال الصوت. لا يُسجَّل شيء ولا يُرسَل.'**
+  /// **'أُلغي التشغيل عند سؤال أندرويد عن مشاركة الشاشة. لتستقبل واعية الصوت، اختر «بدء» هناك. لا يُسجَّل شيء ولا يُرسَل.'**
   String get stateCaptureCancelled;
 
   /// Android string start_no_setup_title
@@ -1999,7 +1999,7 @@ abstract class AppLocalizations {
   /// Android string worship_sms_default
   ///
   /// In ar, this message translates to:
-  /// **'إنه وقت الصلاة، لا أستطيع الرد الآن. سأعاود الاتصال بك.'**
+  /// **'حان وقت الصلاة، فلا أستطيع الرد الآن. سأعاود الاتصال بك.'**
   String get worshipSmsDefault;
 
   /// Android string update_title
@@ -2329,7 +2329,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'مُطفأ: صوت أحادي (مونو)، يُثقل الحاسوب أقل. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الحاسوب أبطأ من الستيريو، يعود إلى المونو من تلقاء نفسه.'**
+  /// **'مُطفأ: صوت أحادي (مونو)، يُثقل الحاسوب أقل. مُشغَّل: يُبقي جهتَي اليمين واليسار منفصلتين. وإن كان الحاسوب أبطأ من أن يعالج الستيريو، يعود إلى المونو من تلقاء نفسه.'**
   String get settingStereoBodyDesktop;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -2389,7 +2389,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'تُزال الآلات الموسيقية وتبقى أصوات الغناء، فالمحاضرة التي تحتها نشيد يبقى معها صوت النشيد أيضًا؛ وقبول ذلك من عدمه راجعٌ إليك.'**
+  /// **'تُزال الآلات الموسيقية وتبقى أصوات الغناء، فالمحاضرة التي تحتها نشيد يبقى معها صوت النشيد أيضًا؛ وقبول ذلك من عدمه راجع إليك.'**
   String get singingKeepBody;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -2617,7 +2617,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'لم توجد مدينة بهذا الاسم. يمكنك إدخال الإحداثيات بدلًا من ذلك.'**
+  /// **'لم يُعثر على مدينة بهذا الاسم. يمكنك إدخال الإحداثيات بدلًا من ذلك.'**
   String get worshipPlaceNoMatch;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -2977,7 +2977,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'في دقائق الصمت بعد وقت كل صلاة، يتلقى المتصل الذي يُترك هاتفه يرنّ رسالة واحدة. مرة لكل رقم في كل صلاة، ولا تُرسل أبدًا إلى الأرقام المخفية أو القصيرة.'**
+  /// **'في دقائق الصمت بعد وقت كل صلاة، يتلقى المتصل رسالة واحدة إذا تُركت مكالمته ترنّ. مرة لكل رقم في كل صلاة، ولا تُرسل أبدًا إلى الأرقام المخفية أو القصيرة.'**
   String get worshipSmsBody;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3049,7 +3049,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'للعمل في الوقت تمامًا، اسمح لواعية بضبط «المنبّهات والتذكيرات» في الصفحة التالية. وبدونه قد تتأخر التغييرات حتى 10 دقائق.'**
+  /// **'للعمل في الوقت المحدد تمامًا، اسمح لواعية بضبط «المنبّهات والتذكيرات» في الصفحة التالية. وبدونه قد تتأخر التغييرات حتى 10 دقائق.'**
   String get worshipWhyExact;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3265,7 +3265,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'الرقم السريان الجديدان غير متطابقين.'**
+  /// **'الرقمان السريان الجديدان غير متطابقين.'**
   String get protectPinDiffer;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3325,7 +3325,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'{what} لن يحدث الآن. عند {time}، إن بقيتَ تريده، أكِّده في «الإعدادات» خلال 15 دقيقة. وإن لم تفعل شيئًا فلن يتغيّر شيء.'**
+  /// **'{what}: لن يحدث هذا الآن. عند {time}، إن بقيتَ تريده، أكِّده في «الإعدادات» خلال 15 دقيقة. وإن لم تفعل شيئًا فلن يتغيّر شيء.'**
   String protectWaitBody(Object time, Object what);
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3541,7 +3541,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'يُخفي أندرويد محتوى الإشعارات ما دام أي تطبيق يسجّل الشاشة كلها، والتصفية تُعدّ من ذلك. عند التفعيل: ترفع واعية هذه الحماية أثناء التصفية فقط، فتقرأ إشعاراتك. وما دامت مرفوعة، يمكن لمشاركة شاشة أخرى في الوقت نفسه أن تُظهر إشعاراتك ورموزك للآخرين أيضًا.'**
+  /// **'يُخفي أندرويد محتوى الإشعارات ما دام أي تطبيق يسجّل الشاشة كلها، والتصفية تُعدّ من ذلك. عند التفعيل: ترفع واعية هذه الحماية أثناء التصفية فقط، فتقرأ إشعاراتك. وما دامت مرفوعة، قد تُظهر مشاركة شاشة أخرى في الوقت نفسه إشعاراتك ورموزك للآخرين أيضًا.'**
   String get notifTextBody;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3589,7 +3589,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'مفعّل: على هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. لذلك ترفع واعية هذه الحماية أثناء التصفية، فيظهر نص الإشعارات أيضًا. وما دامت مرفوعة، يمكن لمشاركة شاشة أخرى في الوقت نفسه أن تُظهر إشعاراتك ورموزك للآخرين أيضًا.'**
+  /// **'مفعّل: على هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. لذلك ترفع واعية هذه الحماية أثناء التصفية، فيظهر نص الإشعارات أيضًا. وما دامت مرفوعة، قد تُظهر مشاركة شاشة أخرى في الوقت نفسه إشعاراتك ورموزك للآخرين أيضًا.'**
   String get notifTextForced;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3637,13 +3637,13 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'قد يغلق هذا الهاتف واعية بعد مدة لتوفير البطارية، فيتوقف الترشيح. في إعدادات واعية، تحت «البطارية»، اختر «غير مقيَّد». وفي شاومي وريدمي وبوكو: «بلا قيود»، وفعّل «التشغيل التلقائي» أيضًا.'**
+  /// **'قد يغلق هذا الهاتف واعية بعد مدة لتوفير البطارية، فتتوقف التصفية. في إعدادات واعية، تحت «البطارية»، اختر «غير مقيَّد». وفي شاومي وريدمي وبوكو: «بلا قيود»، وفعّل «التشغيل التلقائي» أيضًا.'**
   String get keepRunningBattery;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'إشعارات واعية متوقفة، فلا تستطيع إخبارك حين يتوقف الترشيح. فعّلها في إعدادات واعية.'**
+  /// **'إشعارات واعية متوقفة، فلا تستطيع إخبارك حين تتوقف التصفية. فعّلها في إعدادات واعية.'**
   String get keepRunningNotifications;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3655,25 +3655,25 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'هل يستمر الترشيح عند قفل الشاشة؟'**
+  /// **'هل تستمر التصفية عند قفل الشاشة؟'**
   String get lockAskTitle;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'استمرار الترشيح عند قفل الشاشة'**
+  /// **'استمرار التصفية عند قفل الشاشة'**
   String get lockTitle;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'في هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف الترشيح عند كل قفل للشاشة. تستطيع واعية منع ذلك برفع «حماية مشاركة الشاشة» في أندرويد أثناء الترشيح، وتعيدها حين يتوقف. وما دامت مرفوعة، فقد تُظهر مشاركة شاشة أخرى في الوقت نفسه (مكالمة فيديو مثلًا) إشعاراتك أيضًا. يسري التغيير عند التشغيل التالي.'**
+  /// **'في هذا الهاتف يسأل أندرويد قبل كل تشغيل، ثم يوقف التصفية عند كل قفل للشاشة. تستطيع واعية منع ذلك برفع «حماية مشاركة الشاشة» في أندرويد أثناء التصفية، وتعيدها حين تتوقف. وما دامت مرفوعة، فقد تُظهر مشاركة شاشة أخرى في الوقت نفسه (مكالمة فيديو مثلًا) إشعاراتك أيضًا. يسري التغيير عند التشغيل التالي.'**
   String get lockBody;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'استمر في الترشيح'**
+  /// **'استمر في التصفية'**
   String get lockYes;
 
   /// Flutter only. Not reviewed yet except in English.
@@ -3703,7 +3703,7 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'هل تختار انتظارًا مدته {value}؟ من الآن، يحتاج إيقاف الترشيح أو أي حماية إلى انتظار {value}، وكذلك تقصير هذا الانتظار.'**
+  /// **'هل تختار انتظارًا مدته {value}؟ من الآن، يحتاج إيقاف التصفية أو أي حماية إلى انتظار {value}، وكذلك تقصير هذا الانتظار.'**
   String protectDelayLongAsk(String value);
 
   /// Flutter only. Not reviewed yet except in English.
