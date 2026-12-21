@@ -32,6 +32,12 @@ class LoadMonitor(
 ) {
     enum class Action { NONE, GO_MONO, GROW_BUFFER }
 
+    /** Average above this share of a hop: overloaded. A model that runs several 10 ms hops per call (TVs, 40 ms) has
+     *  9 ms or more of slack left at 80% and a cushion several hops deep, so it may use more of its time before the
+     *  sound is at risk: at 75% a TV that kept up without a gap was told it was too slow. Late runs still count. */
+    private val overloadShare = if (hopMs > SINGLE_HOP_MS) MULTI_OVERLOAD_SHARE else OVERLOAD_SHARE
+    private val recoverShare = if (hopMs > SINGLE_HOP_MS) MULTI_RECOVER_SHARE else RECOVER_SHARE
+
     /** The channels are mixed and the model runs once per hop. */
     var mono = mono
         private set
@@ -139,7 +145,7 @@ class LoadMonitor(
         avgMs = if (busy > 0) sumMs / busy else 0.0
         maxMs = winMax
         lateShare = if (busy > 0) late.toDouble() / busy else 0.0
-        val overloaded = enough && (avgMs > OVERLOAD_SHARE * hopMs || lateShare > LATE_SHARE)
+        val overloaded = enough && (avgMs > overloadShare * hopMs || lateShare > LATE_SHARE)
         minFillFrames = if (winMinFill == Int.MAX_VALUE) -1 else winMinFill
         n = 0; busy = 0; late = 0; sumMs = 0.0; winMax = 0.0; winMinFill = Int.MAX_VALUE
 
@@ -172,7 +178,7 @@ class LoadMonitor(
         }
         if (enough) {
             slowWindows = 0
-            if (tooSlow && avgMs < RECOVER_SHARE * hopMs && ++goodWindows >= GOOD_WINDOWS) { tooSlow = false; goodWindows = 0 }
+            if (tooSlow && avgMs < recoverShare * hopMs && ++goodWindows >= GOOD_WINDOWS) { tooSlow = false; goodWindows = 0 }
             // fast enough, yet the output ran dry again: the buffer may be too small to hold the cushion
             if (newUnderruns > 0 && extraHops < maxExtraHops) { extraHops++; return Action.GROW_BUFFER }
         }
@@ -240,6 +246,9 @@ class LoadMonitor(
         const val OVERLOAD_SHARE = 0.75  // average above 75% of a hop: no room left for the uneven hops
         const val LATE_SHARE = 0.15
         const val RECOVER_SHARE = 0.6
+        const val SINGLE_HOP_MS = 10.0
+        const val MULTI_OVERLOAD_SHARE = 0.9  // several hops per call (TV model): see overloadShare
+        const val MULTI_RECOVER_SHARE = 0.8
         const val SLOW_WINDOWS = 2
         const val GOOD_WINDOWS = 3
     }

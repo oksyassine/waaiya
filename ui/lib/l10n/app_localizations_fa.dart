@@ -2144,4 +2144,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportProblem => 'گزارش مشکل';
+
+  @override
+  String get onboardBodyTv =>
+      'واعية سازهای موسیقی را از صدای برنامه‌های این تلویزیون حذف می‌کند. گفتار و تلاوت قرآن حفظ می‌شود. صدای آواز هم حذف می‌شود.';
+
+  @override
+  String get stateTooSlowTv =>
+      'این تلویزیون برای پالایش زندهٔ صدا خیلی کند است، برای همین صدا قطع‌ووصل می‌شود.';
+
+  @override
+  String get computerTv =>
+      'روی تلویزیون: «اشکال‌زدایی USB» را در «گزینه‌های برنامه‌نویس» تلویزیون روشن کنید. روی رایانه‌ای در همان شبکهٔ Wi-Fi که adb روی آن نصب است، «adb connect» را همراه نشانی IP تلویزیون (تنظیمات ← شبکه) اجرا کنید، پرسش روی تلویزیون را بپذیرید، سپس اجرا کنید:';
 }

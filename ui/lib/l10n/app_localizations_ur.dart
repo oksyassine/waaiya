@@ -2142,4 +2142,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reportProblem => 'مسئلہ رپورٹ کریں';
+
+  @override
+  String get onboardBodyTv =>
+      'واعية اس ٹی وی کی ایپس کی آواز سے موسیقی کے آلات ہٹاتی ہے۔ بات چیت اور قرآن کی تلاوت باقی رہتی ہے۔ گانے کی آوازیں بھی ہٹا دی جاتی ہیں۔';
+
+  @override
+  String get stateTooSlowTv =>
+      'یہ ٹی وی براہ راست آواز فلٹر کرنے کے لیے بہت سست ہے، اس لیے آواز ٹوٹتی ہے۔';
+
+  @override
+  String get computerTv =>
+      'ٹی وی پر: ٹی وی کے ڈویلپر آپشنز میں USB ڈیبگنگ آن کریں۔ اسی Wi-Fi پر موجود کمپیوٹر پر، جس میں adb انسٹال ہو، «adb connect» کے بعد ٹی وی کا IP پتہ چلائیں (ترتیبات ← نیٹ ورک)، ٹی وی پر سوال قبول کریں، پھر یہ چلائیں:';
 }

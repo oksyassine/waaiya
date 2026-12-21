@@ -47,8 +47,8 @@ android {
         applicationId = if (moveBuild) OLD_ID else NEW_ID
         minSdk = 29          // AudioPlaybackCapture
         targetSdk = 36       // Google Play: new apps and updates target Android 16 from 2026-08-31
-        versionCode = 25
-        versionName = "0.2.21"
+        versionCode = 35
+        versionName = "0.2.22"
         // Tests of the in-app update only (AppUpdate.kt): -PimTestVersionCode=N builds a "newer" app. Never for releases.
         providers.gradleProperty("imTestVersionCode").orNull?.let { versionCode = it.toInt(); versionNameSuffix = "-t$it" }
         buildConfigField("String", "YTDLP_VERSION", "\"$ytDlpVersion\"")
@@ -183,6 +183,11 @@ val musicTagger = modelFile("imMusicTagger", rootProject.file("../models/music/t
 // models/asr/fastconformer_ar_int8.onnx (made by models/asr/export_fastconformer.py). Without it the captions card
 // says this version has no Arabic speech model.
 val captionsModel = modelFile("imCaptionsModel", rootProject.file("../models/asr/fastconformer_ar_int8.onnx"))
+// TVs: the same voice model exported to run 4 hops (40 ms) per call (models/dfn3/export_multihop.py,
+// then models/shrink.py --int8). A TV's 32-bit chip pays ~15 ms of fixed cost per call: one call per 10 ms hop
+// cannot keep up there. -PimTvModel=/path or models/dfn3/dfn3_stream_k4_int8.onnx; without it TVs use voice.onnx.
+val tvModel = modelFile("imTvModel", rootProject.file("../models/dfn3/dfn3_stream_k4_int8.onnx"))
+val tvModelState = file(tvModel.path.removeSuffix(".onnx") + ".state_init.bin")
 // Sync, not Copy: build/modelAssets ends up holding exactly the files found now, so a model whose source is gone
 // cannot ship from a stale copy left there by an older build.
 val copyModel by tasks.registering(Sync::class) {
@@ -190,6 +195,10 @@ val copyModel by tasks.registering(Sync::class) {
     from(detectorModel) { rename { "detector.onnx" } }
     from(musicTagger) { rename { "music_tagger.onnx" } }
     from(captionsModel) { rename { "captions_ar.onnx" } }
+    if (tvModel.isFile && tvModelState.isFile) {
+        from(tvModel) { rename { "voice_tv.onnx" } }
+        from(tvModelState) { rename { "voice_tv.state_init.bin" } }
+    }
     into(modelAssets)
 }
 // The check runs once the task graph is known, not as an action of copyModel: Gradle skips a copy task's actions
@@ -209,6 +218,10 @@ gradle.taskGraph.whenReady {
     if (!detectorModel.isFile) {
         logger.warn("warning: no women's-singing detector at $detectorModel (-PimDetector=...): this " +
             (if (release) "release" else "debug") + " build has no women's-singing filter.")
+    }
+    if (!tvModel.isFile || !tvModelState.isFile) {
+        logger.warn("warning: no TV model at $tvModel (-PimTvModel=..., with its .state_init.bin): TVs run voice.onnx, " +
+            "too slow for most of them.")
     }
     if (!captionsModel.isFile) {
         logger.warn("warning: no Arabic speech model at $captionsModel (-PimCaptionsModel=...): this build has no live captions.")

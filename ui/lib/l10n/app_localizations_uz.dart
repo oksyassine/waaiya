@@ -2156,4 +2156,16 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get reportProblem => 'Muammo haqida xabar berish';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya bu televizordagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Bu televizor jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.';
+
+  @override
+  String get computerTv =>
+      'Televizorda: televizorning Dasturchilar uchun sozlamalarida USB orqali nosozliklarni tuzatishni yoqing. Xuddi shu Wi-Fi tarmog‘idagi, adb o‘rnatilgan kompyuterda “adb connect” va televizorning IP manzilini ishga tushiring (Sozlamalar → Tarmoq), televizordagi so‘rovni qabul qiling, so‘ng buni ishga tushiring:';
 }

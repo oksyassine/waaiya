@@ -255,5 +255,8 @@
   "protect_delay_long_ask": "Ma doorataa sugitaan {value} ah? Hadda kadib, damidda shaandhada ama ilaalin kasta waxay sugaysaa {value}, sidoo kale gaabinta sugitaankan.",
   "blur_strict1": "Dhexdhexaad: qiyaastii laba jeer rag ka badan ayaa la muujiyaa",
   "keep_running_killed": "Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.",
-  "report_problem": "Soo sheeg dhibaato"
+  "report_problem": "Soo sheeg dhibaato",
+  "onboard_body_tv": "Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada telefishankan ku jira. Hadalka iyo akhriska Qur'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.",
+  "state_too_slow_tv": "Telefishankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go'aa.",
+  "computer_tv": "TV-ga: daar USB debugging gudaha Developer options ee TV-ga. Kombiyuutar ku jirta isla Wi-Fi-ga oo adb ku rakiban, ku orod “adb connect” oo ay ku xigto cinwaanka IP ee TV-ga (Settings → Network), aqbal su'aasha TV-ga, kadibna orod:"
 }

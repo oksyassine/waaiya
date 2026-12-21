@@ -43,6 +43,11 @@ class _WaaiyaAppState extends State<WaaiyaApp> {
   @override
   Widget build(BuildContext context) {
     final state = _state;
+    // A TV is driven by a remote: always show where the focus is. In Flutter's default (touch) mode, the first arrow
+    // press could leave a button looking focused while OK did nothing (seen on the Android TV emulator).
+    if (state?.capabilities.tv ?? false) {
+      FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    }
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,

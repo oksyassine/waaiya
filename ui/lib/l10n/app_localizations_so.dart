@@ -2165,4 +2165,16 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get reportProblem => 'Soo sheeg dhibaato';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada telefishankan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Telefishankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
+
+  @override
+  String get computerTv =>
+      'TV-ga: daar USB debugging gudaha Developer options ee TV-ga. Kombiyuutar ku jirta isla Wi-Fi-ga oo adb ku rakiban, ku orod “adb connect” oo ay ku xigto cinwaanka IP ee TV-ga (Settings → Network), aqbal su\'aasha TV-ga, kadibna orod:';
 }

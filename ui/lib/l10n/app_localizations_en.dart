@@ -2141,4 +2141,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportProblem => 'Report a problem';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya removes musical instruments from the sound of the apps on this TV. Speech and Quran recitation are kept. Singing voices are removed too.';
+
+  @override
+  String get stateTooSlowTv =>
+      'This TV is too slow to filter live sound, so the sound cuts.';
+
+  @override
+  String get computerTv =>
+      'On a TV: turn on USB debugging in the TV\'s Developer options. On a computer on the same Wi-Fi, with adb installed, run “adb connect” followed by the TV\'s IP address (Settings → Network), accept the question on the TV, then run:';
 }

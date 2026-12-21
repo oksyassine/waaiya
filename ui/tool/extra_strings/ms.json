@@ -255,5 +255,8 @@
   "protect_delay_long_ask": "Pilih masa menunggu {value}? Mulai sekarang, mematikan penapis atau sebarang perlindungan menunggu {value}, begitu juga memendekkan masa menunggu ini.",
   "blur_strict1": "Seimbang: kira-kira dua kali ganda lelaki ditunjukkan",
   "keep_running_killed": "Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.",
-  "report_problem": "Laporkan masalah"
+  "report_problem": "Laporkan masalah",
+  "onboard_body_tv": "Waaiya membuang alat muzik daripada bunyi apl pada TV ini. Percakapan dan bacaan al-Quran dikekalkan. Suara nyanyian turut dibuang.",
+  "state_too_slow_tv": "TV ini terlalu perlahan untuk menapis bunyi secara langsung, jadi bunyi terputus-putus.",
+  "computer_tv": "Pada TV: hidupkan Penyahpepijatan USB dalam Pilihan pembangun TV. Pada komputer dalam Wi-Fi yang sama, dengan adb dipasang, jalankan “adb connect” diikuti alamat IP TV (Tetapan → Rangkaian), terima soalan pada TV, kemudian jalankan:"
 }

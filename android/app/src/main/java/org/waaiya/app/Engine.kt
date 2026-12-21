@@ -12,13 +12,14 @@ class Engine private constructor(private var handle: Long) : AutoCloseable {
         }
 
         @JvmStatic private external fun nativeCreate(
-            path: String, detector: String?, channels: Int, rate: Int, mono: Boolean, policy: Int,
+            path: String, detector: String?, channels: Int, rate: Int, mono: Boolean, policy: Int, threads: Int,
         ): Long
         @JvmStatic private external fun nativeSetPolicy(h: Long, policy: Int)
         @JvmStatic private external fun nativeDetectorStatus(h: Long, probs: FloatArray?): Int
         @JvmStatic private external fun nativeProcess(h: Long, input: FloatArray, output: FloatArray, frames: Int)
         @JvmStatic private external fun nativeProcessHops(h: Long, input: FloatArray, output: FloatArray, hops: Int): Int
         @JvmStatic private external fun nativeAlignedLatency(h: Long): Int
+        @JvmStatic private external fun nativeHop(h: Long): Int
         @JvmStatic private external fun nativeLatency(h: Long): Int
         @JvmStatic private external fun nativeFailed(h: Long): Boolean
         @JvmStatic private external fun nativeSetGate(h: Long, gain: Float)
@@ -48,8 +49,15 @@ class Engine private constructor(private var handle: Long) : AutoCloseable {
             val policy = policy(Settings(context))
             // always loaded when bundled: the policy can be switched on later without restarting (FilterService)
             val detector = ModelStore.detectorPath(context)
-            val model = if (singing) ModelStore.singingPath(context) else ModelStore.modelPath(context)
-            return Engine(nativeCreate(model, detector, channels, SAMPLE_RATE, mono, policy))
+            // TVs: the multi-hop model when bundled (ModelStore.tvPath), and 2 threads per run (their 4 slow cores;
+            // a phone's one big core is faster alone)
+            val tv = context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+            val model = when {
+                singing -> ModelStore.singingPath(context)
+                tv -> ModelStore.tvPath(context)
+                else -> ModelStore.modelPath(context)
+            }
+            return Engine(nativeCreate(model, detector, channels, SAMPLE_RATE, mono, policy, if (tv) 2 else 1))
         }
     }
 
@@ -64,6 +72,8 @@ class Engine private constructor(private var handle: Long) : AutoCloseable {
      *  [alignedLatency] (one hop less than [latency]). Do not mix with [process] on one stream. */
     fun processHops(input: FloatArray, output: FloatArray, hops: Int): Int = nativeProcessHops(handle, input, output, hops)
     val alignedLatency: Int get() = nativeAlignedLatency(handle)
+    /** Frames per model run: 480 (10 ms), or a multiple for a model that runs several hops at once (slow TVs). */
+    val hop: Int get() = nativeHop(handle)
     fun setGate(gain: Float) = nativeSetGate(handle, gain)
     fun setPolicy(policy: Int) = nativeSetPolicy(handle, policy)
 
@@ -92,6 +102,9 @@ object ModelStore {
     /** Keep singing (voice_v1): the engine finds voice_singing.state_init.bin next to it. */
     private const val SINGING = "voice_singing.onnx"
     private const val SINGING_STATE = "voice_singing.state_init.bin"
+    /** TVs: the voice model run 4 hops per call (models/dfn3/export_multihop.py); same weights as [MODEL]. */
+    private const val TV = "voice_tv.onnx"
+    private const val TV_STATE = "voice_tv.state_init.bin"
     const val BLUR_PERSON = "blur_person.onnx"
     const val BLUR_GENDER = "blur_gender.onnx"
     const val BLUR_NSFW = "blur_nsfw.onnx"
@@ -106,7 +119,7 @@ object ModelStore {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
         val stamp = File(dir, "version")
         // copied again on a new version, or when a bundled model is missing here (a debug reinstall keeps the version)
-        val names = listOf(MODEL, STATE, DETECTOR, SINGING, SINGING_STATE, MUSIC_TAGGER) + BLUR_MODELS
+        val names = listOf(MODEL, STATE, DETECTOR, SINGING, SINGING_STATE, MUSIC_TAGGER, TV, TV_STATE) + BLUR_MODELS
         if (stamp.takeIf { it.exists() }?.readText() != version.toString() ||
             names.any { !File(dir, it).exists() && hasAsset(context, it) }) {
             for (name in names) {
@@ -127,6 +140,13 @@ object ModelStore {
         val f = File(File(context.filesDir, "models"), SINGING)
         if (!hasSinging(context)) f.delete()  // a copy left by an older build is not this build's model
         return f.absolutePath
+    }
+
+    /** TVs: the multi-hop model when this build bundles it (both files), else the default model. */
+    fun tvPath(context: Context): String {
+        val default = modelPath(context)
+        if (!hasAsset(context, TV) || !hasAsset(context, TV_STATE)) return default
+        return File(File(context.filesDir, "models"), TV).absolutePath
     }
 
     /** This build bundles the keep-singing model (both files). */

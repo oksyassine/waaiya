@@ -2151,4 +2151,16 @@ class AppLocalizationsHa extends AppLocalizations {
 
   @override
   String get reportProblem => 'Ba da rahoton matsala';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya yana cire kayan kiɗa daga sautin manhajojin da ke wannan talabijin. Ana barin magana da karatun Alƙur\'ani. Ana cire muryoyin waƙa ma.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Wannan talabijin yana da jinkiri sosai don tace sauti kai tsaye, don haka sautin yana yankewa.';
+
+  @override
+  String get computerTv =>
+      'A kan TV: kunna gyaran kuskuren USB a cikin Zaɓuɓɓukan masu haɓakawa na TV. A kan kwamfuta da ke kan Wi-Fi ɗaya, wadda ke da adb, gudanar da “adb connect” sannan adireshin IP na TV (Saituna → Hanyar sadarwa), karɓi tambayar a kan TV, sannan gudanar da:';
 }

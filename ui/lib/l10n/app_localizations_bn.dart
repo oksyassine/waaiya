@@ -2142,4 +2142,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportProblem => 'সমস্যা জানান';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya এই টিভির অ্যাপগুলোর শব্দ থেকে বাদ্যযন্ত্র সরিয়ে দেয়। কথা ও কুরআন তিলাওয়াত রেখে দেওয়া হয়। গানের কণ্ঠও সরিয়ে দেওয়া হয়।';
+
+  @override
+  String get stateTooSlowTv =>
+      'এই টিভি লাইভ শব্দ ফিল্টার করার জন্য বেশি ধীর, তাই শব্দ কেটে যায়।';
+
+  @override
+  String get computerTv =>
+      'টিভিতে: টিভির ডেভেলপার অপশনে USB ডিবাগিং চালু করুন। একই Wi-Fi-তে থাকা, adb ইনস্টল করা একটি কম্পিউটারে “adb connect” এবং তারপর টিভির IP ঠিকানা চালান (সেটিংস → নেটওয়ার্ক), টিভিতে প্রশ্নটি মেনে নিন, তারপর চালান:';
 }

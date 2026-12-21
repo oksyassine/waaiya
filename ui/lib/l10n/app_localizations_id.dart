@@ -2149,4 +2149,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reportProblem => 'Laporkan masalah';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya menghapus alat musik dari suara aplikasi di TV ini. Suara bicara dan tilawah Al-Quran tetap terdengar. Suara nyanyian juga dihapus.';
+
+  @override
+  String get stateTooSlowTv =>
+      'TV ini terlalu lambat untuk memfilter suara secara langsung, jadi suaranya terputus-putus.';
+
+  @override
+  String get computerTv =>
+      'Di TV: aktifkan Debugging USB di Opsi developer TV. Di komputer yang terhubung ke Wi-Fi yang sama dan sudah terpasang adb, jalankan “adb connect” diikuti alamat IP TV (Setelan → Jaringan), terima pertanyaan di TV, lalu jalankan:';
 }

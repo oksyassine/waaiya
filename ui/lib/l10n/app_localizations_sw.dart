@@ -2163,4 +2163,16 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get reportProblem => 'Ripoti tatizo';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika televisheni hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Televisheni hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
+
+  @override
+  String get computerTv =>
+      'Kwenye TV: washa utatuzi wa USB katika Chaguo za wasanidi programu za TV. Kwenye kompyuta iliyo kwenye Wi-Fi ileile, yenye adb, endesha “adb connect” ikifuatiwa na anwani ya IP ya TV (Mipangilio → Mtandao), kubali swali kwenye TV, kisha endesha:';
 }

@@ -2145,4 +2145,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportProblem => 'Sorun bildir';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
+
+  @override
+  String get computerTv =>
+      'Bir televizyonda: televizyonun Geliştirici seçeneklerinde USB hata ayıklamayı açın. Aynı Wi-Fi ağındaki, adb yüklü bir bilgisayarda “adb connect” ve ardından televizyonun IP adresini çalıştırın (Ayarlar → Ağ), televizyondaki soruyu onaylayın, sonra şunu çalıştırın:';
 }

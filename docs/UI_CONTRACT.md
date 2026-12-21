@@ -95,6 +95,7 @@ Capabilities (the UI hides what is false):
 | `linkSave` ("Save without music" on that page) | false (the native screen saves) | Windows zip build: true when `engine\links\{yt-dlp,qjs,ffmpeg}.exe` and `engine\im-process.exe` are there. Microsoft Store package: false (watch only; `make_msix.ps1` leaves the tools out) |
 | `womenSinging` | true | only when the engine bundles the detector (without it the engine mutes all voice while the option is on) |
 | `autostart` (start at login) | false | Linux with the bundled engine |
+| `tv` (a TV: driven by a remote's arrows, watched from a distance; key focus is shown with a ring) | true on Android TV / Google TV (UiModeManager: television) | false |
 
 ## Settings
 

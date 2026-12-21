@@ -2152,4 +2152,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get reportProblem => 'Een probleem melden';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya haalt muziekinstrumenten uit het geluid van de apps op deze tv. Spraak en Koranrecitatie blijven behouden. Zangstemmen worden ook verwijderd.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Deze tv is te traag om live geluid te filteren, dus het geluid valt weg.';
+
+  @override
+  String get computerTv =>
+      'Op een tv: zet USB-foutopsporing aan in de Ontwikkelaarsopties van de tv. Voer op een computer in hetzelfde wifi-netwerk, met adb geïnstalleerd, „adb connect” uit gevolgd door het IP-adres van de tv (Instellingen → Netwerk), accepteer de vraag op de tv en voer daarna uit:';
 }

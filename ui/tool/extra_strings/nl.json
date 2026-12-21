@@ -255,5 +255,8 @@
   "protect_delay_long_ask": "Een wachttijd van {value} kiezen? Vanaf nu wacht het uitzetten van het filter of een bescherming {value}, en ook het korter maken van deze wachttijd.",
   "blur_strict1": "Evenwichtig: ongeveer twee keer zoveel mannen getoond",
   "keep_running_killed": "Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd.",
-  "report_problem": "Een probleem melden"
+  "report_problem": "Een probleem melden",
+  "onboard_body_tv": "Waaiya haalt muziekinstrumenten uit het geluid van de apps op deze tv. Spraak en Koranrecitatie blijven behouden. Zangstemmen worden ook verwijderd.",
+  "state_too_slow_tv": "Deze tv is te traag om live geluid te filteren, dus het geluid valt weg.",
+  "computer_tv": "Op een tv: zet USB-foutopsporing aan in de Ontwikkelaarsopties van de tv. Voer op een computer in hetzelfde wifi-netwerk, met adb geïnstalleerd, „adb connect” uit gevolgd door het IP-adres van de tv (Instellingen → Netwerk), accepteer de vraag op de tv en voer daarna uit:"
 }

@@ -2124,4 +2124,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportProblem => 'أبلغ عن مشكلة';
+
+  @override
+  String get onboardBodyTv =>
+      'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.';
+
+  @override
+  String get stateTooSlowTv =>
+      'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.';
+
+  @override
+  String get computerTv =>
+      'على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:';
 }

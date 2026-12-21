@@ -233,6 +233,25 @@ void main() {
     expect(tester.getTopLeft(find.text(ar.computerWeb)).dy, lessThan(tester.getTopLeft(find.text(ar.computerBody)).dy));
   });
 
+  testWidgets('a TV: the computer route over Wi-Fi comes first and open, the on-device steps are folded', (tester) async {
+    addTearDown(() => FocusManager.instance.highlightStrategy = FocusHighlightStrategy.automatic);
+    final ar = await AppLocalizations.delegate.load(const Locale('ar'));
+    final b = _Recording(AppState(
+        settings: const WaaiyaSettings(gender: 'man'),
+        capabilities: Capabilities.fromMap({...Capabilities.android.toMap(), 'tv': true}),
+        setup: const SetupInfo(originalsMuted: false, shizuku: ShizukuState.notInstalled,
+            wireless: WirelessInfo(supported: true), adbCommands: 'adb shell cmd package grant x y')));
+    await tester.pumpWidget(WaaiyaApp(backend: b));
+    await tester.pumpAndSettle();
+    await goTo(tester, 'setup');
+    await tester.ensureVisible(find.text(ar.computerTv));
+    await tester.pumpAndSettle();
+    expect(find.text(ar.computerTv), findsOneWidget);
+    expect(find.text(ar.computerWeb), findsNothing); // the cable page: a TV stick has no USB port for it
+    expect(find.text(ar.setupOtherWaysPlain), findsOneWidget); // the on-device steps and Shizuku, folded
+    expect(find.text(ar.wizDevTitle), findsNothing);
+  });
+
   testWidgets('guided setup: steps tick themselves, one button for the current step, never a dead end',
       (tester) async {
     final ar = await AppLocalizations.delegate.load(const Locale('ar'));

@@ -255,5 +255,8 @@
   "protect_delay_long_ask": "Eine Wartezeit von {value} wählen? Ab jetzt wartet das Ausschalten des Filters oder eines Schutzes {value}, ebenso das Verkürzen dieser Wartezeit.",
   "blur_strict1": "Ausgewogen: etwa doppelt so viele Männer werden gezeigt",
   "keep_running_killed": "Android hat Waaiya während des Filterns geschlossen, daher wurde der Ton nicht mehr gefiltert.",
-  "report_problem": "Ein Problem melden"
+  "report_problem": "Ein Problem melden",
+  "onboard_body_tv": "Waaiya entfernt Musikinstrumente aus dem Ton der Apps auf diesem Fernseher. Sprache und Koranrezitation bleiben erhalten. Auch Gesangsstimmen werden entfernt.",
+  "state_too_slow_tv": "Dieser Fernseher ist zu langsam, um Ton live zu filtern, deshalb setzt der Ton aus.",
+  "computer_tv": "Auf einem Fernseher: Aktiviere USB-Debugging in den Entwickleroptionen des Fernsehers. Führe auf einem Computer im selben WLAN mit installiertem adb „adb connect“ und die IP-Adresse des Fernsehers aus (Einstellungen → Netzwerk), bestätige die Frage auf dem Fernseher und führe dann aus:"
 }

@@ -124,8 +124,16 @@ ThemeData waaiyaTheme(Brightness brightness) {
     bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 14, height: 1.4, color: c.textSecondary),
   );
   const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24)));
+  // TV remote / keyboard focus: a thick ring in the text colour (the tint alone is not seen from a sofa). Only when
+  // the focus came from keys, so a touch never leaves a ring behind.
+  BorderSide? keyRing(Set<WidgetState> s, BorderSide? rest) =>
+      s.contains(WidgetState.focused) && FocusManager.instance.highlightMode == FocusHighlightMode.traditional
+          ? BorderSide(color: c.textPrimary, width: 3)
+          : rest;
   return base.copyWith(
     scaffoldBackgroundColor: c.bg,
+    // keyboard and TV-remote focus must be seen from a distance (the default 12 % overlay is not)
+    focusColor: c.primary.withValues(alpha: brightness == Brightness.dark ? 0.32 : 0.22),
     textTheme: text,
     extensions: [c],
     cardTheme: CardThemeData(
@@ -142,7 +150,7 @@ ThemeData waaiyaTheme(Brightness brightness) {
         minimumSize: const Size(64, 48),
         shape: shape,
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-      ),
+      ).copyWith(side: WidgetStateProperty.resolveWith((s) => keyRing(s, null))),
     ),
     textButtonTheme: TextButtonThemeData(
       // room around the text for the press highlight
@@ -150,15 +158,14 @@ ThemeData waaiyaTheme(Brightness brightness) {
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         shape: shape,
-      ),
+      ).copyWith(side: WidgetStateProperty.resolveWith((s) => keyRing(s, null))),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(64, 48),
         shape: shape,
-        side: BorderSide(color: c.outline),
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-      ),
+      ).copyWith(side: WidgetStateProperty.resolveWith((s) => keyRing(s, BorderSide(color: c.outline)))),
     ),
     // messages float above the bottom bar, rounded like the cards
     snackBarTheme: SnackBarThemeData(

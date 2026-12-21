@@ -2530,5 +2530,17 @@
   "reportProblem": "أبلغ عن مشكلة",
   "@reportProblem": {
     "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "onboardBodyTv": "تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.",
+  "@onboardBodyTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "stateTooSlowTv": "هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.",
+  "@stateTooSlowTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
+  },
+  "computerTv": "على التلفاز: فعّل تصحيح أخطاء USB في «خيارات المطوّرين» على التلفاز. ثم على حاسوب متصل بالشبكة نفسها وعليه adb، نفّذ «adb connect» متبوعًا بعنوان IP للتلفاز (الإعدادات ← الشبكة)، واقبل السؤال على التلفاز، ثم نفّذ:",
+  "@computerTv": {
+    "description": "Flutter only. Not reviewed yet except in English."
   }
 }

@@ -2162,4 +2162,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportProblem => 'Signaler un problème';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya supprime les instruments de musique du son des applications de ce téléviseur. La parole et la récitation du Coran sont conservées. Les voix chantées sont aussi supprimées.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Ce téléviseur est trop lent pour filtrer le son en direct, donc le son se coupe.';
+
+  @override
+  String get computerTv =>
+      'Sur une TV : activez le débogage USB dans les Options pour les développeurs de la TV. Sur un ordinateur connecté au même Wi-Fi, avec adb installé, lancez « adb connect » suivi de l\'adresse IP de la TV (Paramètres → Réseau), acceptez la question sur la TV, puis lancez :';
 }

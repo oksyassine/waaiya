@@ -69,6 +69,22 @@ class LoadMonitorTest {
         assertTrue("told within 12 s, was ${wallMs / 1000} s", m.tooSlow && wallMs < 12_000)
     }
 
+    @Test fun aTvModelUsingMostOfItsTimeIsNotTooSlow() {
+        // TV: 4 hops (40 ms) per call; measured 31-32 ms per call, 1-3% late, no cuts (CVT mt5867 TV, 2026-12-08)
+        val m = LoadMonitor(hopMs = 40.0, mono = true, hopFrames = 1920)
+        val late = 2  // 2 calls in 100 take longer than 40 ms
+        repeat(6) { m.run(98, 31.5); m.run(late, 45.0) }
+        assertFalse("31.5 of 40 ms is not too slow", m.tooSlow)
+        // the same TV at 37 of 40 ms has no room left
+        val n = LoadMonitor(hopMs = 40.0, mono = true, hopFrames = 1920)
+        n.run(3000, 37.0)
+        assertTrue(n.tooSlow)
+        // a phone (one 10 ms hop per call) at 80% is still told
+        val p = LoadMonitor(mono = true)
+        p.run(3000, 8.0)
+        assertTrue(p.tooSlow)
+    }
+
     @Test fun startsInMonoWhenLearned() {
         val m = LoadMonitor(mono = true)
         m.run(LoadMonitor.WARMUP_HOPS, 11.0)

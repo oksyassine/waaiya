@@ -295,19 +295,27 @@ class _SetupSectionState extends State<SetupSection> {
         : Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: _ComputerSetup(commands: setup.adbCommands!),
+              child: _ComputerSetup(commands: setup.adbCommands!, tv: caps.tv),
             ),
           );
     final wizard = caps.shizukuSetup ? const WirelessSetupCard() : null;
+    // A TV: the steps on the device itself end with a code typed into a notification, which TVs do not offer, and a
+    // stick has no USB port for a cable: a computer on the same Wi-Fi is the way, on top. The rest stays folded.
+    final tvComputer = caps.tv && computerCard != null && !shizukuUp && !setup.wireless.running;
     // a run of the on-phone setup in progress is never folded away
-    final wizardOnTop = !shizukuUp || setup.wireless.running;
-    final others = [if (!shizukuUp) ?shizukuCard, if (!wizardOnTop) ?wizard, ?computerCard];
+    final wizardOnTop = !tvComputer && (!shizukuUp || setup.wireless.running);
+    final others = [
+      if (!shizukuUp) ?shizukuCard,
+      if (!wizardOnTop) ?wizard,
+      if (!tvComputer) ?computerCard,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (!setup.originalsMuted) const SetupBanner(),
         if (setup.originalsMuted && setup.helperMissing) const HelperMissingBanner(),
         if (shizukuUp) ?shizukuCard,
+        if (tvComputer) computerCard,
         if (wizardOnTop) ?wizard,
         if (deviceNote != null)
           Card(
@@ -320,7 +328,7 @@ class _SetupSectionState extends State<SetupSection> {
         if (others.isNotEmpty)
           // open from the start when they are the only way (Android 10) or hold a message to read
           _OtherWays(
-            label: shizukuUp ? l.setupOtherWaysPlain : l.setupOtherWays,
+            label: shizukuUp || tvComputer ? l.setupOtherWaysPlain : l.setupOtherWays,
             initiallyOpen: !setup.wireless.supported || (messageText != null && !shizukuUp),
             children: others,
           ),
@@ -399,16 +407,19 @@ class _OtherWaysState extends State<_OtherWays> {
 
 /// "Use a computer instead": the adb commands with a copy button.
 class _ComputerSetup extends StatefulWidget {
-  const _ComputerSetup({required this.commands});
+  const _ComputerSetup({required this.commands, this.tv = false});
 
   final String commands;
+
+  /// A TV: open from the start, and connected over Wi-Fi (adb connect) instead of a cable.
+  final bool tv;
 
   @override
   State<_ComputerSetup> createState() => _ComputerSetupState();
 }
 
 class _ComputerSetupState extends State<_ComputerSetup> {
-  bool _open = false;
+  late bool _open = widget.tv;
   bool _copied = false;
   Timer? _timer;
 
@@ -435,10 +446,14 @@ class _ComputerSetupState extends State<_ComputerSetup> {
           ),
         ),
         if (_open) ...[
-          // waaiya.mssid.org/usb does the same over WebUSB (site/usb/): no adb to install
-          SelectableText(l.computerWeb, style: text.bodyMedium),
-          const SizedBox(height: 8),
-          Text(l.computerBody, style: text.bodyMedium),
+          if (widget.tv)
+            Text(l.computerTv, style: text.bodyMedium)
+          else ...[
+            // waaiya.mssid.org/usb does the same over WebUSB (site/usb/): no adb to install
+            SelectableText(l.computerWeb, style: text.bodyMedium),
+            const SizedBox(height: 8),
+            Text(l.computerBody, style: text.bodyMedium),
+          ],
           const SizedBox(height: 8),
           // Shell commands read left to right, also in an Arabic page.
           Directionality(
