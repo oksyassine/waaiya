@@ -498,4 +498,6 @@
     <string name="captions_failed">I sottotitoli non sono potuti partire su questo telefono.</string>
     <string name="captions_slow">Questo telefono è lento per i sottotitoli dal vivo, quindi il testo può arrivare in ritardo.</string>
     <string name="captions_note">Scritto dal telefono: alcune parole possono essere sbagliate.</string>
+    <string name="player_captions">Sottotitoli in arabo</string>
+    <string name="player_captions_preparing">Preparazione dei sottotitoli…</string>
 </resources>

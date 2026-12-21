@@ -497,4 +497,6 @@
     <string name="captions_failed">De ondertiteling kon op deze telefoon niet starten.</string>
     <string name="captions_slow">Deze telefoon is traag voor live ondertiteling, dus de tekst kan later komen.</string>
     <string name="captions_note">Geschreven door de telefoon: sommige woorden kunnen fout zijn.</string>
+    <string name="player_captions">Arabische ondertiteling</string>
+    <string name="player_captions_preparing">Ondertiteling wordt voorbereid…</string>
 </resources>

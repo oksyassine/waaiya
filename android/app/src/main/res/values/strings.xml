@@ -501,4 +501,6 @@
     <string name="captions_failed">Captions could not start on this phone.</string>
     <string name="captions_slow">This phone is slow for live captions, so the text may come late.</string>
     <string name="captions_note">Written by the phone: some words can be wrong.</string>
+    <string name="player_captions">Arabic captions</string>
+    <string name="player_captions_preparing">Preparing the captions…</string>
 </resources>

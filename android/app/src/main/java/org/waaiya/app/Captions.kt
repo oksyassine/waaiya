@@ -142,9 +142,121 @@ object Captions : Feature {
         companion object {
             private const val TAG = "IslamicMute"
             /** Recognition threads: two leave room for the voice model and the screen on a mid-range phone. */
-            private const val THREADS = 2
+            internal const val THREADS = 2
             @Volatile var current: Listener? = null
                 private set
+        }
+    }
+
+    /**
+     * Captions of what Waaiya's player plays ([PlayerActivity]): the player's sound, after the filter, is handed in by
+     * [CaptionsTap] and recognised on this feed's own thread, so playback never waits on recognition. When the phone
+     * falls more than [MAX_BACKLOG_S] seconds behind, the oldest sound is dropped (a few words are skipped) instead
+     * of the text falling further and further behind the picture; the update says the phone is slow.
+     */
+    class Feed(
+        /** Called on the feed's thread: the first call copies the model out of the APK (large). */
+        private val modelPath: () -> String?,
+        private val onText: (Listener.Update) -> Unit,
+        private val onError: (Listener.Problem) -> Unit,
+    ) : Closeable {
+        private val lock = Object()
+        private val queue = ArrayDeque<FloatArray>()
+        private var queued = 0
+        private var resetAsked = false
+        private var finishAsked = false
+        private var dropped = false
+        private var stopping = false
+        private val thread = Thread({ run() }, "im-captions-player")
+
+        fun start() { thread.start() }
+
+        /** [n] frames of mono 48 kHz sound from the player, any thread. Copied: [x] can be reused at once. */
+        fun feed(x: FloatArray, n: Int) {
+            if (n <= 0) return
+            synchronized(lock) {
+                if (stopping) return
+                queue.addLast(x.copyOf(n))
+                queued += n
+                while (queued > MAX_BACKLOG && queue.size > 1) { queued -= queue.removeFirst().size; dropped = true }
+                lock.notifyAll()
+            }
+        }
+
+        /** A seek or a new item: the sound waiting and the line being heard belong to the old place. */
+        fun reset() = synchronized(lock) {
+            queue.clear(); queued = 0; resetAsked = true; finishAsked = false
+            lock.notifyAll()
+        }
+
+        /** The end of the file: the last line is finished now rather than waiting for a pause that never comes. */
+        fun finish() = synchronized(lock) { finishAsked = true; lock.notifyAll() }
+
+        override fun close() {
+            synchronized(lock) { stopping = true; queue.clear(); queued = 0; lock.notifyAll() }
+            if (Thread.currentThread() !== thread) thread.join(3000)
+        }
+
+        private fun run() {
+            val path = modelPath() ?: run { onError(Listener.Problem.NO_MODEL); return }
+            val native = CaptionsNative.open(path, Engine.SAMPLE_RATE, Listener.THREADS)
+                ?: run { onError(Listener.Problem.FAILED); return }
+            native.use { k ->
+                val slow = CaptionsText.SlowMeter()
+                val block = Engine.SAMPLE_RATE / 50
+                onText(Listener.Update(emptyList(), "", false, false))  // ready: the screen stops saying "preparing"
+                try {
+                    while (true) {
+                        var chunk: FloatArray? = null
+                        var reset = false
+                        var finish = false
+                        var skipped = false
+                        synchronized(lock) {
+                            while (!stopping && queue.isEmpty() && !resetAsked && !finishAsked) lock.wait()
+                            if (stopping) return
+                            reset = resetAsked; resetAsked = false
+                            skipped = dropped; dropped = false
+                            chunk = queue.removeFirstOrNull()?.also { queued -= it.size }
+                            if (chunk == null) { finish = finishAsked; finishAsked = false }
+                        }
+                        if (reset) {
+                            k.reset()
+                            onText(Listener.Update(emptyList(), "", false, false))
+                        }
+                        val x = chunk
+                        if (x != null) {
+                            var flags = 0
+                            var at = 0
+                            while (at < x.size) {
+                                val n = minOf(block, x.size - at)
+                                val part = if (at == 0 && n == x.size) x else x.copyOfRange(at, at + n)
+                                val r = k.push(part, n)
+                                if (r < 0) Log.w(TAG, "captions: recognition failed on one line") else flags = flags or r
+                                at += n
+                            }
+                            if (flags != 0 || skipped) {
+                                val behind = slow.add(k.lastMs(), k.lastAudioS()) || skipped
+                                onText(Listener.Update(generateSequence { k.takeFinal() }.toList(), k.partial(),
+                                    k.speaking(), behind))
+                            }
+                        }
+                        if (finish) {
+                            k.flush()
+                            onText(Listener.Update(generateSequence { k.takeFinal() }.toList(), "", false, false))
+                        }
+                    }
+                } catch (t: Throwable) {
+                    Log.e(TAG, "captions (player)", t)
+                    onError(Listener.Problem.FAILED)
+                }
+            }
+        }
+
+        companion object {
+            private const val TAG = "IslamicMute"
+            /** Seconds of sound that may wait for recognition before the oldest is dropped. */
+            const val MAX_BACKLOG_S = 8
+            private const val MAX_BACKLOG = MAX_BACKLOG_S * Engine.SAMPLE_RATE
         }
     }
 }
@@ -214,6 +326,15 @@ object CaptionsText {
         0xFFFFEB3B.toInt() to 0xFF000000.toInt())
 
     fun nextScheme(i: Int): Int = (i + 1).mod(SCHEMES.size)
+
+    /** Text size of the captions over a playing video, in sp: smaller than the full-screen page, the picture shows. */
+    const val PLAYER_SP = 22
+
+    /** Finished lines shown over a video: the last [max] of [shown] (fewer when a line is being heard). */
+    fun overlay(shown: List<String>, partial: String, max: Int = 2): List<String> {
+        val keep = if (partial.isNotBlank()) max - 1 else max
+        return if (keep <= 0) emptyList() else shown.takeLast(keep)
+    }
 
     /**
      * "The phone is slow": the last few recognitions took longer than half the audio they read, so the text falls

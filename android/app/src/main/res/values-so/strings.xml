@@ -497,4 +497,6 @@
     <string name="captions_failed">Qoraalka tooska ah kuma bilaaban karin taleefankan.</string>
     <string name="captions_slow">Taleefankani wuu gaabis yahay qoraalka tooska ah, sidaas darteed qoraalku wuu daahi karaa.</string>
     <string name="captions_note">Taleefanka ayaa qoray: erayada qaarkood way khaldami karaan.</string>
+    <string name="player_captions">Qoraal Carabi ah</string>
+    <string name="player_captions_preparing">Qoraalka waa la diyaarinayaa…</string>
 </resources>

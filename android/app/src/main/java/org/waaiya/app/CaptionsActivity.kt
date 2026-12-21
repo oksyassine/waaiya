@@ -32,6 +32,9 @@ class CaptionsActivity : Activity() {
     private companion object {
         const val REQ_MIC = 41
         const val PREFS = "captions"
+        /** "Remove background sounds first" starts off: on reverberant speech (a mosque) the voice model made the
+         *  recognition worse in our tests (docs/CAPTIONS.md, "Measured"); it helps only against music or noise. */
+        const val CLEAN_DEFAULT = false
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -116,7 +119,7 @@ class CaptionsActivity : Activity() {
         }
         clean = CheckBox(themed).apply {
             setText(R.string.captions_clean)
-            isChecked = prefs.getBoolean("clean", true)
+            isChecked = prefs.getBoolean("clean", CLEAN_DEFAULT)
             setPadding(px(4), px(4), px(4), px(4))
             setOnCheckedChangeListener { _, on ->
                 prefs.edit().putBoolean("clean", on).apply()
@@ -162,7 +165,7 @@ class CaptionsActivity : Activity() {
         if (listener != null) return
         problem = null
         val app = applicationContext
-        val clean = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("clean", true)
+        val clean = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("clean", CLEAN_DEFAULT)
         // the model is copied out of the APK on the listening thread: it is large, the screen must not wait on it
         listener = Captions.Listener(app, { ModelStore.captionsPath(app) }, clean, { u -> main.post { onUpdate(u) } },
             { p -> main.post { onProblem(p) } }).also { it.paused = paused; it.start() }

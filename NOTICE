@@ -17,6 +17,8 @@ Full list, licences and dataset notes: THIRD_PARTY_LICENSES.md.
   MIT License (models/detector/efficientat/LICENSE). Base of the women's-singing detector.
 - AudioSet class list (models/detector/efficientat/class_labels_indices.csv), Google Inc.
   Dataset CC BY 4.0; ontology CC BY-SA 4.0.
+- Omnilingual ASR 300M CTC model (live captions, in builds that include it), Copyright 2025 Meta Platforms, Inc.
+  and affiliates. Apache License 2.0. ONNX export by the sherpa-onnx project (k2-fsa), Apache License 2.0.
 - Shizuku-API 13.1.5 (api, provider, aidl, shared) by RikkaApps. MIT License.
 - AndroidX and Media3 1.5.1 (Android Open Source Project), Kotlin standard library 2.0.21
   (JetBrains), Guava, Gradle wrapper (Copyright 2015-2021 the original authors).

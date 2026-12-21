@@ -179,10 +179,14 @@ val detectorModel = modelFile("imDetector", rootProject.file("../models/detector
 // (models-v1 release, scripts/fetch_deps.sh models; made by models/music/export_tagger.py). Without it the check
 // says this version cannot check for music.
 val musicTagger = modelFile("imMusicTagger", rootProject.file("../models/music/tagger_mn04.onnx"))
-// Live captions (docs/CAPTIONS.md): the Arabic speech model, -PimCaptionsModel=/path or
-// models/asr/fastconformer_ar_int8.onnx (made by models/asr/export_fastconformer.py). Without it the captions card
-// says this version has no Arabic speech model.
-val captionsModel = modelFile("imCaptionsModel", rootProject.file("../models/asr/fastconformer_ar_int8.onnx"))
+// Live captions (docs/CAPTIONS.md): the Arabic speech model, -PimCaptionsModel=/path, else
+// models/asr/fastconformer_ar_int8.onnx (models/asr/export_fastconformer.py, 176 MB), else
+// models/asr/omnilingual_300m_ctc_int8.onnx (models/asr/convert_omnilingual.py, ~365 MB, slower). Without one the
+// captions card says this version has no Arabic speech model, and the player has no captions switch.
+val captionsModel = modelFile("imCaptionsModel",
+    listOf("fastconformer_ar_int8.onnx", "omnilingual_300m_ctc_int8.onnx")
+        .map { rootProject.file("../models/asr/$it") }.firstOrNull { it.isFile }
+        ?: rootProject.file("../models/asr/fastconformer_ar_int8.onnx"))
 // TVs: the same voice model exported to run 4 hops (40 ms) per call (models/dfn3/export_multihop.py,
 // then models/shrink.py --int8). A TV's 32-bit chip pays ~15 ms of fixed cost per call: one call per 10 ms hop
 // cannot keep up there. -PimTvModel=/path or models/dfn3/dfn3_stream_k4_int8.onnx; without it TVs use voice.onnx.

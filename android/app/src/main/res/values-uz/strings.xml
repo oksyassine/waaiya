@@ -498,4 +498,6 @@
     <string name="captions_failed">Bu telefonda subtitrlar ishga tushmadi.</string>
     <string name="captions_slow">Bu telefon jonli subtitrlar uchun sekin, matn kechikishi mumkin.</string>
     <string name="captions_note">Telefon yozgan: ba’zi so‘zlar xato bo‘lishi mumkin.</string>
+    <string name="player_captions">Arabcha taglavha</string>
+    <string name="player_captions_preparing">Taglavha tayyorlanmoqda…</string>
 </resources>
