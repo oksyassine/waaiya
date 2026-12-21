@@ -241,6 +241,22 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
                     }
                     result.success(null)
                 }
+                "openUrl" -> {
+                    // the person's own browser on a page of the website (the problem-report form); nothing else
+                    val url = call.argument<String>("url") ?: throw BadArgs("url")
+                    val uri = Uri.parse(url)
+                    if (!url.startsWith(WEBSITE) || uri.scheme != "https" || uri.host != "waaiya.mssid.org") {
+                        throw BadArgs("not a page of the website: $url")
+                    }
+                    // no browser: the share sheet with the link, to copy it or open it elsewhere
+                    runCatching {
+                        activity.startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
+                    }.onFailure {
+                        activity.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_TEXT, url), null))
+                    }
+                    result.success(null)
+                }
                 "openDeveloperOptions" -> {
                     // Developer options, or About phone when they are not turned on yet (step 2 of the guide).
                     // Checked first: with them off, the Developer options page opens and closes at once (no exception).
@@ -328,7 +344,7 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
             "blur_off_apps" to settings.blurOffApps.sorted().joinToString(","),
             "keep_singing" to settings.keepSinging,
             "prayer_silent" to settings.prayerSilent,
-            "prayer_silent_minutes" to settings.prayerSilentMinutes,
+            *settings.prayerSilentMinutes.map { (prayer, m) -> "prayer_silent_minutes_$prayer" to m }.toTypedArray(),
             "prayer_adhan_mute" to settings.prayerAdhanMute,
             "prayer_adhan_minutes" to settings.prayerAdhanMinutes,
             "prayer_place" to settings.prayerPlace,
@@ -488,7 +504,9 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
                 FilterService.restartForNotificationText(activity)?.let { runCatching { activity.startActivity(it) } }
             }
             "prayer_silent" -> settings.prayerSilent = bool()
-            "prayer_silent_minutes" -> settings.prayerSilentMinutes = int(5, 90)
+            "prayer_silent_minutes_fajr", "prayer_silent_minutes_dhuhr", "prayer_silent_minutes_asr",
+            "prayer_silent_minutes_maghrib", "prayer_silent_minutes_isha" ->
+                settings.setPrayerSilentMinutes(key.removePrefix("prayer_silent_minutes_"), int(5, 90))
             "prayer_adhan_mute" -> settings.prayerAdhanMute = bool()
             "prayer_adhan_minutes" -> settings.prayerAdhanMinutes = int(1, 30)
             "prayer_place" -> settings.prayerPlace = value as? String ?: throw BadArgs("$key takes a string")
@@ -629,3 +647,5 @@ class UiBridge(private val activity: Activity, messenger: BinaryMessenger) :
 }
 
 private const val SUPPORT_EMAIL = "support@waaiya.mssid.org"
+/** The only pages `openUrl` opens: Waaiya's website (Flutter's `websitePrefix`). */
+private const val WEBSITE = "https://waaiya.mssid.org/"

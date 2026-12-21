@@ -149,6 +149,7 @@ and blur re-read the settings every 0.5 s (FilterService loop, ScreenBlur watchd
 | `guidePicture` | `{name}` | bytes | One picture of that guide (`guide_1_about` ... `guide_9_done`, `guidePictureNames`) in the app's language, WebP. The setup steps show the current step's pictures under its button | null |
 | `pageShown` | none | null | The `navigate` page was shown: the request is cleared | no-op |
 | `shareText` | `{text}` | null | Android's share sheet (the diagnostics report's Share button) | `unsupported` |
+| `openUrl` | `{url}` | null | The person's browser (`ACTION_VIEW`) on a page of the website, only `https://waaiya.mssid.org/...` (`bad_args` otherwise): "Report a problem" in Settings and in the diagnostics report opens the report form (`/#report` in Arabic, `/en/#report` otherwise). No browser: the share sheet with the link | The default browser (`rundll32 url.dll,FileProtocolHandler` on Windows, `xdg-open` on Linux), same check; `failed` when it does not open |
 
 Screens (0.2.11): a bottom bar with one page per purpose, so that no page is long: Filter (the on/off control,
 "one step left" with "Go to the setup", filter options), Screen (blur, who draws the covers and the helper button),
@@ -241,7 +242,7 @@ this file, `ui/lib/src/backend.dart`, `ui/lib/src/channel_backend.dart`,
 ## 0.2.13 features (docs/FEATURES_CONTRACT.md)
 
 - Settings added: `filter_off_apps`, `blur_off_apps` (comma-separated), `keep_singing`, `prayer_silent`,
-  `prayer_silent_minutes` (5..90), `prayer_adhan_mute`, `prayer_adhan_minutes` (1..30), `prayer_place`,
+  `prayer_silent_minutes_fajr` .. `_isha` (5..90, one per prayer), `prayer_adhan_mute`, `prayer_adhan_minutes` (1..30), `prayer_place`,
   `prayer_method` (0..15), `prayer_asr` (0..1), `prayer_sms_reply`, `prayer_sms_delay_seconds` (3..60),
   `prayer_sms_text`, `protect_delay_minutes` (0..1440). `SettingKeys.ranges` holds every
   integer range.

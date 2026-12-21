@@ -2002,10 +2002,6 @@ class AppLocalizationsSw extends AppLocalizations {
       'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika kompyuta hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika televisheni hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
-
-  @override
   String get worshipUseLocation => 'Tumia mahali nilipo';
 
   @override
@@ -2153,10 +2149,6 @@ class AppLocalizationsSw extends AppLocalizations {
       'Simu hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
 
   @override
-  String get stateTooSlowTv =>
-      'Televisheni hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'Usanidi wa mara moja bado haujafanywa. Bila huo Waaiya haiwezi kunyamazisha sauti asili: utasikia muziki na sauti iliyochujwa kwa pamoja.';
 
@@ -2168,6 +2160,17 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ilifunga Waaiya ilipokuwa ikichuja, kwa hiyo sauti haikuchujwa tena.';
+
+  @override
+  String get reportProblem => 'Ripoti tatizo';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya huondoa ala za muziki kwenye sauti ya programu zilizo katika televisheni hii. Mazungumzo na kisomo cha Qur\'ani hubaki. Sauti za uimbaji huondolewa pia.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Televisheni hii ni ya polepole mno kuchuja sauti moja kwa moja, kwa hiyo sauti hukatika.';
 
   @override
   String get computerTv =>

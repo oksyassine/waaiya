@@ -26,8 +26,9 @@ class WorshipScheduleTest {
         listOf("fajr" to "05:00", "dhuhr" to "12:00", "asr" to "15:00", "maghrib" to "17:00", "isha" to "18:15")
             .map { (p, hm) -> PrayerTime(p, at(d, hm)) }
     }
-    private val silent20 = Options(silent = true, silentMinutes = 20, mute = false, muteMinutes = 5)
-    private val both = Options(silent = true, silentMinutes = 20, mute = true, muteMinutes = 5)
+    private fun every(m: Int) = WorshipTimes.FIVE.associate { it.key to m }
+    private val silent20 = Options(silent = true, silentMinutes = every(20), mute = false, muteMinutes = 5)
+    private val both = Options(silent = true, silentMinutes = every(20), mute = true, muteMinutes = 5)
 
     @Test
     fun beforeAPrayerNothingHappensAndTheAlarmIsSetForIt() {
@@ -72,8 +73,20 @@ class WorshipScheduleTest {
     }
 
     @Test
+    fun eachPrayerLastsItsOwnMinutes() {
+        val o = Options(silent = true, silentMinutes = every(20) + mapOf("fajr" to 45, "dhuhr" to 10), mute = false, muteMinutes = 5)
+        val fajr = WorshipSchedule.plan(at("2026-11-20", "05:00"), prayers, o, State(lastPrayer = at("2026-11-19", "18:15")))
+        assertTrue(fajr.startSilent)
+        assertEquals(at("2026-11-20", "05:45"), fajr.state.silentEnd)
+        val dhuhr = WorshipSchedule.plan(at("2026-11-20", "12:00"), prayers, o, State(lastPrayer = at("2026-11-20", "05:00")))
+        assertEquals(at("2026-11-20", "12:10"), dhuhr.state.silentEnd)
+        val asr = WorshipSchedule.plan(at("2026-11-20", "15:00"), prayers, o, State(lastPrayer = at("2026-11-20", "12:00")))
+        assertEquals(at("2026-11-20", "15:20"), asr.state.silentEnd)
+    }
+
+    @Test
     fun aWindowStillOpenAtTheNextPrayerIsExtendedNotRestarted() {
-        val o = Options(silent = true, silentMinutes = 90, mute = false, muteMinutes = 5)
+        val o = Options(silent = true, silentMinutes = every(90), mute = false, muteMinutes = 5)
         val maghrib = WorshipSchedule.plan(at("2026-11-20", "17:00"), prayers, o, State(lastPrayer = at("2026-11-20", "15:00")))
         assertTrue(maghrib.startSilent)
         assertEquals(at("2026-11-20", "18:15"), maghrib.wake)  // Isha comes before the end (18:30)...
@@ -89,7 +102,7 @@ class WorshipScheduleTest {
     @Test
     fun switchingOffEndsAtOnceAndBothOffSchedulesNothing() {
         val open = State(silentEnd = at("2026-11-20", "12:20"), muteEnd = at("2026-11-20", "12:05"), lastPrayer = at("2026-11-20", "12:00"))
-        val off = Options(silent = false, silentMinutes = 20, mute = false, muteMinutes = 5)
+        val off = Options(silent = false, silentMinutes = every(20), mute = false, muteMinutes = 5)
         val p = WorshipSchedule.plan(at("2026-11-20", "12:02"), prayers, off, open)
         assertTrue(p.endSilent); assertTrue(p.endMute)
         assertEquals(0L, p.wake)

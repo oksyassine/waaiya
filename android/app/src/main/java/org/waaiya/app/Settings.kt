@@ -156,14 +156,23 @@ class Settings(context: Context) {
         get() = p.getBoolean("keep_singing", false)
         set(v) = p.edit().putBoolean("keep_singing", v).apply()
 
-    /** Ringer silent (Do Not Disturb) for [prayerSilentMinutes] from each prayer time. Off by default. */
+    /** Ringer silent (Do Not Disturb) from each prayer time, for that prayer's [prayerSilentMinutes]. Off by default. */
     var prayerSilent: Boolean
         get() = p.getBoolean("prayer_silent", false)
         set(v) = p.edit().putBoolean("prayer_silent", v).apply()
 
-    var prayerSilentMinutes: Int
-        get() = p.getInt("prayer_silent_minutes", 20).coerceIn(5, 90)
-        set(v) = p.edit().putInt("prayer_silent_minutes", v.coerceIn(5, 90)).apply()
+    /**
+     * Minutes silent from each prayer time, by prayer key (WorshipTimes.FIVE: "fajr" ... "isha"). Stored as
+     * prayer_silent_minutes_<key>; a prayer not set yet takes the former single prayer_silent_minutes (or 20).
+     */
+    val prayerSilentMinutes: Map<String, Int>
+        get() {
+            val all = p.getInt("prayer_silent_minutes", 20)
+            return WorshipTimes.FIVE.associate { it.key to p.getInt("prayer_silent_minutes_${it.key}", all).coerceIn(5, 90) }
+        }
+
+    fun setPrayerSilentMinutes(prayer: String, v: Int) =
+        p.edit().putInt("prayer_silent_minutes_$prayer", v.coerceIn(5, 90)).apply()
 
     /** Media muted for [prayerAdhanMinutes] at each adhan time. Off by default. */
     var prayerAdhanMute: Boolean
@@ -190,7 +199,7 @@ class Settings(context: Context) {
 
     /**
      * Reply by SMS to a call that rings unanswered for [prayerSmsDelaySeconds] inside a prayer window (the
-     * [prayerSilentMinutes] from each prayer time). Off by default; not in Play builds (WorshipSms).
+     * that prayer's [prayerSilentMinutes] from each prayer time). Off by default; not in Play builds (WorshipSms).
      */
     var prayerSmsReply: Boolean
         get() = p.getBoolean("prayer_sms_reply", false)

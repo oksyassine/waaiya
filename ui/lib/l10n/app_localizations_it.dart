@@ -1998,10 +1998,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Waaiya rimuove gli strumenti musicali dal suono delle app di questo computer. La voce parlata e la recitazione del Corano vengono mantenute. Vengono rimosse anche le voci che cantano.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya rimuove gli strumenti musicali dal suono delle app di questo televisore. La voce parlata e la recitazione del Corano vengono mantenute. Vengono rimosse anche le voci che cantano.';
-
-  @override
   String get worshipUseLocation => 'Usa la mia posizione';
 
   @override
@@ -2151,10 +2147,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo telefono è troppo lento per filtrare l\'audio in tempo reale, quindi l\'audio si interrompe.';
 
   @override
-  String get stateTooSlowTv =>
-      'Questo televisore è troppo lento per filtrare l\'audio in tempo reale, quindi l\'audio si interrompe.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'La configurazione iniziale non è ancora stata fatta. Senza di essa Waaiya non può silenziare l\'audio originale: sentirai la musica e l\'audio filtrato insieme.';
 
@@ -2166,6 +2158,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ha chiuso Waaiya mentre filtrava, quindi l\'audio non era più filtrato.';
+
+  @override
+  String get reportProblem => 'Segnala un problema';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya rimuove gli strumenti musicali dal suono delle app di questo televisore. La voce parlata e la recitazione del Corano vengono mantenute. Vengono rimosse anche le voci che cantano.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Questo televisore è troppo lento per filtrare l\'audio in tempo reale, quindi l\'audio si interrompe.';
 
   @override
   String get computerTv =>

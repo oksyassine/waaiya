@@ -1993,10 +1993,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Waaiya bu kompyuterdagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya bu televizordagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.';
-
-  @override
   String get worshipUseLocation => 'Joylashuvimdan foydalanish';
 
   @override
@@ -2146,10 +2142,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Bu telefon jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.';
 
   @override
-  String get stateTooSlowTv =>
-      'Bu televizor jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'Bir martalik sozlash hali bajarilmagan. Usiz Waaiya asl ovozni oʻchira olmaydi: musiqa va filtrlangan ovozni birga eshitasiz.';
 
@@ -2161,6 +2153,17 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi.';
+
+  @override
+  String get reportProblem => 'Muammo haqida xabar berish';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya bu televizordagi ilovalar ovozidan musiqa asboblarini olib tashlaydi. Nutq va Qurʼon tilovati saqlanadi. Qoʻshiq aytayotgan ovozlar ham olib tashlanadi.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Bu televizor jonli ovozni filtrlash uchun juda sekin, shuning uchun ovoz uziladi.';
 
   @override
   String get computerTv =>

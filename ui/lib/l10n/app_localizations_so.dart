@@ -2003,10 +2003,6 @@ class AppLocalizationsSo extends AppLocalizations {
       'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada kombiyuutarkan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada telefishankan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
-
-  @override
   String get worshipUseLocation => 'Isticmaal goobtayda';
 
   @override
@@ -2155,10 +2151,6 @@ class AppLocalizationsSo extends AppLocalizations {
       'Taleefankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
 
   @override
-  String get stateTooSlowTv =>
-      'Telefishankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'Habaynta hal mar ah weli lama samayn. La\'aanteed Waaiya ma aamusiin karto codka asalka ah: waxaad wada maqli doontaa muusigga iyo codka la shaandheeyay.';
 
@@ -2170,6 +2162,17 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ayaa xidhay Waaiya intii ay shaandhaynaysay, sidaas darteed codka lama sii shaandhayn.';
+
+  @override
+  String get reportProblem => 'Soo sheeg dhibaato';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya waxay ka saartaa qalabka muusigga codka barnaamijyada telefishankan ku jira. Hadalka iyo akhriska Qur\'aanka waa la hayaa. Codadka heesaha sidoo kale waa la saaraa.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Telefishankani aad buu ugu gaabis yahay inuu shaandheeyo codka tooska ah, sidaas darteed codku wuu go\'aa.';
 
   @override
   String get computerTv =>

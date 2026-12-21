@@ -1990,10 +1990,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Waaiya убирает музыкальные инструменты из звука приложений на этом компьютере. Речь и чтение Корана сохраняются. Пение тоже убирается.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya убирает музыкальные инструменты из звука приложений на этом телевизоре. Речь и чтение Корана сохраняются. Пение тоже убирается.';
-
-  @override
   String get worshipUseLocation => 'Моё местоположение';
 
   @override
@@ -2142,10 +2138,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот телефон слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
 
   @override
-  String get stateTooSlowTv =>
-      'Этот телевизор слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'Однократная настройка ещё не выполнена. Без неё Waaiya не может отключить исходный звук: вы будете слышать музыку и отфильтрованный звук вместе.';
 
@@ -2157,6 +2149,17 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android закрыл Waaiya во время фильтрации, поэтому звук больше не фильтровался.';
+
+  @override
+  String get reportProblem => 'Сообщить о проблеме';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya убирает музыкальные инструменты из звука приложений на этом телевизоре. Речь и чтение Корана сохраняются. Пение тоже убирается.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Этот телевизор слишком медленный, чтобы фильтровать звук на лету, поэтому звук прерывается.';
 
   @override
   String get computerTv =>

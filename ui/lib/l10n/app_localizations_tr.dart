@@ -1984,10 +1984,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Waaiya, bu bilgisayardaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
 
   @override
-  String get onboardBodyTv =>
-      'Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
-
-  @override
   String get worshipUseLocation => 'Konumumu kullan';
 
   @override
@@ -2135,10 +2131,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu telefon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
 
   @override
-  String get stateTooSlowTv =>
-      'Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
-
-  @override
   String get startNoSetupBodyNoLinks =>
       'Tek seferlik kurulum henüz yapılmadı. Kurulum olmadan Waaiya orijinal sesi susturamaz: müziği ve filtrelenmiş sesi birlikte duyarsınız.';
 
@@ -2150,6 +2142,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.';
+
+  @override
+  String get reportProblem => 'Sorun bildir';
+
+  @override
+  String get onboardBodyTv =>
+      'Waaiya, bu televizyondaki uygulamaların sesinden müzik aletlerini kaldırır. Konuşma ve Kuran tilaveti korunur. Şarkı söyleyen sesler de kaldırılır.';
+
+  @override
+  String get stateTooSlowTv =>
+      'Bu televizyon canlı sesi filtrelemek için çok yavaş, bu yüzden ses kesiliyor.';
 
   @override
   String get computerTv =>

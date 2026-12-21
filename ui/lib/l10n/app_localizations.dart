@@ -3457,12 +3457,6 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.'**
-  String get onboardBodyTv;
-
-  /// Flutter only. Not reviewed yet except in English.
-  ///
-  /// In ar, this message translates to:
   /// **'استخدم موقعي'**
   String get worshipUseLocation;
 
@@ -3703,12 +3697,6 @@ abstract class AppLocalizations {
   /// Flutter only. Not reviewed yet except in English.
   ///
   /// In ar, this message translates to:
-  /// **'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.'**
-  String get stateTooSlowTv;
-
-  /// Flutter only. Not reviewed yet except in English.
-  ///
-  /// In ar, this message translates to:
   /// **'الإعداد لمرة واحدة لم يكتمل بعد. بدونه لا تستطيع واعية كتم الصوت الأصلي، فتسمع الموسيقى والصوت المُصفّى معًا.'**
   String get startNoSetupBodyNoLinks;
 
@@ -3723,6 +3711,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.'**
   String get keepRunningKilled;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبلغ عن مشكلة'**
+  String get reportProblem;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'تزيل واعية الآلات الموسيقية من صوت التطبيقات على هذا التلفاز، وتُبقي الكلام وتلاوة القرآن. وتُزال أصوات الغناء أيضًا.'**
+  String get onboardBodyTv;
+
+  /// Flutter only. Not reviewed yet except in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا التلفاز أبطأ من أن يصفّي الصوت مباشرة، ولذلك يتقطّع الصوت.'**
+  String get stateTooSlowTv;
 
   /// Flutter only. Not reviewed yet except in English.
   ///
