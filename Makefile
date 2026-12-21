@@ -83,7 +83,7 @@ $(BUILD)/im-process: cli/im_process.c cli/wav.c $(ENGINE_OBJ)
 $(BUILD)/im-stream: cli/im_stream.c $(ENGINE_OBJ)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS) -Wl,-rpath,'$$ORIGIN'
 
-$(BUILD)/im-pulse: cli/im_pulse.c cli/pulse_dl.h $(ENGINE_OBJ)
+$(BUILD)/im-pulse: cli/im_pulse.c cli/pulse_dl.h cli/rt_dl.h $(ENGINE_OBJ)
 	$(CC) $(CFLAGS) -pthread $(filter %.c %.o,$^) -o $@ $(LDLIBS) -ldl -Wl,-rpath,'$$ORIGIN'
 
 $(BUILD)/islamic_mute_ladspa.so: linux/ladspa/im_ladspa.c $(ENGINE_OBJ)
