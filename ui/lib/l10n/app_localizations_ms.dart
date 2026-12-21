@@ -2146,4 +2146,7 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android menutup Waaiya semasa ia menapis, jadi bunyi tidak lagi ditapis.';
+
+  @override
+  String get reportProblem => 'Laporkan masalah';
 }

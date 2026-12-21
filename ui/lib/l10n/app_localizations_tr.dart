@@ -2142,4 +2142,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android, Waaiya filtreleme yaparken onu kapattı; bu yüzden ses artık filtrelenmedi.';
+
+  @override
+  String get reportProblem => 'Sorun bildir';
 }

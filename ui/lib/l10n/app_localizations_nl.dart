@@ -2149,4 +2149,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android heeft Waaiya gesloten tijdens het filteren, dus het geluid werd niet meer gefilterd.';
+
+  @override
+  String get reportProblem => 'Een probleem melden';
 }

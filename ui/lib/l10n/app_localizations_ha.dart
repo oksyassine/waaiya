@@ -2148,4 +2148,7 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android ta rufe Waaiya yayin da take tacewa, don haka ba a ƙara tace sautin ba.';
+
+  @override
+  String get reportProblem => 'Ba da rahoton matsala';
 }

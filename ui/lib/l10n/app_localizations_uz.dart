@@ -2153,4 +2153,7 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'Android Waaiya filtrlayotgan paytda uni yopdi, shuning uchun ovoz endi filtrlanmadi.';
+
+  @override
+  String get reportProblem => 'Muammo haqida xabar berish';
 }

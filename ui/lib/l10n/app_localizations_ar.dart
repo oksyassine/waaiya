@@ -2121,4 +2121,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get keepRunningKilled =>
       'أغلق أندرويد واعية أثناء التصفية، فلم يعد الصوت مُصفّى.';
+
+  @override
+  String get reportProblem => 'أبلغ عن مشكلة';
 }
