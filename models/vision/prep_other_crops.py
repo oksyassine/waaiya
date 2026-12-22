@@ -119,13 +119,13 @@ def iou(a, b):
     return ix * iy / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy)
 
 
-def detect(sess, im):
+def detect(sess, im, min_score=PERSON_SCORE):
     """Person boxes (0..1 of the frame), like im_vision.c detect_region on the whole frame plus NMS."""
     inp = sess.get_inputs()[0]
     x, s = letterbox(im, inp.shape[2])
     d = sess.run(None, {inp.name: x})[0].reshape(-1, 5)
     W, H = im.size
-    d = d[d[:, 4] >= PERSON_SCORE]
+    d = d[d[:, 4] >= min_score]
     keep = []
     for r in d[np.argsort(-d[:, 4])]:
         b = (max(0.0, r[0] / s / W), max(0.0, r[1] / s / H), min(1.0, r[2] / s / W), min(1.0, r[3] / s / H))
