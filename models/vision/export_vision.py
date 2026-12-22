@@ -122,6 +122,16 @@ def export_yolox(src, out, person_class=0):
     onnx.save(full, out)
 
 
+def to_onnx(net, x, out, **kv):
+    """The TorchScript exporter: newer torch must be told so, older torch has nothing else (and no such option)."""
+    import inspect
+
+    import torch
+    if "dynamo" in inspect.signature(torch.onnx.export).parameters:
+        kv["dynamo"] = False
+    torch.onnx.export(net, x, out, opset_version=OPSET, **kv)
+
+
 def export_torch_classifier(model, size, mean, std, labels, out, name, source):
     import torch
 
@@ -138,7 +148,7 @@ def export_torch_classifier(model, size, mean, std, labels, out, name, source):
     w = Wrap(model).eval()
     h, wd = size
     x = torch.rand(1, 3, h, wd)
-    torch.onnx.export(w, x, out, input_names=["image"], output_names=["probs"], opset_version=OPSET, dynamo=False)
+    to_onnx(w, x, out, input_names=["image"], output_names=["probs"])
     m = onnx.load(out)
     set_meta(m, **{"im.kind": "classifier", "im.input_w": wd, "im.input_h": h, "im.labels": ",".join(labels),
                    "im.model_name": name, "im.source": source})
@@ -205,7 +215,7 @@ def export_seg(src, out, size=None):
             return torch.sigmoid(train_seg.low_res(self.net, (image - self.mean) / self.std))
 
     w = Wrap().eval()
-    torch.onnx.export(w, torch.rand(1, 3, *hw), out, input_names=["image"], output_names=["prob"], opset_version=OPSET, dynamo=False)
+    to_onnx(w, torch.rand(1, 3, *hw), out, input_names=["image"], output_names=["prob"])
     m = onnx.load(out)
     set_meta(m, **{"im.kind": "segmenter", "im.input_w": hw[1], "im.input_h": hw[0], "im.context": ctx,
                    "im.model_name": name, "im.source": source})
