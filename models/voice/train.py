@@ -16,6 +16,11 @@ Low delay: --lookahead 0 (10 ms) or 1 (20 ms) builds DeepFilterNet3 with that lo
 pretrained 2 (30 ms). Start it from a look-ahead-2 checkpoint with --resume (same weights, shifted time
 alignment, which fine-tuning adapts). The look-ahead is saved in the checkpoint's args, and the export
 script picks it up from there.
+
+Far, quiet and horn-loudspeaker voices (voice_v2): --augment builds the mixtures with augment.py instead of
+make_batch (rooms, streets, loudspeakers, -60 to -3 dBFS; the target keeps the echo), --far DIR adds real far
+recordings (adhan), --noise DIR and --rirs FILE.npy add outdoor noise and measured rooms, --val DIR scores held-out
+clips while training. Prepare that data with kaggle/prepare_voice2.py.
 """
 import argparse, glob, math, os, random, subprocess, sys, time
 
@@ -119,6 +124,24 @@ def make_batch(voice, music, args, rng):
     return torch.from_numpy(np.stack(xs)).float(), torch.from_numpy(np.stack(ys)).float()
 
 
+def make_parts(voice, music, far, noise, args, rng):
+    """Raw parts for augment.Mixer: voice, music and noise with extra sound in front (it only feeds the echoes)."""
+    n = int((args.seconds + args.preroll) * SR)
+    vs, ms, ns, kinds, fars = [], [], [], [], []
+    for _ in range(args.batch):
+        r = rng.random()
+        kind = 2 if r < args.p_music_only else 1 if r > 1 - args.p_voice_only else 0
+        is_far = bool(far) and kind != 2 and rng.random() < args.p_real_far
+        z = np.zeros(n, np.float32)
+        vs.append(z if kind == 2 else (far if is_far else voice).sample(n, rng))
+        ms.append(z if kind == 1 else music.sample(n, rng))
+        ns.append(noise.sample(n, rng) if noise and kind != 2 else z)
+        kinds.append(kind)
+        fars.append(is_far)
+    f = lambda a: torch.from_numpy(np.stack(a)).float()
+    return f(vs), f(ms), f(ns), torch.tensor(kinds)[:, None], torch.tensor(fars)[:, None]
+
+
 class Batches(torch.utils.data.IterableDataset):
     """Endless stream of (mixture, voice) batches, built in DataLoader worker processes."""
 
@@ -130,6 +153,9 @@ class Batches(torch.utils.data.IterableDataset):
         wid = info.id if info else 0
         rng = random.Random(self.args.seed * 1000 + wid + int(time.time()))
         voice, music = Pool(self.args.voice), Pool(self.args.music)
+        far, noise = Pool(self.args.far), Pool(self.args.noise)
+        while self.args.augment:
+            yield make_parts(voice, music, far, noise, self.args, rng)
         while True:
             yield make_batch(voice, music, self.args, rng)
 
@@ -171,16 +197,15 @@ class FrontEnd(torch.nn.Module):
         a = self.alpha
         erb = 10 * torch.log10((spec.abs() ** 2) @ self.erb_fb + 1e-10)  # [B,T,E]
         mag = spec[..., : self.nb_df].abs()
-        st_e = self.erb_init.expand(spec.shape[0], -1)
-        st_u = self.unit_init.expand(spec.shape[0], -1)
-        fe, fu = [], []
-        for t in range(spec.shape[1]):
-            st_e = erb[:, t] * (1 - a) + st_e * a
-            st_u = mag[:, t] * (1 - a) + st_u * a
-            fe.append((erb[:, t] - st_e) / 40.0)
-            fu.append(spec[:, t, : self.nb_df] / torch.sqrt(st_u))
-        feat_erb = torch.stack(fe, 1).unsqueeze(1)  # [B,1,T,E]
-        feat_spec = torch.view_as_real(torch.stack(fu, 1)).unsqueeze(1)  # [B,1,T,F',2]
+        # the running means s[t] = (1-a) x[t] + a s[t-1], all frames at once: a lower-triangular matrix product
+        T = spec.shape[1]
+        k = torch.arange(T, device=spec.device, dtype=torch.float64)
+        ema = (torch.tril(a ** (k[:, None] - k[None]).clamp_min(0)) * (1 - a)).float()
+        first = (a ** (k + 1)).float()[None, :, None]
+        st_e = torch.matmul(ema, erb) + first * self.erb_init
+        st_u = torch.matmul(ema, mag) + first * self.unit_init
+        feat_erb = ((erb - st_e) / 40.0).unsqueeze(1)  # [B,1,T,E]
+        feat_spec = torch.view_as_real(spec[..., : self.nb_df] / torch.sqrt(st_u)).unsqueeze(1)  # [B,1,T,F',2]
         return feat_erb, feat_spec
 
 
@@ -202,6 +227,35 @@ def multires_loss(est_wav, ref_wav, ffts=(256, 512, 1024, 2048)):
         r = torch.stft(ref_wav, n, n // 4, window=w, return_complex=True)
         loss = loss + spec_loss(e, r)
     return loss / len(ffts)
+
+
+# ---------------------------------------------------------------- held-out clips, scored while training
+def kept_db(x, y):
+    return float(10 * torch.log10((y.pow(2).sum() + 1e-9) / (x.pow(2).sum() + 1e-9)))
+
+
+@torch.no_grad()
+def validate(model, fe, val_dir, device, seconds=8):
+    """Output level minus input level per folder of val_dir: voice folders should stay near 0 dB, music far below."""
+    model.eval()
+    parts = []
+    for d in sorted(os.listdir(val_dir)):
+        ks = []
+        for f in sorted(glob.glob(os.path.join(val_dir, d, "*")))[:60]:
+            x, sr = sf.read(f, dtype="float32", always_2d=True)
+            assert sr == SR, f
+            if len(x) < 3 * SR:  # the first second is not scored
+                continue
+            x = torch.from_numpy(x.mean(1)[: seconds * SR]).to(device)[None]
+            X = fe.stft(x)
+            e = model(torch.view_as_real(X).unsqueeze(1), *fe.features(X))[0]
+            y = fe.istft(torch.view_as_complex(e.squeeze(1).contiguous()), x.shape[-1])
+            ks.append(kept_db(x[:, SR:], y[:, SR:]))
+        if ks:
+            ks.sort()
+            parts.append(f"{d} {ks[len(ks) // 2]:.1f} (worst {ks[0]:.1f}, best {ks[-1]:.1f}, >20 dB lost {sum(k < -20 for k in ks)}/{len(ks)})")
+    model.train()
+    print("  val kept dB: " + "; ".join(parts), flush=True)
 
 
 # ---------------------------------------------------------------- main
@@ -227,6 +281,21 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--lookahead", type=int, default=2, choices=(0, 1, 2),
                     help="model look-ahead in frames: 2 = pretrained DFN3 (30 ms delay), 1 = 20 ms, 0 = 10 ms")
+    ap.add_argument("--augment", action="store_true", help="far / quiet / loudspeaker mixtures (augment.py)")
+    ap.add_argument("--far", action="append", default=[], help="real far-off voices, kept as recorded (DIR[:weight])")
+    ap.add_argument("--noise", action="append", default=[], help="background noise that comes with a voice (DIR[:weight])")
+    ap.add_argument("--rirs", default="", help=".npy [N, L] of measured impulse responses at 48 kHz")
+    ap.add_argument("--val", default="", help="folder of folders of held-out clips, scored every --val-every steps")
+    ap.add_argument("--val-every", type=int, default=2000)
+    ap.add_argument("--preroll", type=float, default=1.5, help="seconds in front of each clip that only feed the echoes")
+    ap.add_argument("--p-far", type=float, default=0.5)
+    ap.add_argument("--p-real-far", type=float, default=0.1)
+    ap.add_argument("--p-horn", type=float, default=0.2)
+    ap.add_argument("--p-music-room", type=float, default=0.3)
+    ap.add_argument("--p-noise", type=float, default=0.25)
+    ap.add_argument("--p-quiet", type=float, default=0.4)
+    ap.add_argument("--level-min", type=float, default=-60.0, help="quietest mixture peak, dBFS")
+    ap.add_argument("--ema", type=float, default=0.0, help="save the running average of the weights (0.999); 0 = off")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -255,6 +324,13 @@ def main():
     loader = iter(torch.utils.data.DataLoader(Batches(args), batch_size=None, num_workers=args.workers,
                                               prefetch_factor=4 if args.workers else None,
                                               persistent_workers=bool(args.workers)))
+    mixer = None
+    if args.augment:
+        from augment import Mixer
+        rirs = torch.from_numpy(np.load(args.rirs)).float().to(device) if args.rirs else None
+        mixer = Mixer(args, device, rirs, args.seed + int(time.time()) % 100000)
+    ema = {k: p.detach().clone() for k, p in model.state_dict().items()} if args.ema else None
+    n_out = int(args.seconds * SR)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
 
     def lr_at(step, elapsed):
@@ -266,29 +342,57 @@ def main():
         warm = min(1.0, step / max(1, min(500, args.steps // 20)))
         return args.lr * warm * (0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * frac)))
     os.makedirs(args.out, exist_ok=True)
-    t0, run = time.time(), 0.0
+    t0, run, bad = time.time(), 0.0, 0
     for step in range(1, args.steps + 1):
-        x, y = next(loader)
-        x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+        parts = [p.to(device, non_blocking=True) for p in next(loader)]
+        # g: the level the mixture plays at. The model hears it there, the loss compares at full level (quiet
+        # sound would otherwise count for almost nothing)
+        x, y, g = mixer(*parts, n_out) if mixer else (*parts, None)
         X, Y = fe.stft(x), fe.stft(y)
         feat_erb, feat_spec = fe.features(X)
         out = model(torch.view_as_real(X).unsqueeze(1), feat_erb, feat_spec)[0]
         E = torch.view_as_complex(out.squeeze(1).contiguous())
         e_wav = fe.istft(E, y.shape[-1])
+        if g is not None:
+            u = 0.25 / g
+            E, Y, e_wav, y = E * u[..., None], Y * u[..., None], e_wav * u, y * u
         loss = spec_loss(E, Y) * 1000 + multires_loss(e_wav, y) * 500
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if not (torch.isfinite(loss) and torch.isfinite(norm)):  # one bad batch must not ruin the weights
+            bad += 1
+            print(f"step {step}: loss or gradient is not a number, batch skipped ({bad})", flush=True)
+            if bad > 100:
+                sys.exit("too many bad batches")
+            continue
         lr = lr_at(step, time.time() - t0)
-        for g in opt.param_groups:
-            g["lr"] = lr
+        for pg in opt.param_groups:
+            pg["lr"] = lr
         opt.step()
+        if ema is not None:
+            d = min(args.ema, step / (step + 10))
+            for k, p in model.state_dict().items():
+                if p.dtype.is_floating_point:
+                    ema[k].lerp_(p.detach(), 1 - d)
+                else:
+                    ema[k].copy_(p)
         run = 0.98 * run + 0.02 * loss.item() if step > 1 else loss.item()
         if step % args.log_every == 0 or step == 1:
             print(f"step {step}/{args.steps} loss {run:.4f} lr {lr:.2e} {time.time()-t0:.0f}s", flush=True)
         out_of_time = args.hours and time.time() - t0 > args.hours * 3600
         if step % args.save_every == 0 or step == args.steps or out_of_time:
-            torch.save({"model": model.state_dict(), "step": step, "args": vars(args)}, os.path.join(args.out, "last.pt"))
+            ck = {"model": ema if ema is not None else model.state_dict(), "step": step, "args": vars(args)}
+            if ema is not None:
+                ck["raw"] = model.state_dict()
+            torch.save(ck, os.path.join(args.out, "last.pt"))
+        if args.val and (step % args.val_every == 0 or step == args.steps or out_of_time):
+            keep = {k: p.detach().clone() for k, p in model.state_dict().items()}
+            if ema is not None:
+                model.load_state_dict(ema)
+            validate(model, fe, args.val, device)
+            model.load_state_dict(keep)
+            freeze_bn()
         if out_of_time:
             print(f"time budget reached at step {step}", flush=True)
             break

@@ -1,5 +1,8 @@
 """The batched training front end must match libDF (and therefore the streaming export)."""
+import os, sys
 import numpy as np, torch
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dfn3"))
+import df_compat  # noqa: E402,F401
 from libdf import erb, erb_norm, unit_norm
 from df.enhance import init_df
 from train import FrontEnd
