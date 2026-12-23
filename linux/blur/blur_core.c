@@ -257,12 +257,12 @@ void ib_render(uint32_t *buf, int stride, const ib_paint *p, int n, const ib_cel
     }
 }
 
-float ib_male_clear(int strictness) {
-    switch (strictness) {
-    case 1: return 0.99f;
-    case 2: return 0.98f;
-    default: return 0.999f;
-    }
+/* gender_v4: each keeps as many people of the covered side covered as gender_v3 did. That takes other numbers for women
+ * than for men (eval/results/blur_gender_v4.md) */
+float ib_male_clear(int strictness, unsigned policy) {
+    static const float women[3] = {0.995f, 0.97f, 0.95f}, men[3] = {0.999f, 0.99f, 0.98f};
+    int covers_men = (policy & (IM_VISION_WOMEN | IM_VISION_MEN)) == IM_VISION_MEN;
+    return (covers_men ? men : women)[strictness == 1 || strictness == 2 ? strictness : 0];
 }
 
 static int parse_int(const char *s, int lo, int hi, int *out) {

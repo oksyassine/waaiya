@@ -66,7 +66,7 @@ class Vision private constructor(private var handle: Long) : AutoCloseable {
 
     fun setCoversVisible(v: Boolean) { if (handle != 0L) nativeSetCoversVisible(handle, v) }
 
-    /** A person is left uncovered only when the model's p(man) is at least [t] (Settings.blurMaleClear). */
+    /** A person is left uncovered only when the model's p(man), or p(woman) when men are covered, is at least [t] (Settings.blurMaleClear). */
     fun setMaleClear(t: Float) = synchronized(modelLock) { if (handle != 0L) nativeSetMaleClear(handle, t) }
 
     /** Portrait frames: person-detector tiles per frame (0 = all every frame, 1 = one, taking turns). */

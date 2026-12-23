@@ -1,8 +1,9 @@
-# Woman/man classifier v4 (2026-12-22): better than v3 on both sides, not shipped yet
+# Woman/man classifier v4 (2026-12-22): better than v3 on both sides, used since models-vision-v3
 
 `gender_v4` has the size, input (192x128) and speed of `gender_v3`. At equal safety for women it leaves more men clear,
 most of all men in a thobe or a head cover, and it no longer takes any woman of our modest-dress test for a man. It did
-not reach the goal set before training (a man alone left clear half of the time), so the app still ships v3.
+not reach the goal set before training (a man alone left clear half of the time); the person detector is what holds that
+back now (below).
 
 ## What changed in training
 
@@ -19,7 +20,8 @@ A second student at 224x160 (46% more pixels per person) was no better (last tab
 ## Thresholds
 
 v4 is less sure of itself than v3, so the same number means a stricter setting. The three presets that keep at least as
-many women covered as today: **0.995 / 0.97 / 0.95** instead of 0.999 / 0.99 / 0.98.
+many women covered as v3 did: **0.995 / 0.97 / 0.95** instead of 0.999 / 0.99 / 0.98. When men are covered, the presets
+stay **0.999 / 0.99 / 0.98** (section "Covering men").
 
 ## People in general photos
 
@@ -60,6 +62,21 @@ and no Wikimedia training photo is by one of their photographers. Through the C 
 
 Limits: people the detector missed are not in this test, so it says nothing about them; and the sides of both the test
 and the training photos were given by the same AI assistant looking at the photos, so a mistake of habit would not show.
+
+## Covering men
+
+The same photos with men as the covered side. With the presets for women, v4 would cover fewer men full screen than v3
+did (2240 and 2223 of 2347 at Balanced and Relaxed); with v3's numbers it keeps as many covered, so those stay. The
+gain is small here: women are left clear a little more often at Strict, about the same otherwise.
+
+| preset | model | men covered, phone | women left clear | a woman alone | men covered, full screen | women left clear | a woman alone |
+|---|---|---|---|---|---|---|---|
+| Strict | v3 0.999 | 3334 of 3519 | 8.9% | 10% | 2270 of 2347 | 7.2% | 10% |
+| | v4 0.999 | 3331 | 11.7% | 12% | 2272 | 9.6% | 11% |
+| Balanced | v3 0.99 | 3300 | 21.0% | 29% | 2257 | 20.4% | 27% |
+| | v4 0.99 | 3317 | 21.9% | 25% | 2257 | 20.6% | 22% |
+| Relaxed | v3 0.98 | 3282 | 25.4% | 34% | 2244 | 24.1% | 35% |
+| | v4 0.98 | 3302 | 24.3% | 30% | 2247 | 25.0% | 31% |
 
 ## Animals
 

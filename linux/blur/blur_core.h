@@ -138,13 +138,14 @@ int ib_fail_mode(int failing, int permanent, double since_ms, int fail_cover);
 
 /* Live settings, from the command line or stdin. */
 typedef struct {
-    unsigned policy;    /* IM_VISION_WOMEN | IM_VISION_NSFW; 0 = idle (nothing captured or drawn) */
+    unsigned policy;    /* IM_VISION_WOMEN | IM_VISION_NSFW | IM_VISION_MEN; 0 = idle (nothing captured or drawn) */
     int strictness;     /* blur_strictness 0/1/2 */
     int fail_cover;     /* blur_fail_cover: 1 cover the screen, 0 warning bar */
 } ib_settings;
 
-/* p(man) a person needs to be left uncovered, for blur_strictness 0/1/2 (Settings.blurMaleClear). */
-float ib_male_clear(int strictness);
+/* p(man), or p(woman) when the policy covers men, that a person needs to be left uncovered, for blur_strictness 0/1/2
+ * (the same numbers as Settings.blurClear on Android). */
+float ib_male_clear(int strictness, unsigned policy);
 
 /* One stdin line: "policy N", "strictness N", "fail_cover 0|1", "quit". Returns 1 applied, 2 quit, 0 unknown or
  * bad value (ignored, the settings are unchanged). */
