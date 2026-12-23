@@ -192,7 +192,7 @@ static void *worker(void *arg) {
         }
         int i = B.job;
         screen *s = &B.s[i];
-        float mc = ib_male_clear(B.set.strictness);
+        float mc = ib_male_clear(B.set.strictness, vpolicy);
         if (v && mc != vmale) {
             im_vision_params p;
             im_vision_get_params(v, &p);
@@ -498,7 +498,7 @@ int main(int argc, char **argv) {
     }
     if (!models[0]) default_models_dir(models, sizeof models);
     snprintf(B.person, sizeof B.person, "%s/person_yolox_nano.onnx", models);
-    snprintf(B.gender, sizeof B.gender, "%s/gender_v3.onnx", models);
+    snprintf(B.gender, sizeof B.gender, "%s/gender_v4.onnx", models);
     snprintf(B.nsfw, sizeof B.nsfw, "%s/nsfw_marqo_int8.onnx", models);
 
     if (!ib_sys_init()) return 1;

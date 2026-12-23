@@ -19,7 +19,7 @@ What comes next, and why: `docs/ROADMAP.md`.
 | Live Arabic captions | code merged, no released build has the model | Microphone to Arabic text on the phone (`docs/CAPTIONS.md`). Not tried on a real khutba or a phone; the model (176 MB) nearly fills one Play download |
 | Android: Quick Settings tiles, icon shortcuts | done (0.2.11) | "Waaiya" tile and Start/Stop shortcuts on the icon; "Notification text" tile (Android 15+) shows notification text while filtering |
 | Open a link (YouTube, TikTok, Instagram) | done | Video links stay video; saved files keep the original picture with filtered sound |
-| Screen blur (Android) | released | Person detector with tiles, woman/man classifier v3 (animals left clear), outlines, steady covers: `eval/results/blur_*.md`. 0.2.10: one window per cover group without Shizuku, checked Shizuku layer, self-test on every host change. Speed on phones not measured |
+| Screen blur (Android) | released | Person detector with tiles, woman/man classifier v3 (animals left clear; v4 from the version after 0.2.22), outlines, steady covers: `eval/results/blur_*.md`. 0.2.10: one window per cover group without Shizuku, checked Shizuku layer, self-test on every host change. Speed on phones not measured |
 | Women's-singing detector | engine + Linux + Android + Windows wired; model v1 bundled, in the `models-v1` release since 0.2.12 | `models/detector/test_detector_engine.py` |
 | Model shrink | done: int8 weights 2.4 MB, within 0.2 dB | `eval/results/shrink.md` |
 | Own voice model (keeps singing) | trained on Kaggle, not the default | roadmap item 6 |

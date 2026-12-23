@@ -43,8 +43,8 @@ class Settings(context: Context) {
         set(v) = p.edit().putBoolean("blur_fail_cover", v).apply()
 
     /**
-     * Screen blur: how sure the model must be that a person is a man before leaving him uncovered.
-     * 0 strict (99.9%, the default), 1 balanced (99%), 2 relaxed (98%). eval/results/blur_tiles.md.
+     * Screen blur: how sure the model must be that a person is a man before leaving him uncovered (a woman, when men
+     * are covered). 0 strict (the default), 1 balanced, 2 relaxed: [blurClear].
      */
     var blurStrictness: Int
         get() = p.getInt("blur_strictness", 0).coerceIn(0, 2)
@@ -66,8 +66,8 @@ class Settings(context: Context) {
         get() = p.getInt("blur_strength", 0).coerceIn(0, 3)
         set(v) = p.edit().putInt("blur_strength", v.coerceIn(0, 3)).apply()
 
-    /** The classifier threshold for [blurStrictness]. */
-    val blurMaleClear: Float get() = MALE_CLEAR[blurStrictness]
+    /** The classifier threshold for [blurStrictness] and [blurTarget]. */
+    val blurMaleClear: Float get() = blurClear(blurStrictness, blurTarget)
 
     val blurOn: Boolean get() = blurEnabled && (blurWomen || blurNudity)
 
@@ -220,7 +220,16 @@ class Settings(context: Context) {
         set(v) = p.edit().putInt("protect_delay_minutes", v.coerceIn(0, 1440)).apply()
 
     companion object {
-        val MALE_CLEAR = floatArrayOf(0.999f, 0.99f, 0.98f)
+        /**
+         * Thresholds of gender_v4 for strict, balanced, relaxed: each keeps as many people of the covered side covered
+         * as gender_v3 did. That takes other numbers for women than for men (eval/results/blur_gender_v4.md).
+         * The Linux helper has the same ones (ib_male_clear in linux/blur/blur_core.c).
+         */
+        private val CLEAR_COVERING_WOMEN = floatArrayOf(0.995f, 0.97f, 0.95f)
+        private val CLEAR_COVERING_MEN = floatArrayOf(0.999f, 0.99f, 0.98f)
+
+        fun blurClear(strictness: Int, target: String): Float =
+            (if (target == "men") CLEAR_COVERING_MEN else CLEAR_COVERING_WOMEN)[strictness]
 
         fun csv(s: String?): Set<String> = s.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
     }

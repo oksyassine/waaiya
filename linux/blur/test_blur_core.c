@@ -187,9 +187,13 @@ static void test_protocol(void) {
     CHECK_INT(ib_command("quit\n", &s), 2);
     CHECK_INT(ib_command("bogus 1", &s), 0);
     CHECK_INT(ib_command("", &s), 0);
-    CHECK(fabsf(ib_male_clear(0) - 0.999f) < 1e-6f);
-    CHECK(fabsf(ib_male_clear(1) - 0.99f) < 1e-6f);
-    CHECK(fabsf(ib_male_clear(2) - 0.98f) < 1e-6f);
+    static const float women[4] = {0.995f, 0.97f, 0.95f, 0.995f}, men[4] = {0.999f, 0.99f, 0.98f, 0.999f}; /* [3]: out of range = strict */
+    for (int i = 0; i < 4; i++) {
+        CHECK(fabsf(ib_male_clear(i, IM_VISION_WOMEN) - women[i]) < 1e-6f);
+        CHECK(fabsf(ib_male_clear(i, IM_VISION_WOMEN | IM_VISION_NSFW) - women[i]) < 1e-6f);
+        CHECK(fabsf(ib_male_clear(i, IM_VISION_MEN) - men[i]) < 1e-6f);
+        CHECK(fabsf(ib_male_clear(i, IM_VISION_MEN | IM_VISION_NSFW) - men[i]) < 1e-6f);
+    }
 
     char line[256];
     ib_state_json(line, sizeof line, IB_ST_ON_COVERS_VISIBLE, "", "x11", "x11", 2, -1, -1, -1);
